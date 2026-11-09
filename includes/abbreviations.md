@@ -162,6 +162,7 @@
 *[class key]: A student's code for returning to their class work
 *[class space]: A student's own Studio workspace for a class, visible to the host
 *[co-host]: Another person with hosting access who helps run a class
+*[GitHub]: A website for storing and sharing code; Cyber Fidget uses a GitHub account to sign you in
 *[GitHub login]: The username on a GitHub account
 *[host view]: The class page for running a session and seeing students' work
 *[lesson guide]: Host-only notes for teaching the steps in a lesson pack

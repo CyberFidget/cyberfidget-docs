@@ -202,6 +202,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Digital signature** | A short code that only the holder of a private key can make for one exact file. Anyone with the matching public key can check it, and changing even one byte of the file makes the check fail. Cyber Fidget uses signatures to confirm that an update is official. |
 | **Erase everything and reinstall** | The website's clean-start install over USB: it erases the whole Fidget and installs a fresh copy of the chosen firmware version. See [Update or reset your Fidget](../software/updating.md#erase-everything-and-reinstall-on-the-website). |
 | **Free allowance** | Code generator requests you can use without sign-in or payment. My account's App Builder card shows your current free allowance. See [Free](../software/credits.md#free-built-in). |
+| **GitHub** | A website for storing and sharing code. Cyber Fidget uses a GitHub account to sign you in. |
 | **GitHub login** | The username on a GitHub account. |
 | **Host** | Firmware code that runs a studio app, on the device or in the browser emulator. |
 | **Host view** | The class page for running a session and seeing students' work. |

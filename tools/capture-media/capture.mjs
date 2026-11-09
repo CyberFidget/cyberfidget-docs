@@ -820,9 +820,17 @@ scenes['class-join'] = async (r) => {
 // controls. With --headed, the reviewer signs in to a local example account
 // in this fresh browser. Use an existing class with synthetic participants.
 // The scene reads pages only; it does not create a class or add a co-host.
+// Prepare the first class with a published lesson copy, no students or saved
+// work, and the second class with a lesson pack but no private lesson copy.
+// It does not redeem invites, copy lessons, build, save, publish or use a version.
 scenes['class-host-pages'] = async (r) => {
   const page = await r.plainPage();
   try {
+    // An empty invite query opens the real invite form even for a host.
+    // Leave the field empty: no usable invite belongs in public media.
+    await page.goto(r.base + '/class/host/?invite=');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).waitFor();
+    await classShot(r, page.locator('.cfh-invite'), 'class-host-invite-signin');
     console.log('  Sign in to the local example host account in this browser. Waiting for Your classes.');
     await page.goto(r.base + '/class/host/');
     await page.locator('.cfh-class-list').waitFor({ timeout: 180000 });
@@ -851,6 +859,45 @@ scenes['class-host-pages'] = async (r) => {
     await classShot(r, page.locator('.cfh-controls'), 'class-host-live-session');
     await page.getByRole('button', { name: 'Add co-host', exact: true }).waitFor();
     await classShot(r, page.locator('#cfh-hosts'), 'class-cohosts');
+
+    const editLessons = page.getByRole('button', { name: "Edit this class's lessons", exact: true });
+    await editLessons.waitFor();
+    // Include the settings above the button so the picture shows its location.
+    await classShot(r, page.locator('.cfh-col').filter({ has: editLessons }), 'class-lesson-edit-button');
+    await editLessons.click();
+    const lessons = page.locator('.cfh-lessons');
+    await lessons.getByLabel('Lesson step', { exact: true }).waitFor();
+    const useVersion = lessons.getByRole('button', { name: 'Use this version', exact: true });
+    if (!await useVersion.isEnabled()) {
+      throw new Error('Prepare the first class with a published lesson copy, no students or saved work, and no session start.');
+    }
+    await classShot(r, lessons, 'class-lesson-editor');
+    // The warning and button row are adjacent siblings at the bottom.
+    const publishControls = lessons.locator(':scope > .cfh-btn-row').last();
+    const warning = publishControls.locator('xpath=preceding-sibling::label[1]');
+    await warning.scrollIntoViewIfNeeded();
+    await publishControls.scrollIntoViewIfNeeded();
+    const warningBox = await warning.boundingBox();
+    const controlsBox = await publishControls.boundingBox();
+    if (!warningBox || !controlsBox) throw new Error('Lesson publish controls are not visible.');
+    await r.shot(page, 'class-lesson-publish', {
+      x: Math.min(warningBox.x, controlsBox.x), y: warningBox.y,
+      width: Math.max(warningBox.x + warningBox.width, controlsBox.x + controlsBox.width) - Math.min(warningBox.x, controlsBox.x),
+      height: controlsBox.y + controlsBox.height - warningBox.y,
+    });
+
+    await page.goto(r.base + '/class/host/');
+    await page.locator('.cfh-class-list').waitFor();
+    const uncopied = page.locator('.cfh-class-row a').nth(1);
+    if (!await uncopied.count()) throw new Error('Prepare a second example class with lessons but no private copy.');
+    await uncopied.click();
+    await page.getByRole('button', { name: "Edit this class's lessons", exact: true }).click();
+    await page.getByRole('button', { name: 'Make a private copy', exact: true }).waitFor();
+    await classShot(r, page.locator('.cfh-lessons'), 'class-lesson-copy');
+
+    await page.goto(r.base + '/class/host/?invite=');
+    await page.getByRole('button', { name: 'Use this invite', exact: true }).waitFor();
+    await classShot(r, page.locator('.cfh-invite'), 'class-host-invite');
   } finally { await page.__context.close(); }
 };
 

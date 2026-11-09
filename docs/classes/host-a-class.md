@@ -99,7 +99,17 @@ For a real class, **Print take-home cards** opens printable class keys for stude
 
 ## Who can host
 
-You need hosting access on your Cyber Fidget account. [Get in touch through the contact page](https://cyberfidget.com/contact/) about your class, club or event.
+You need hosting access on your Cyber Fidget account. The Cyber Fidget team can send you an invite code. Without an invite, [get in touch through the contact page](https://cyberfidget.com/contact/) about your class, club or event.
+
+GitHub is a website for storing and sharing code. Cyber Fidget uses your GitHub account to sign you in.
+
+1. Open your invite link, or open the [host page](https://cyberfidget.com/class/host/) and enter your code in **Invite code** under **Have an invite code?**.
+2. Choose **Sign in** if you are signed out. Sign in with GitHub.
+3. Choose **Use this invite** to get hosting access.
+
+![Host page invite form while signed out, with Invite code and Sign in](../assets/media/class-host-invite-signin.png)
+
+![Host page invite form while signed in, with Invite code and Use this invite](../assets/media/class-host-invite.png)
 
 ![Example class invitation with Get in touch linking to the contact page](../assets/media/class-get-in-touch.png)
 
@@ -124,3 +134,38 @@ A lesson pack is a set of starting projects and lesson steps. Choose one when yo
 | Hackathon kit | Borrow from three small apps: a reaction timer, a light show and a drawing toy. |
 
 ![Lesson pack choices in the class creation form](../assets/media/class-lesson-packs.png)
+
+## Edit your class's lessons
+
+Prepare the lessons before students join. In the host view, find **Edit this class's lessons** below the class settings. This button appears for classes whose lessons can be edited.
+
+![Host view with Edit this class's lessons below the class settings](../assets/media/class-lesson-edit-button.png)
+
+1. Choose **Edit this class's lessons**, then **Make a private copy** if you have not made one for this class.
+2. Choose a **Lesson step**. Change its title, goal, instructions or starting code using the fields below.
+3. Choose **Check it builds** to check the selected step's code. Check each step students use. If a check fails, fix the code and check again.
+4. Choose **Save draft** to keep work in progress. A draft is a saved copy you can keep editing.
+5. Choose **Publish version** when the lessons are ready. A version is a saved set of lessons.
+6. Choose **Use this version** to select that published version for this class. Publishing alone does not change the class's lessons.
+
+![Lesson editor before making a private copy](../assets/media/class-lesson-copy.png)
+
+![Lesson editor with a step loaded, its text and starting code fields, build check and host notes](../assets/media/class-lesson-editor.png)
+
+| Field or control | What it changes |
+| --- | --- |
+| **Step title** / **Goal** | The step's name and what students aim to do. |
+| **Instructions - one per line** | The instructions students follow. Write each instruction on its own line. |
+| **Starter header** / **Starter code** | The code students start with for this step. Check it again after editing. |
+| **Hide this step from students** | Leaves the step in your copy but keeps it out of the students' lessons. |
+| **Things to say** | Private guide notes for teaching this step. |
+| **Stuck tips - one per line, as problem - what helps** | Private guide notes for helping students. Write each problem and its help on one line, separated by ` - `. |
+| **Saved versions** | Opens a saved draft or published version. Choose a published version before using **Use this version**. |
+
+Guide notes are for class hosts only. Drawings stay as they are in this version; the lesson editor changes text and code.
+
+The publish controls are at the bottom of the editor. Check the steps before publishing. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build.
+
+![Bottom of the lesson editor with the unchecked-step warning, Save draft, Publish version and Use this version](../assets/media/class-lesson-publish.png)
+
+A class keeps its lesson version once it has started, or once a student has joined or saved work. **Use this version** is then unavailable. You can still prepare other versions in the editor.

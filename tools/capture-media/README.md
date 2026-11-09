@@ -51,7 +51,7 @@ not start builds or send class actions outside the example.
 | `class-guide` | `class-guide.png` |
 | `class-tour-phone` | `class-tour-phone.png` (390 px viewport; checks the tour page for horizontal overflow) |
 | `class-join` | `class-join.png` (real join form; nothing submitted) |
-| `class-host-pages` | `class-host-setup.png`, `class-create-button.png`, `class-lesson-packs.png`, `class-host-live-controls.png`, `class-host-live-session.png`, `class-cohosts.png` |
+| `class-host-pages` | `class-host-setup.png`, `class-create-button.png`, `class-lesson-packs.png`, `class-host-live-controls.png`, `class-host-live-session.png`, `class-cohosts.png`; `class-host-invite-signin.png` (signed out), `class-host-invite.png` (signed in; empty invite field, nothing submitted); `class-lesson-edit-button.png`, `class-lesson-copy.png`, `class-lesson-editor.png` (step loaded, code and host notes), `class-lesson-publish.png` (warning and publish/use controls). Prepare the first class with a published lesson copy, no students or saved work, and no session start. Prepare a second class with a lesson pack but no private copy. The scene opens both editors without changing lessons, building, publishing or selecting a version. |
 
 Run a tour scene with `node capture.mjs class-guide --base http://127.0.0.1:8000`.
 The example class's apps play with the released app kit. A local website
