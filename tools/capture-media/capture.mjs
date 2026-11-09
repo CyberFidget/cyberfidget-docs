@@ -931,6 +931,20 @@ scenes['rebuild-and-run'] = async (r) => {
   await rec.finish({ from: start, to: end, region: EMU_COLUMN, posterAt: 0.1 });
 };
 
+// First app: the starter code on the CODE tab, before the first build. The
+// emulator's device is already there and its screen says NOT BUILT YET.
+scenes['first-app-starter-code'] = async (r) => {
+  const page = await r.plainPage();
+  try {
+    await newBlankApp(page, r.base, 'Hello Fidget');
+    await page.locator('#builder-emulator-container .cf-device[data-screen-message]').waitFor();
+    await sleep(600);
+    await r.shot(page, 'first-app-starter-code');
+  } finally {
+    await page.__context.close();
+  }
+};
+
 // 7. 3D: open the 3D tab, Add art > Build a 3D model, name it, Create.
 // Stills: the Add art menu with Build a 3D model, the New model dialog,
 // the empty model, and Free starters with the Starter Models.

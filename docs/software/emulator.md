@@ -18,7 +18,7 @@ The Cyber Fidget browser emulator runs your app in the studio, with no hardware 
 Open the [studio](https://cyberfidget.com/create/). The emulator panel is beside your code on a computer and on the **TEST** tab on a phone. Use **REBUILD & RUN** in the welcome panel to compile and run the app. The persistent build button is **REBUILD**.
 
 !!! example "Screenshot"
-    ![Studio code view with the REBUILD & RUN button in the emulator panel](../assets/first-app/starter-code.png)
+    ![Studio code view with the REBUILD & RUN button in the emulator panel and the device screen saying NOT BUILT YET](../assets/media/first-app-starter-code.png)
 
 ---
 
@@ -43,6 +43,14 @@ Choose **Code from Blank Template** to write code, **Modify a Demo App** to expl
 ### 3. Compile
 
 Press **REBUILD & RUN** in the welcome panel, or **REBUILD** in the emulator panel. Compilation turns your C++ code into a runnable app. When building on your computer is available, the first build downloads about 23 MB of build tools; allow it to finish. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time.
+
+The emulator's screen shows where the build is:
+
+| Screen | Meaning |
+|--------|---------|
+| **NOT BUILT YET** / Press Rebuild & Run | This project has not been built yet. |
+| **BUILDING...** | The studio is compiling your code. |
+| **BUILD FAILED** / See the message below | The build stopped. The message under the emulator says what went wrong. |
 
 !!! warning "Keep private information out of code"
     Builds on your computer keep your code on your computer. If the studio uses the build server instead, that build is public. Keep personal information and secrets out of your code either way.

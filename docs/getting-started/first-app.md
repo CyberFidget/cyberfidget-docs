@@ -31,7 +31,7 @@ Press **Code from Blank Template**. A box opens with three choices:
 - **Code Name**: filled in for you. It becomes the file names and the class name in your code, and it is the text the starter app draws on the screen.
 - **Menu Category**: where your app will sit in the device's menu. The default is **Tools**. You can also pick Screensavers, Games, Examples or Media.
 
-Pick a one-word App Name, such as `Hello`. Short names give short, predictable code names. If you type two words, the studio joins them and changes some capital letters (for example "Hello Fidget" gives a code name that starts `Hellofidget`), so the text on the screen may not match what you typed.
+Pick a one-word App Name, such as `Hello`. Short names give short, predictable code names. If you type two words, the studio joins them and starts each word with a capital letter (for example "Hello Fidget" gives the code name `HelloFidget`), so the text on the screen may not match what you typed.
 
 ![The Code from Blank Template box with App Name, Code Name and Menu Category fields and a Create button](../assets/first-app/blank-template-dialog.png)
 
@@ -43,7 +43,9 @@ Press **Create**.
 
 The studio jumps to the **CODE** tab. You will see two files: a `.cpp` file (the app's code) and a `.h` file (a short list of what the app contains). Everything you need is in the `.cpp` file.
 
-![The CODE tab showing the starter .cpp file with begin, update and end functions](../assets/first-app/starter-code.png)
+![The CODE tab showing the starter .cpp file with begin, update and end functions; the emulator beside it says NOT BUILT YET](../assets/media/first-app-starter-code.png)
+
+The emulator on the right shows the Cyber Fidget before your app is built. Its screen says **NOT BUILT YET** until you run the app in step 5.
 
 Every app has three functions. The comments in the starter explain them too.
 
@@ -84,7 +86,7 @@ Change the text between the quote marks to anything you like, for example `Hi th
 
 Press **REBUILD & RUN** in the welcome panel on the right, or **REBUILD** in the emulator panel.
 
-The studio compiles your code (turns it into a program the emulator can run). When building on your computer is available, the first build downloads about 23 MB of build tools, so it takes longer. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time. When it succeeds, your app starts in the emulator.
+The studio compiles your code (turns it into a program the emulator can run). When building on your computer is available, the first build downloads about 23 MB of build tools, so it takes longer. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time. While it works, the emulator's screen says **BUILDING...**. When it succeeds, your app starts in the emulator. If the build fails, the screen says **BUILD FAILED** and the message under the emulator says what went wrong.
 
 Builds sent to the build server have a daily limit. Builds done on your own computer do not count toward it.
 
