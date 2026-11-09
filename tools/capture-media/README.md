@@ -35,6 +35,49 @@ The two emulator clips take their code from the docs themselves: `emulator-catch
 
 ## Prerequisites
 
+### Class page scenes
+
+These scenes use `--base`, including the join form and host pages. The six
+tour scenes open `<base>/class/demo/` in separate browser contexts. They use
+the example class's real controls and wait for its views to update. They do
+not start builds or send class actions outside the example.
+
+| Scene | Files under `docs/assets/media/` |
+| --- | --- |
+| `class-tour-overview` | `class-tour-overview.png`, `class-get-in-touch.png` |
+| `class-host-controls` | `class-host-controls.png`, `class-host-paused.png`, `class-host-review.png`, `class-bestiary.png` |
+| `class-student-steps` | `class-student-steps.png` |
+| `class-shared-app` | `class-show-and-tell.png`, `class-shared-app.png` |
+| `class-guide` | `class-guide.png` |
+| `class-tour-phone` | `class-tour-phone.png` (390 px viewport; checks the tour page for horizontal overflow) |
+| `class-join` | `class-join.png` (real join form; nothing submitted) |
+| `class-host-pages` | `class-host-setup.png`, `class-create-button.png`, `class-lesson-packs.png`, `class-host-live-controls.png`, `class-host-live-session.png`, `class-cohosts.png` |
+
+Run a tour scene with `node capture.mjs class-guide --base http://127.0.0.1:8000`.
+The example class's apps play with the released app kit. A local website
+server that can't download it shows "This app couldn't start". Set
+`CF_CAPTURE_KIT_DIR` to a folder holding that release's kit files (the
+`manifest.json` and the files it lists) and the capture browser answers the
+kit download from it; nothing on the server changes. Look at the
+shared-app picture before committing it: it must show the app running, not
+that message. The scenes also keep the site header in the page flow and hide
+the sign-in notice a local server shows, and they finish animations before
+each shot so the shared screen's fade-in doesn't dim it.
+
+`class-host-pages` is interactive and excluded from `all`. Run it explicitly
+with `--headed --base http://127.0.0.1:8000`. Prepare a local example account
+with hosting access and an existing, unstarted class created by that account.
+Use synthetic class details and participant names. Make that class the first
+entry in the account's list. The scene gives the reviewer three minutes to
+sign in through the website in the capture browser and return to `/class/host/`.
+It creates no class and adds no co-host. It does not read a saved sign-in file.
+The example tour hides these controls, so this supplement captures their real
+pages. Inspect the lesson-pack screenshot to confirm that the capture platform
+includes the open native menu. Inspect every output before adding it to this
+public repository.
+
+### Capture dependencies
+
 - Node.js 18 or later.
 - Playwright, with its Chromium browser installed. Either:
   - run `npm install` and `npx playwright install chromium` in this folder; or

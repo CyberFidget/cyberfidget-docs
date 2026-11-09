@@ -158,3 +158,14 @@
 *[cfsprite-regen]: The PlatformIO target that rewrites every sprite header from its .cfsprite.json file
 *[symbol prefix]: The part of a sprite file name before .cfsprite.json; it becomes the C++ namespace of the generated header
 *[projection]: The step that works out where a point in 3D space lands on the flat screen
+*[class bestiary]: A catching game combining approved creatures from a class's creature lesson
+*[class key]: A student's code for returning to their class work
+*[class space]: A student's own Studio workspace for a class, visible to the host
+*[co-host]: Another person with hosting access who helps run a class
+*[GitHub login]: The username on a GitHub account
+*[host view]: The class page for running a session and seeing students' work
+*[lesson guide]: Host-only notes for teaching the steps in a lesson pack
+*[lesson pack]: A set of starting projects and lesson steps for a class
+*[shared screen]: The class view for a projector, showing join details, the current step or a chosen app
+*[show and tell]: The host view's list of submitted apps for review and sharing with the class
+*[Studio]: The browser tool for making Cyber Fidget apps
