@@ -1,24 +1,36 @@
 <!-- Cyber Fidget documentation - CC BY-SA 4.0 -->
 # Battery data
 
-Your Cyber Fidget keeps a battery record: its battery readings and when it started, slept and shut down. It keeps this on the Fidget whether or not you share it. There are two separate ways to share a copy with Cyber Fidget, and both are your choice:
+Your Cyber Fidget keeps a device health and usage record: its battery readings and charging, when it started, slept and shut down, and its software version. It keeps this on the Fidget whether or not you share it. Sharing a copy with Cyber Fidget is your choice, and each Fidget has **one** setting for it, **Share battery data**:
 
-- **Share battery data**, a setting on the Fidget. A [linked Fidget](link-your-fidget.md) sends its record itself, at most about once a day.
-- **The browser question**, asked when you connect your Fidget to the website over a Universal Serial Bus (USB) cable. The browser reads the record from the Fidget and sends one copy.
+- **On**: the Fidget's record is sent to Cyber Fidget.
+- **Off**: nothing is sent.
+- **Not set**: you have never chosen. It is treated as off.
+
+It starts **off**. You can change it in three places: during the website's first-time setup, on the Fidget, and on **My Fidget**. They all change the same setting.
 
 The [privacy page](https://cyberfidget.com/privacy/) describes what is kept and why.
 
 ## Share battery data (on the Fidget)
 
-Open **Settings > Updates** and select **Share battery data: Off** to turn it on. It is **off** until you turn it on. When you turn it on, the Fidget explains:
+Open **Settings > Updates** and select **Share battery data: Off** to turn it on. When you turn it on, the Fidget explains:
 
 > Share battery data. Daily at update checks: Battery readings and on/off/sleep events with times. No app content or WiFi names. Off anytime.
 
 Press Enter or Back to close the explanation.
 
+If you change the setting on the Fidget, the Fidget's own choice wins over an earlier request from the website. Turning sharing off always takes effect.
+
 ### When it sends
 
-The Fidget sends its record only when all of these are true:
+While **Share battery data** is on, the record is sent whichever way comes first:
+
+- **When the Fidget is connected to the website** over a Universal Serial Bus (USB) cable, on **My Fidget** or in **Studio**. The browser reads the record from the Fidget and sends one copy.
+- **At most once a day, when a [linked Fidget](link-your-fidget.md) checks for updates.** The Fidget sends the record itself.
+
+When it is off, nothing is sent either way.
+
+For the check-in route, the Fidget sends its record only when all of these are true:
 
 - **Share battery data** is on.
 - The Fidget is [linked](link-your-fidget.md) to an account.
@@ -38,6 +50,8 @@ Each report starts with the **oldest** records the site has not accepted yet. A 
 - The Fidget's **device identifier** (12 characters derived from its hardware address), its hardware address itself, and its **firmware version**.
 - The time it was sent, and whether this report is incomplete: older records were lost before they could be sent, or more are waiting for the next report.
 
+Newer software can add more of the same kinds of information: restart and crash counts, memory card size, and which built-in apps, buttons and the slider get used. Each is listed in the firmware source before it is sent. Anything outside those kinds would be asked about again.
+
 ### What is not included
 
 - Your apps, their code or files, and your Studio projects.
@@ -50,17 +64,23 @@ Open **Settings > Updates** and select **Share battery data: On** to turn it off
 
 **Reset to factory** on the Fidget, or **Erase everything and reinstall** on the website, erases the battery record on the Fidget and turns **Share battery data** back off. Reports already sent are not affected. See [Update or reset your Fidget](updating.md).
 
-## The browser question
+## On the website
 
-When you connect your Fidget over USB on **My Fidget** or in **Studio**, the website may ask **Help improve Cyber Fidget?**:
+You can set **Share battery data** from the website too. All of these change the setting stored on the Fidget.
 
-> Would you share a device health and usage record from this Cyber Fidget? It covers battery readings, charging, starts, time on and asleep, and the software version. It does not include your app code or design files.
+- **First-time setup.** After you name your Fidget, an optional **Share usage data** step asks whether to turn sharing on.
+- **When you connect over USB** on **My Fidget** or in **Studio**, the website may ask **Help improve Cyber Fidget?** if you have not chosen yet:
 
-- **Yes** reads the record from the Fidget and sends one copy. Afterward the page shows, for example, **Your Cyber Fidget has started up 42 times and been on about 12.5 hours since its record began.**
-- **No** sends nothing.
-- Tick **Don't ask again** to make your answer stick: with **Yes**, this browser shares at each connect without asking; with **No**, it stops asking.
-- Closing the question without answering sends nothing, and it asks again at your next connect. It asks at most once per Fidget per visit.
+> Would you share a device health and usage record from this Cyber Fidget? It covers things like battery and charging, when it's on or asleep, restarts, the software version, and how its built-in features get used. It never includes your apps' code, your designs or files, or WiFi names or passwords.
+>
+> Your answer is saved on your Cyber Fidget. You can change it any time in its Settings > Updates ("Share battery data") or on My Fidget.
 
-This choice belongs to **this browser and this Fidget** only. It is separate from **Share battery data** on the Fidget: turning one on or off does not change the other. To change the browser choice later, use **Usage sharing: On / Off / Not set** in the device panel on My Fidget. If a share fails, the page says **Could not share the usage record this time.**
+The buttons are **Yes, share** and **No thanks**. Your answer is saved on the Fidget, so it applies on every computer and browser you use with it. Closing the question without answering sends nothing, and it asks again at your next connect. It asks at most once per Fidget per visit.
 
-Browser shares do not need an account and are not linked to one either.
+- **On My Fidget**, use **Usage sharing: On / Off / Not set** in the device panel. Over the USB cable the change is made on the Fidget straight away. For a [linked Fidget](link-your-fidget.md) you can also change it from your account without the cable. The Fidget switches the next time it checks in, and until then the page shows **Turning on: your Fidget will switch next time it checks in** (or **Turning off**, for turning it off).
+
+If a share fails, the page says **Could not share the usage record this time.**
+
+Cyber Fidget software that cannot save your choice on the Fidget has no setting to change. Until you update it, the website asks in the browser instead, and that answer belongs to that browser only.
+
+Shares from the website do not need an account and are not linked to one either.

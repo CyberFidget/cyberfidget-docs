@@ -21,6 +21,8 @@ The commands that scan for networks and save your WiFi over the cable (the ones 
 | `reboot` | `[cmd] reboot=now`, then the device restarts immediately |
 | `battery` | `[cmd] battery.vcell_mv=<mV\|-1> soc=<percent> crate=<percent/hour>` |
 | `diary` | `[cmd] diary.stats=boot=<n> checkins=<n> on_s=<n> cycles=<n> vmin=<mv> vmax=<mv> written=<n> dropped=<n>`, up to eight `[cmd] diary.rec=<seq> ev=<name> t=<n> mv=<n> soc=<x.x> crate=<x.xx>` lines, then `[cmd] diary.done=<total_records>` |
+| `usage` | `[cmd] usage.share=<on\|off\|unset>`; shows the **Share battery data** setting (see [Battery data](../software/battery-data.md)). A `syncinfo.usage` line in the `syncinfo` reply means this command exists |
+| `usage on\|off` | `[cmd] usage.share=<on\|off>`; sets it. Using it counts as changing the setting on the Fidget. Invalid argument: `[err] usage.usage=usage [on\|off]`; a failed save: `[err] usage.write` |
 | `diary clear` | `[cmd] diary.clear=ok`; invalid argument: `[err] diary.usage=diary [clear]` |
 | `menutree` | `[cmd] menutree.*` tagged menu-tree lines |
 | `screencap` | `[cmd] screencap w=128 h=64 bpp=1 fmt=colpage len=<n> b64=<data>` |
@@ -43,7 +45,7 @@ The file commands below use paths inside `/apps/` or `/assets/`. They work on th
 | `fread <path> <off> <len>` | `[cmd] fread.ok=<path> off=<o> len=<n> chunk=<n> crc=<hex>`, then raw bytes |
 | `lget` | `[cmd] lget.present=<0\|1> entries=<n> schema=<n> len=<n> crc=<hex>`, then raw bytes when present |
 | `lapply <len> <crc32>` | `[cmd] lapply.ok=applied <n> entries <n>` |
-| `syncinfo` | `[cmd] syncinfo.fs_total=<n> fs_used=<n> fs_free=<n>`, `[cmd] syncinfo.manifest=<0\|1> entries=<n> schema=<n>`, `[cmd] syncinfo.id=<12 hex digits>`, `[cmd] syncinfo.lapply=<capability>`; ends with `[cmd] syncinfo.fw=<firmware-version>` |
+| `syncinfo` | `[cmd] syncinfo.fs_total=<n> fs_used=<n> fs_free=<n>`, `[cmd] syncinfo.manifest=<0\|1> entries=<n> schema=<n>`, `[cmd] syncinfo.id=<12 hex digits>`, `[cmd] syncinfo.lapply=<capability>`, `[cmd] syncinfo.usage=<on\|off\|unset>`; ends with `[cmd] syncinfo.fw=<firmware-version>` |
 
 ### Sync sessions and a busy Fidget
 
