@@ -75,7 +75,7 @@ You can set **Share battery data** from the website too. All of these change the
 >
 > Your answer is saved on your Cyber Fidget. You can change it any time in its Settings > Updates ("Share battery data") or on My Fidget.
 
-The buttons are **Yes, share** and **No thanks**. Your answer is saved on the Fidget, so it applies on every computer and browser you use with it. Closing the question without answering sends nothing, and it asks again at your next connect. It asks at most once per Fidget per visit.
+The buttons are **Yes, share** and **No thanks**. Your answer is saved on the Fidget, so it applies on every computer and browser you use with it. Closing the question without answering saves nothing and sends nothing; it asks again on a later visit, never twice in the same browser session.
 
 - **On My Fidget**, use **Usage sharing: On / Off / Not set** in the device panel. Over the USB cable the change is made on the Fidget straight away. For a [linked Fidget](link-your-fidget.md) you can also change it from your account without the cable. The Fidget switches the next time it checks in, and until then the page shows **Turning on: your Fidget will switch next time it checks in** (or **Turning off**, for turning it off).
 
