@@ -945,6 +945,35 @@ scenes['first-app-starter-code'] = async (r) => {
   }
 };
 
+// The emulator's screen while a build runs, and after one fails. The failure
+// is real: the starter loses one semicolon, so the message under the
+// emulator is the compiler's own.
+scenes['emulator-build-states'] = async (r) => {
+  const page = await r.plainPage();
+  const screen = page.locator('#builder-emulator-container .cf-device');
+  try {
+    await newBlankApp(page, r.base, 'Hello');
+    const code = await readEditorCode(page);
+    if (!code.includes('display.display();')) throw new Error('starter code changed: no display.display(); line');
+    await setCode(page, code.replace('display.display();', 'display.display()'));
+    await page.getByRole('button', { name: 'REBUILD & RUN', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#builder-emulator-container .cf-device')?.getAttribute('data-screen-message') === 'BUILDING...');
+    await sleep(300);
+    await r.shot(page, 'emulator-building', EMU_COLUMN);
+    await page.waitForFunction(() => /^BUILD FAILED/.test(document.querySelector('#builder-emulator-container .cf-device')?.getAttribute('data-screen-message') || ''), null, { timeout: 180000 });
+    await page.getByRole('button', { name: 'No thanks', exact: true }).waitFor();
+    await r.shot(page, 'emulator-share-error');
+    // A failed build asks whether to share the error; the docs picture of the
+    // emulator is taken after "No thanks".
+    await page.getByRole('button', { name: 'No thanks', exact: true }).click();
+    await sleep(800);
+    await screen.scrollIntoViewIfNeeded();
+    await r.shot(page, 'emulator-build-failed', EMU_COLUMN);
+  } finally {
+    await page.__context.close();
+  }
+};
+
 // 7. 3D: open the 3D tab, Add art > Build a 3D model, name it, Create.
 // Stills: the Add art menu with Build a 3D model, the New model dialog,
 // the empty model, and Free starters with the Starter Models.

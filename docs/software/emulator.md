@@ -52,6 +52,14 @@ The emulator's screen shows where the build is:
 | **BUILDING...** | The studio is compiling your code. |
 | **BUILD FAILED** / See the message below | The build stopped. The message under the emulator says what went wrong. |
 
+![The emulator while a build runs: the device screen says BUILDING... and the build button says COMPILING...](../assets/media/emulator-building.png)
+
+![The emulator after a failed build: the device screen says BUILD FAILED, and a red message under it names the line with the error, with Copy error and Retry build buttons](../assets/media/emulator-build-failed.png)
+
+When a build fails, the studio may also ask whether to share the error with the Cyber Fidget team. If you press **Share with the team**, it sends the error message, your app name and which code generator you used; it sends your code only if you also tick the box. **No thanks** closes it and sends nothing.
+
+![The Share this error? box over the studio, with a checkbox to also share your code and the buttons No thanks and Share with the team](../assets/media/emulator-share-error.png)
+
 !!! warning "Keep private information out of code"
     Builds on your computer keep your code on your computer. If the studio uses the build server instead, that build is public. Keep personal information and secrets out of your code either way.
 

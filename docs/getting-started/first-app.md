@@ -31,7 +31,12 @@ Press **Code from Blank Template**. A box opens with three choices:
 - **Code Name**: filled in for you. It becomes the file names and the class name in your code, and it is the text the starter app draws on the screen.
 - **Menu Category**: where your app will sit in the device's menu. The default is **Tools**. You can also pick Screensavers, Games, Examples or Media.
 
-Pick a one-word App Name, such as `Hello`. Short names give short, predictable code names. If you type two words, the studio joins them and starts each word with a capital letter (for example "Hello Fidget" gives the code name `HelloFidget`), so the text on the screen may not match what you typed.
+Pick a one-word App Name, such as `Hello`: the studio joins the words of a longer name and starts each one with a capital letter, so the text on the screen may not match what you typed.
+
+| App Name | Code Name |
+|----------|-----------|
+| `Hello` | `Hello` |
+| `Hello Fidget` | `HelloFidget` |
 
 ![The Code from Blank Template box with App Name, Code Name and Menu Category fields and a Create button](../assets/first-app/blank-template-dialog.png)
 
@@ -86,7 +91,11 @@ Change the text between the quote marks to anything you like, for example `Hi th
 
 Press **REBUILD & RUN** in the welcome panel on the right, or **REBUILD** in the emulator panel.
 
-The studio compiles your code (turns it into a program the emulator can run). When building on your computer is available, the first build downloads about 23 MB of build tools, so it takes longer. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time. While it works, the emulator's screen says **BUILDING...**. When it succeeds, your app starts in the emulator. If the build fails, the screen says **BUILD FAILED** and the message under the emulator says what went wrong.
+The studio compiles your code (turns it into a program the emulator can run). While it works, the emulator's screen says **BUILDING...**. When it succeeds, your app starts in the emulator.
+
+How long it takes: when building on your computer is available, the first build downloads about 23 MB of build tools, so it takes longer. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time.
+
+If the build fails, the emulator's screen says **BUILD FAILED**. Read the red message under the emulator: it names the line with the problem. Fix that line and press **REBUILD** again. The [emulator page](../software/emulator.md#3-compile) shows what each screen looks like.
 
 Builds sent to the build server have a daily limit. Builds done on your own computer do not count toward it.
 
