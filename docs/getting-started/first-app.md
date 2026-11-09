@@ -95,7 +95,7 @@ The studio compiles your code (turns it into a program the emulator can run). Wh
 
 How long it takes: when building on your computer is available, the first build downloads about 23 MB of build tools, so it takes longer. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time.
 
-If the build fails, the emulator's screen says **BUILD FAILED**. Read the red message under the emulator: it names the line with the problem. Fix that line and press **REBUILD** again. The [emulator page](../software/emulator.md#3-compile) shows what each screen looks like.
+If the build fails, the emulator's screen says **BUILD FAILED**. Read the red message under the emulator. For a mistake in your code it usually gives the line number: fix that line and press **REBUILD** again. If it says something else went wrong, press **Retry build**. The [emulator page](../software/emulator.md#3-compile) shows what each screen looks like.
 
 Builds sent to the build server have a daily limit. Builds done on your own computer do not count toward it.
 
