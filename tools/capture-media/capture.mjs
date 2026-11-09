@@ -825,13 +825,28 @@ scenes['class-join'] = async (r) => {
 // It does not redeem invites, copy lessons, build, save, publish or use a version.
 scenes['class-host-pages'] = async (r) => {
   const page = await r.plainPage();
+  // As in the tour scenes: element shots scroll under the fixed site header, and a local
+  // server shows a sign-in notice because it isn't cyberfidget.com.
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = '.site-header{position:absolute!important}#header-auth-notice{display:none!important}';
+      document.head.appendChild(style);
+    });
+  });
   try {
     // An empty invite query opens the real invite form even for a host.
     // Leave the field empty: no usable invite belongs in public media.
     await page.goto(r.base + '/class/host/?invite=');
     await page.getByRole('button', { name: 'Sign in', exact: true }).waitFor();
     await classShot(r, page.locator('.cfh-invite'), 'class-host-invite-signin');
-    console.log('  Sign in to the local example host account in this browser. Waiting for Your classes.');
+    // CF_CAPTURE_HOST_KEY: the local hosting demo's setup key (tools/class-demo/start.mjs in the
+    // website repo), stored the way the host page stores it, so the scene runs without a person.
+    if (process.env.CF_CAPTURE_HOST_KEY) {
+      await page.evaluate((key) => sessionStorage.setItem('cf_host_key', key), process.env.CF_CAPTURE_HOST_KEY);
+    } else {
+      console.log('  Sign in to the local example host account in this browser. Waiting for Your classes.');
+    }
     await page.goto(r.base + '/class/host/');
     await page.locator('.cfh-class-list').waitFor({ timeout: 180000 });
     await page.setViewportSize({ width: 1280, height: 1000 });
@@ -895,9 +910,14 @@ scenes['class-host-pages'] = async (r) => {
     await page.getByRole('button', { name: 'Make a private copy', exact: true }).waitFor();
     await classShot(r, page.locator('.cfh-lessons'), 'class-lesson-copy');
 
-    await page.goto(r.base + '/class/host/?invite=');
-    await page.getByRole('button', { name: 'Use this invite', exact: true }).waitFor();
-    await classShot(r, page.locator('.cfh-invite'), 'class-host-invite');
+    // The signed-in invite form needs a real GitHub sign-in; the hosting demo's setup key isn't one.
+    if (process.env.CF_CAPTURE_HOST_KEY) {
+      console.log('  skipped class-host-invite.png: it needs a GitHub sign-in (run this scene without CF_CAPTURE_HOST_KEY).');
+    } else {
+      await page.goto(r.base + '/class/host/?invite=');
+      await page.getByRole('button', { name: 'Use this invite', exact: true }).waitFor();
+      await classShot(r, page.locator('.cfh-invite'), 'class-host-invite');
+    }
   } finally { await page.__context.close(); }
 };
 
