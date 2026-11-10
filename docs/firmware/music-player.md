@@ -2,6 +2,9 @@
 
 The Music Player app turns the Cyber Fidget into a portable Bluetooth music player. It reads MP3 files from the SD card, decodes them on the ESP32, and streams audio over BT Classic A2DP to a wireless speaker or headphones.
 
+!!! tip "Just want to play music?"
+    This page is about how the app is built. For adding songs, the buttons and the visualizers, see [Music Player](../software/music-player.md).
+
 ---
 
 ## What is this?
@@ -70,7 +73,7 @@ The audio chain is built from the [arduino-audio-tools](https://github.com/pscha
 
 ```mermaid
 flowchart TB
-    SD["SD Card (SPI)"] --> IDX["AudioSourceIdxSD<br/>scans /music/*.mp3, builds file index"]
+    SD["SD Card (SPI)"] --> IDX["AudioSourceIdxSD<br/>scans /media/ for .mp3 files, builds file index"]
     IDX --> AP["AudioPlayer<br/>manages playback state, drives the pipeline"]
     AP --> DEC["MP3DecoderHelix<br/>real-time MP3 decoding (libhelix, runs in IRAM)"]
     DEC --> SA["SpectrumAnalyzer<br/>passthrough providing volumeRatio() + 16-band FFT"]

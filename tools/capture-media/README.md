@@ -117,6 +117,8 @@ A clip of a click path on the device is made in two steps. `device_screens.py` c
 | Scene | Frames | Files |
 |-------|--------|-------|
 | `device-speaker-eq` | `frames/speaker-eq-motion/` (the recording), `frames/speaker-eq/` (one frame per step: the reference frames for the Enter checks, and the still) | `device-speaker-eq-path.webm` + `.png`: the menu, down to **Settings**, open, down to **Speaker EQ**, open, one press right (**Loud**), one press left (**Balanced**), at the device's own pace; `device-speaker-eq.png`: the Speaker EQ screen on **Balanced** |
+| `device-music-player` | `frames/music-spectrum-motion/`, `frames/music-path-motion/` (recordings), `frames/music-player/` (the reference frames `01-output`, `11-main-browse`, `20-library` and the stills) | `device-music-spectrum-loop.webm` + `.png`: Now Playing with the spectrum visualizer (the hook at the top of the Music Player page); `device-music-play-path.webm` + `.png`: **Audio Output**, **Onboard Speaker**, **Browse Songs**, the first song playing; stills `device-music-output.png`, `-menu`, `-library`, `-paused`, `-volume`, `-output-menu`, `-leds`, `-bt-scanning` |
+| `device-voice-notes` | `frames/voice-notes-rec-motion/` | `device-voice-notes-rec.webm` + `.png`: the recorder ready, Enter, REC for about 7 seconds, Enter, saved (the hook at the top of the Voice Notes page) |
 
 The `speaker-eq` step frames came from firmware 1.6.1, with this command (from this folder; the last two presses leave the preset where it started):
 
@@ -142,6 +144,20 @@ python device_screens.py --port COM30 --out shots --expect refs wait:4 "cmd:laun
 ```
 
 For a visualizer, replace `wait:12 shot:now-playing` with `wait:6 btn:1 wait:1.5 record:on wait:5 record:off` (spectrum) or `wait:6 btn:1 wait:1.5 btn:1 wait:1.5 record:on wait:5 record:off` (amplitude), and pick a frame from the recording. Down steps the visualizer Off, Spectrum, Amplitude, Off, and the player saves the mode when it closes: leave it on Off, as it started.
+
+The `device-music-player` and `device-voice-notes` frames came from firmware 1.7.1 (`local_test`) on the same bench unit and song. Leaving the Music Player after anything has played on the speaker restarts the device on 1.7.1, so these runs end with the device restarting; that is expected and harmless on a bench unit. The settings are saved before it happens. The recordings, from this folder (empty a motion folder before recording again; `enter:` steps before `record:on` also write their reference copy into the output folder, so delete those from the motion folder afterwards):
+
+```sh
+# Spectrum (the Down press turns it on, the closing Up turns it back off)
+python device_screens.py --port COM30 --out frames/music-spectrum-motion --expect frames/music-player wait:4 "cmd:launch Clock" wait:1 "cmd:status clear" "cmd:launch Music Player" wait:2.5 enter:01-output wait:1.5 btn:1 enter:11-main-browse wait:4 enter:20-library wait:5 btn:1 wait:1.5 record:on wait:9 record:off btn:0 wait:0.5 "cmd:launch menu"
+# Open to playing
+python device_screens.py --port COM30 --out frames/music-path-motion --expect frames/music-player wait:4 "cmd:launch Clock" wait:1 "cmd:status clear" "cmd:launch Music Player" wait:2.5 record:on wait:1.2 enter:01-output wait:1.4 btn:1 wait:0.8 enter:11-main-browse wait:2.5 enter:20-library wait:4 record:off
+# Voice Notes: records one note, then deletes it from the list (Right, Enter), so the card is left as it was
+python device_screens.py --port COM30 --out <scratch folder> --allow-unchecked-enter wait:4 "cmd:launch Clock" wait:1 "cmd:status clear" "cmd:launch Voice Notes" wait:2.5 record:on wait:1.5 enter:v-rec wait:7 enter:v-stop wait:2 record:off btn:1 wait:1.2 shot:v-list btn:3 wait:0.8 shot:v-del enter:v-confirm wait:1.2 shot:v-after btn:4 wait:1 btn:4
+node capture.mjs device-music-player device-voice-notes
+```
+
+For Voice Notes, copy only the numbered frames into `frames/voice-notes-rec-motion/`, and check `v-del.png` names the note the run just made before trusting the cleanup. The bench room was quiet, so the level meter barely moves; for a livelier meter, record with music or speech playing near the unit. The stills in `frames/music-player/` are single frames from walks like these (`shot:` steps); `volume.png` is the first Now Playing frame of the path recording, where the volume shows as a song starts. The Bluetooth `bt-scanning.png` was taken 0.3 s into a scan, before any nearby device was listed: never publish a frame that shows other people's device names.
 
 ## Add a scene
 

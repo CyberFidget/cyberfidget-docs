@@ -40,6 +40,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Hz / kHz** | Hertz / kilohertz -- vibrations per second (1 kHz = 1000 Hz); the unit of pitch. Higher is a higher note. |
 | **I2C** | Inter-Integrated Circuit -- serial bus used for the OLED, accelerometer, and fuel gauge. |
 | **I2S** | Inter-IC Sound -- digital audio bus used for the speaker amplifier and MEMS microphone. |
+| **ID3 tags** | Song details (title, artist, album) stored inside an MP3 file. Most music apps and stores fill them in; the Music Player shows them in its list. |
 | **IDE** | Integrated Development Environment -- e.g. the App Builder on the website. |
 | **IndexedDB** | A database built into the browser. The studio uses it for built apps; the companion uses it for its transcription download. |
 | **IPv4 / IPv6** | Internet Protocol version 4 / version 6 - the two kinds of network address. IPv4 is the familiar four-number form, like `192.168.4.1`; IPv6 is the newer, longer form. |
@@ -55,6 +56,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **microSD** | Compact removable Secure Digital memory-card format. |
 | **milli-g** | One thousandth of the acceleration due to gravity; 1000 milli-g is one g. |
 | **MIT License** | A short permissive license: anyone may use, change and share the code as long as the license notice stays with it. Shared app code uses it. |
+| **MP3** | A common compressed music file format (files ending in `.mp3`). It plays on almost any phone, computer or music player. |
 | **ms** | Millisecond - one thousandth of a second. |
 | **NeoPixel** | Adafruit's addressable RGB(W) LED product line; firmware uses a shim that matches its API. |
 | **NTP** | Network Time Protocol; a way to set a clock from a network time server. |
