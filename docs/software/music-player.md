@@ -26,7 +26,9 @@ There are two ways to get them there:
 - **Over WiFi, from your phone or computer.** Open the [Web Portal](../firmware/web-portal.md) and add songs on its **Media** page. No cable needed.
 - **With a card reader.** Take the card out (see [Inserting and removing cards safely](storage.md#inserting-and-removing-cards-safely)), copy your MP3 files into its `media` folder on a computer, and put it back.
 
-The list shows each song as **Artist - Title**, read from the song details stored inside the file (its ID3 tags). A song without them shows its file name instead. Songs are sorted A to Z.
+The list shows each song as **Artist - Title**, read from the song details stored inside the file (its ID3 tags). A song with a title but no artist shows just the title; a song with neither shows its file name. Songs are sorted A to Z.
+
+The Fidget reads the card's songs once each time it starts. If you add or remove songs with a card reader, restart your Fidget afterwards (switch it off and on again, with no USB cable plugged in). Songs added with the Web Portal need no extra step: leaving the portal restarts the Fidget.
 
 ---
 
@@ -58,7 +60,7 @@ The list shows each song as **Artist - Title**, read from the song details store
 
     ![The Music Player menu on a Cyber Fidget: Now Playing highlighted, then Browse Songs, Shuffle: Off and Output](../assets/media/device-music-menu.png){ width="384" }
 
-3. The **Library** lists your songs. The first time, and after you add or remove songs, the Fidget reads the card first and shows **Scanning library...** with a count. Then pick a song and press **Enter**.
+3. The **Library** lists your songs. The first time you open it after the Fidget starts, it may read the card first and show **Scanning library...** with a count. Then pick a song and press **Enter**.
 
     ![The Library on a Cyber Fidget, with one song highlighted: Cyber Fidget - Demo Tones](../assets/media/device-music-library.png){ width="384" }
 
@@ -89,8 +91,6 @@ Move the slider: up is louder, down is quieter, and at the very bottom it is sil
 
 ![Now Playing on a Cyber Fidget showing the volume: V, a full bar, and the volume at the right in place of the times](../assets/media/device-music-volume.png){ width="384" }
 
-The speaker's sound is also shaped by the **Speaker EQ** setting (**Settings > Speaker EQ**). See [Speaker EQ setting](../concepts/audio.md#speaker-eq-setting).
-
 ### Visualizers
 
 Press **Up** or **Down** on Now Playing to swap the bottom row for a visualizer while a song plays. Each press moves to the next one: **Up** goes Off, Amplitude, Spectrum; **Down** goes the other way.
@@ -119,7 +119,7 @@ While a song plays, your Fidget stays awake. Leaving the app stops the music.
 
 When a song ends, the next song in the list plays. After the last song, the music stops.
 
-Choose **Shuffle: Off** in the **Music Player** menu to turn it into **Shuffle: On**. Then **Right** and the end of each song pick a random song, and the music keeps going. Your choice is kept for next time.
+Choose **Shuffle: Off** in the **Music Player** menu to turn it into **Shuffle: On**. Then **Right** and the end of each song pick a random song, and with two or more songs the music keeps going. Your choice is kept for next time.
 
 ---
 
@@ -164,9 +164,13 @@ Press **Enter** on a line to change it:
 |---|---|
 | **Mode** | **Off** (lights off, the starting setting), **Reactive** (the lights follow the music: a soft blue glow when it's quiet, green as it gets louder, red with a white flash on loud beats) or **Pulse** (a slow, gentle blue glow, whatever is playing). |
 | **Back LED**, **Front Top**, **Front Mid**, **Front Bot** | Turn each light on or off. The back light glows dimmer than the front ones. |
-| **Sync** | Moves the lights earlier or later so they match what you hear, from 0 to 300 ms in steps of 25. Bluetooth speakers play the sound a little late; if the lights flash before the beat, raise it. It starts at 150 ms. |
+| **Sync** | Moves the lights (and the visualizers) earlier or later so they match what you hear, from 0 to 300 ms in steps of 25. Bluetooth speakers play the sound a little late; if the lights flash before the beat, raise it. It starts at 150 ms each time you open Music Player. |
 
-Your choices are kept for next time.
+**Sync** is the last line; move down past **Front Bot** to reach it.
+
+![The LEDs menu scrolled down on a Cyber Fidget: Front Top, Front Mid and Front Bot all On, and Sync: 150ms highlighted](../assets/media/device-music-leds-sync.png){ width="384" }
+
+The mode and which lights are on are kept for next time.
 
 ---
 
@@ -175,8 +179,8 @@ Your choices are kept for next time.
 | What you see | What to do |
 |---|---|
 | **No SD card** in the Library | Put a memory card in. See [Storage & SD](storage.md). |
-| **No MP3 files found**, but your songs are in the `media` folder | Copy one MP3 file to the top level of the card as well (not inside any folder), then open **Browse Songs** again. The list still shows only the songs in `media`. |
-| A song you added doesn't show up | Check that it ends in `.mp3` and is inside the `media` folder. Songs added with the [Web Portal](../firmware/web-portal.md) show up after you leave the portal. If you copied songs with a card reader, also delete the file `music.idx` at the top level of the card (the Fidget's saved list of songs); it makes a new one the next time you open **Browse Songs**. |
+| **No MP3 files found**, but your songs are in the `media` folder | Copy one MP3 file to the top level of the card as well (not inside any folder), then restart your Fidget (switch it off and on again, with no USB cable plugged in) and open **Browse Songs**. The list still shows only the songs in `media`. |
+| A song you added doesn't show up | Check that it ends in `.mp3` and is inside the `media` folder, then restart your Fidget. If it still doesn't show up, delete the file `music.idx` at the top level of the card (the Fidget's saved list of songs) and restart again; the Fidget makes a new one. |
 | **Connection Failed** after **Connecting...** | The speaker didn't answer within 15 seconds. Press **Enter**, put the speaker in pairing mode (or turn it off and on), and choose it again. |
 | **Bluetooth needs a restart** | The Fidget's Bluetooth was switched off since it last started, for example by the [Web Portal](../firmware/web-portal.md), which uses the same radio for WiFi. Restart the Fidget (switch it off and on again, with no USB cable plugged in), then open Music Player again. |
 | The Fidget restarts when you leave Music Player | This happens after a song has played on the Fidget's own speaker. It comes back to the menu after a few seconds, and your Music Player settings are kept. |
@@ -191,6 +195,6 @@ For the curious:
 - The Fidget's processor decodes each MP3 file itself as it plays, a little at a time, straight from the memory card.
 - For the built-in speaker, the sound goes over a digital audio connection (I2S) to a small amplifier. For Bluetooth, it is sent with the standard Bluetooth music profile (A2DP), the one phones use.
 - The visualizers and the Reactive lights measure the sound on its way out. Spectrum splits it into 16 ranges of notes with a Fourier transform, a calculation that finds how much of each pitch is in a sound.
-- The list of songs is saved on the card (as `music.idx`), so opening **Browse Songs** is quick after the first time.
+- The list of songs, with each song's title and artist, is saved on the card as `music.idx`.
 
 For the full design (states, audio pipeline, Bluetooth handling), see [Music Player architecture](../firmware/music-player.md) in the Contributors section.

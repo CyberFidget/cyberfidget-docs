@@ -1776,6 +1776,7 @@ scenes['device-music-player'] = async (r) => {
     'volume': 'device-music-volume',
     'output-menu': 'device-music-output-menu',
     'leds-menu': 'device-music-leds',
+    'leds-sync': 'device-music-leds-sync',
     'bt-scanning': 'device-music-bt-scanning',
   };
   for (const [from, name] of Object.entries(stills)) {

@@ -40,7 +40,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Hz / kHz** | Hertz / kilohertz -- vibrations per second (1 kHz = 1000 Hz); the unit of pitch. Higher is a higher note. |
 | **I2C** | Inter-Integrated Circuit -- serial bus used for the OLED, accelerometer, and fuel gauge. |
 | **I2S** | Inter-IC Sound -- digital audio bus used for the speaker amplifier and MEMS microphone. |
-| **ID3 tags** | Song details (title, artist, album) stored inside an MP3 file. Most music apps and stores fill them in; the Music Player shows them in its list. |
+| **ID3 tags** | Song details (such as title, artist and album) stored inside an MP3 file. Most music apps and stores fill them in; the Music Player shows the artist and title in its list. |
 | **IDE** | Integrated Development Environment -- e.g. the App Builder on the website. |
 | **IndexedDB** | A database built into the browser. The studio uses it for built apps; the companion uses it for its transcription download. |
 | **IPv4 / IPv6** | Internet Protocol version 4 / version 6 - the two kinds of network address. IPv4 is the familiar four-number form, like `192.168.4.1`; IPv6 is the newer, longer form. |
