@@ -74,15 +74,15 @@ You can set **Share battery data** from the website too. All of these change the
 
 - **When you connect over USB** on **My Fidget** or in **Studio**, the website may ask **Help improve Cyber Fidget?** if you have not chosen yet:
 
-> Would you share a device health and usage record from this Cyber Fidget? It covers things like battery and charging, when it's on or asleep, restarts, the software version, and how its built-in features get used. It never includes your apps' code, your designs or files, or WiFi names or passwords.
->
-> We keep reports from the same Cyber Fidget together using a device identifier. This helps us improve the hardware and decide what to work on next.
->
-> Your answer is saved on your Cyber Fidget. You can change it any time in its Settings > Updates ("Share battery data") or on My Fidget.
+    > Would you share a device health and usage record from this Cyber Fidget? It covers things like battery and charging, when it's on or asleep, restarts, the software version, and how its built-in features get used. It never includes your apps' code, your designs or files, or WiFi names or passwords.
+    >
+    > We keep reports from the same Cyber Fidget together using a device identifier. This helps us improve the hardware and decide what to work on next.
+    >
+    > Your answer is saved on your Cyber Fidget. You can change it any time in its Settings > Updates ("Share battery data") or on My Fidget.
 
-![The Help improve Cyber Fidget? question on a phone, with What is shared and What the device records links and the Yes, share and No thanks buttons](../assets/media/usage-share-question.png){ width="320" }
+    ![The Help improve Cyber Fidget? question on a phone, with What is shared and What the device records links and the Yes, share and No thanks buttons](../assets/media/usage-share-question.png){ width="320" }
 
-The buttons are **Yes, share** and **No thanks**. Your answer is saved on the Fidget, so it applies on every computer and browser you use with it. Closing the question without answering saves nothing and sends nothing; it asks again on a later visit, never twice in the same browser session.
+    The buttons are **Yes, share** and **No thanks**. Your answer is saved on the Fidget, so it applies on every computer and browser you use with it. Closing the question without answering saves nothing and sends nothing; it asks again on a later visit, never twice in the same browser session.
 
 - **On My Fidget**, use **Usage sharing: On / Off / Not set** in the device panel. Over the USB cable the change is made on the Fidget straight away. For a [linked Fidget](link-your-fidget.md) you can also change it from your account without the cable. The Fidget switches the next time it checks in, and until then the page shows **Turning on: your Fidget will switch next time it checks in** (or **Turning off**, for turning it off).
 
