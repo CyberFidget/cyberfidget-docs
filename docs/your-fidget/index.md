@@ -179,7 +179,7 @@ After this page you will know where to find each part of using and looking after
 
     ---
 
-    Choose whether to share your Fidget's battery record. It is off until you turn it on.
+    Choose whether to share your Fidget's device health and usage record. It is off until you turn it on.
 
     [Battery data](../software/battery-data.md)
 
