@@ -23,12 +23,12 @@ Songs go in the `media` folder on the memory card. Folders inside `media` work t
 
 There are two ways to get them there:
 
-- **Over WiFi, from your phone or computer.** Open the [Web Portal](../firmware/web-portal.md) and add songs on its **Media** page. No cable needed.
+- **Over WiFi, from your phone or computer.** Add songs with the [Web Portal](../firmware/web-portal.md). No cable needed.
 - **With a card reader.** Take the card out (see [Inserting and removing cards safely](storage.md#inserting-and-removing-cards-safely)), copy your MP3 files into its `media` folder on a computer, and put it back.
 
 The list shows each song as **Artist - Title**, read from the song details stored inside the file (its ID3 tags). A song with a title but no artist shows just the title; a song with neither shows its file name. Songs are sorted A to Z.
 
-The Fidget reads the card's songs once each time it starts. If you add or remove songs with a card reader, restart your Fidget afterwards (switch it off and on again, with no USB cable plugged in). Songs added with the Web Portal need no extra step: leaving the portal restarts the Fidget.
+The Fidget looks up the card's songs the first time you open **Browse Songs** after it starts, and keeps that list until it restarts. If you add or remove songs with a card reader, restart your Fidget afterwards (switch it off and on again, with no USB cable plugged in). Songs added with the Web Portal need no extra step: leaving the portal restarts the Fidget.
 
 ---
 
@@ -164,7 +164,7 @@ Press **Enter** on a line to change it:
 |---|---|
 | **Mode** | **Off** (lights off, the starting setting), **Reactive** (the lights follow the music: a soft blue glow when it's quiet, green as it gets louder, red with a white flash on loud beats) or **Pulse** (a slow, gentle blue glow, whatever is playing). |
 | **Back LED**, **Front Top**, **Front Mid**, **Front Bot** | Turn each light on or off. The back light glows dimmer than the front ones. |
-| **Sync** | Moves the lights (and the visualizers) earlier or later so they match what you hear, from 0 to 300 ms in steps of 25. Bluetooth speakers play the sound a little late; if the lights flash before the beat, raise it. It starts at 150 ms each time you open Music Player. |
+| **Sync** | Moves the lights (and the visualizers) earlier or later so they match what you hear, from 0 to 300 ms in steps of 25. Bluetooth speakers play the sound a little late; if the lights flash before the beat, raise it. It may be back at 150 ms when you open Music Player again. |
 
 **Sync** is the last line; move down past **Front Bot** to reach it.
 
@@ -180,7 +180,7 @@ The mode and which lights are on are kept for next time.
 |---|---|
 | **No SD card** in the Library | Put a memory card in. See [Storage & SD](storage.md). |
 | **No MP3 files found**, but your songs are in the `media` folder | Copy one MP3 file to the top level of the card as well (not inside any folder), then restart your Fidget (switch it off and on again, with no USB cable plugged in) and open **Browse Songs**. The list still shows only the songs in `media`. |
-| A song you added doesn't show up | Check that it ends in `.mp3` and is inside the `media` folder, then restart your Fidget. If it still doesn't show up, delete the file `music.idx` at the top level of the card (the Fidget's saved list of songs) and restart again; the Fidget makes a new one. |
+| A song you added doesn't show up | Check that it ends in `.mp3` and is inside the `media` folder, then restart your Fidget. If it still doesn't show up, delete the file `music.idx` at the top level of the card (the Fidget's saved list of songs) and restart again. |
 | **Connection Failed** after **Connecting...** | The speaker didn't answer within 15 seconds. Press **Enter**, put the speaker in pairing mode (or turn it off and on), and choose it again. |
 | **Bluetooth needs a restart** | The Fidget's Bluetooth was switched off since it last started, for example by the [Web Portal](../firmware/web-portal.md), which uses the same radio for WiFi. Restart the Fidget (switch it off and on again, with no USB cable plugged in), then open Music Player again. |
 | The Fidget restarts when you leave Music Player | This happens after a song has played on the Fidget's own speaker. It comes back to the menu after a few seconds, and your Music Player settings are kept. |
