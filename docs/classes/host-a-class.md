@@ -12,7 +12,7 @@ Students join at [cyberfidget.com/class/](https://cyberfidget.com/class/) with t
 
 On the join page, students enter **Event code or your class key** and **Your name**. A first name or nickname is enough. **Team** is optional. They read the sharing notice, select **I accept the sharing notice.**, then choose **Join**.
 
-![Class join form with the code, name, optional team, sharing notice and Join button](../assets/media/class-join.png)
+![Class join form with the code, name, optional team, sharing notice and Join button](../assets/media/class-join.png){ width="520" }
 
 Each student gets a **class space**: their own Studio workspace with the lesson steps. Studio is the browser tool for making apps. The host can see everything in the class space.
 
@@ -25,7 +25,7 @@ Each student gets a **class space**: their own Studio workspace with the lesson 
 | Show and tell | Lists submitted apps for review and sharing with the class. |
 | Class bestiary | Combines approved creatures from the creature lesson into one catching game. A bestiary is a collection of creatures. |
 
-![Example class overview with the host view, student space and shared screen](../assets/media/class-tour-overview.png)
+![Example class overview with the host view, student space and shared screen](../assets/media/class-tour-overview.png){ width="520" }
 
 ## Try it first
 
@@ -33,16 +33,33 @@ The [guided example class](https://cyberfidget.com/class/demo/) puts the host vi
 
 ### Try it in under a minute
 
-1. In the host view, press **Unlock next step**. A moment later, the student's space has the next step.
-2. Under **Show and tell**, press **Show on screen** next to **Blob the creature**. It starts playing on the shared screen.
-3. Type a message under **Announce** and press **Send**. The student and shared screen both show it.
-4. Press **Guide** at the top of the host view to read the lesson notes.
+#### Step 1 - Unlock the next step
 
-The pictures below show these controls in the example. Building apps is turned off there. The example includes apps you can show.
+In the host view, press **Unlock next step**. A moment later, the student's space has the next step.
 
-On a phone, use the **Host**, **Student** and **Screen** tabs to switch views.
+![Host session controls with Unlock next step, Timer and Announce](../assets/media/class-host-controls.png){ width="520" }
 
-![Example class at phone width with Host, Student and Screen tabs](../assets/media/class-tour-phone.png){ width="390" }
+#### Step 2 - Show an app on the shared screen
+
+Under **Show and tell**, press **Show on screen** next to **Blob the creature**. It starts playing on the shared screen.
+
+![Host Show and tell list with Show on screen controls](../assets/media/class-show-and-tell.png){ width="520" }
+
+#### Step 3 - Send a message
+
+Type a message under **Announce** and press **Send**. The student and shared screen both show it. **Announce** is in the host controls shown in step 1.
+
+#### Step 4 - Read the lesson notes
+
+Press **Guide** at the top of the host view to read the lesson notes.
+
+![Host-only Guide panel with notes for the current lesson step](../assets/media/class-guide.png){ width="520" }
+
+Building apps is turned off in the example. The example includes apps you can show.
+
+On a wide screen, the example shows the host view, the student's space and the shared screen side by side. On a narrow screen, they become **Host**, **Student** and **Screen** tabs, as in this picture.
+
+![Example class on a narrow screen with Host, Student and Screen tabs](../assets/media/class-tour-phone.png){ width="390" }
 
 ## Run a session
 
@@ -59,13 +76,13 @@ Keep the host view on your computer. Let students work in their class spaces.
 | **Clear timer** | Remove the countdown. |
 | **Announce** / **Send** | Show a message in student spaces and on the shared screen. |
 
-![Host session controls with Pause, lesson steps, Timer and Announce](../assets/media/class-host-controls.png)
+![Host session controls with Pause, lesson steps, Timer and Announce](../assets/media/class-host-controls.png){ width="520" }
 
-![Paused host session with Resume available](../assets/media/class-host-paused.png)
+![Paused host session with Resume available](../assets/media/class-host-paused.png){ width="520" }
 
 Students see the unlocked lesson steps in their class space. Give them time to try each step before unlocking another.
 
-![Student class space with unlocked lesson steps and their goals](../assets/media/class-student-steps.png)
+![Student class space with unlocked lesson steps and their goals](../assets/media/class-student-steps.png){ width="520" }
 
 ### Choose what the room sees
 
@@ -73,55 +90,73 @@ In a real class, choose **Open shared screen** at the top of the host view. Put 
 
 Under **Show and tell**, use **Show on screen** on an approved app. Use **Stop showing** to return to the lesson step, or the welcome view if there is no current step.
 
-![Host Show and tell list with approval states and Show on screen controls](../assets/media/class-show-and-tell.png)
+![Host Show and tell list with approval states and Show on screen controls](../assets/media/class-show-and-tell.png){ width="520" }
 
-![Shared screen playing the creature app beside its code](../assets/media/class-shared-app.png)
+![Shared screen playing the creature app beside its code](../assets/media/class-shared-app.png){ width="520" }
 
 With **Safety mode**, you approve each app before the class sees it. Choose **Review to approve** to inspect an app. Choose **Approve this version** when it is ready to share.
 
-![App review with Approve this version visible](../assets/media/class-host-review.png)
+![App review with Approve this version visible](../assets/media/class-host-review.png){ width="520" }
 
 For the creature lesson, **Class bestiary** collects approved creatures in one game. In a real class, choose **Build the class bestiary**, then **Show on the shared screen**. The example class has this game built already.
 
-![Class bestiary with approved creatures and its build and shared-screen controls](../assets/media/class-bestiary.png)
+Collecting everyone's approved work into one thing the whole room sees together is a good pattern for other lessons too, and hosts are encouraged to use it. Show and tell already works this way for any lesson: students submit apps, you approve them and show them on the shared screen.
+
+![Class bestiary with approved creatures and its build and shared-screen controls](../assets/media/class-bestiary.png){ width="520" }
 
 ### Use the lesson guide
 
 Choose **Guide** at the top of the host view. It appears when the lesson pack has host notes. The guide is for hosts only. It covers what to say, questions to ask and places where students get stuck.
 
-![Host-only Guide panel with notes for the current lesson step](../assets/media/class-guide.png)
+![Host-only Guide panel with notes for the current lesson step](../assets/media/class-guide.png){ width="520" }
 
 For a real class, **Print take-home cards** opens printable class keys for students to take home. A class key is a student's code for returning to their class work.
 
-![Real host view header with Open shared screen](../assets/media/class-host-live-controls.png)
+![Real host view header with Open shared screen](../assets/media/class-host-live-controls.png){ width="520" }
 
-![Real host session with Start and Print take-home cards](../assets/media/class-host-live-session.png)
+![Real host session with Start and Print take-home cards](../assets/media/class-host-live-session.png){ width="520" }
 
 ## Who can host
 
 You need hosting access on your Cyber Fidget account. The Cyber Fidget team can send you an invite code. Without an invite, [get in touch through the contact page](https://cyberfidget.com/contact/) about your class, club or event.
 
+![Example class invitation with Get in touch linking to the contact page](../assets/media/class-get-in-touch.png){ width="520" }
+
 GitHub is a website for storing and sharing code. Cyber Fidget uses your GitHub account to sign you in.
 
-1. Open your invite link, or open the [host page](https://cyberfidget.com/class/host/) and enter your code in **Invite code** under **Have an invite code?**.
-2. Choose **Sign in** if you are signed out. Sign in with GitHub.
-3. Choose **Use this invite** to get hosting access.
+### Step 1 - Open your invite
 
-![Host page invite form while signed out, with Invite code and Sign in](../assets/media/class-host-invite-signin.png)
+Open your invite link, or open the [host page](https://cyberfidget.com/class/host/) and enter your code in **Invite code** under **Have an invite code?**.
 
-![Host page invite form while signed in, with Invite code and Use this invite](../assets/media/class-host-invite.png)
+### Step 2 - Sign in
 
-![Example class invitation with Get in touch linking to the contact page](../assets/media/class-get-in-touch.png)
+Choose **Sign in** if you are signed out. Sign in with GitHub.
 
-With hosting access, open the [host page](https://cyberfidget.com/class/host/). It shows **Your classes** and a **New class** form. Fill in the class details, choose a lesson pack and use **Create class**.
+![Host page invite form while signed out, with Invite code and Sign in](../assets/media/class-host-invite-signin.png){ width="520" }
 
-![Host page with Your classes and the New class details](../assets/media/class-host-setup.png)
+### Step 3 - Use the invite
 
-![Create class button at the end of the class form](../assets/media/class-create-button.png)
+Choose **Use this invite** to get hosting access.
+
+![Host page invite form while signed in, with Invite code and Use this invite](../assets/media/class-host-invite.png){ width="520" }
+
+### Step 4 - Open the host page
+
+With hosting access, open the [host page](https://cyberfidget.com/class/host/). It shows **Your classes** and a **New class** form.
+
+![Host page with Your classes and the New class details](../assets/media/class-host-setup.png){ width="520" }
+
+### Step 5 - Create the class
+
+Fill in the class details, choose a lesson pack and use **Create class**.
+
+![Create class button at the end of the class form](../assets/media/class-create-button.png){ width="520" }
+
+### Step 6 - Add co-hosts (optional)
 
 The person who creates a class can add co-hosts: other people who help run it. Under **Class hosts**, enter their **GitHub login** and choose **Add co-host**. A GitHub login is the username on their GitHub account. Choose someone who has signed in to the website and has hosting access.
 
-![Class hosts section with GitHub login and Add co-host](../assets/media/class-cohosts.png)
+![Class hosts section with GitHub login and Add co-host](../assets/media/class-cohosts.png){ width="520" }
 
 ## Lesson packs
 
@@ -133,24 +168,47 @@ A lesson pack is a set of starting projects and lesson steps. Choose one when yo
 | Game jam starter | Reshape a ready-to-run dot game and a blank canvas around the jam's theme. |
 | Hackathon kit | Borrow from three small apps: a reaction timer, a light show and a drawing toy. |
 
-![Lesson pack choices in the class creation form](../assets/media/class-lesson-packs.png)
+![Lesson pack choices in the class creation form](../assets/media/class-lesson-packs.png){ width="520" }
 
 ## Edit your class's lessons
 
 Prepare the lessons before students join. In the host view, find **Edit this class's lessons** below the class settings. This button appears for classes whose lessons can be edited.
 
-![Host view with Edit this class's lessons below the class settings](../assets/media/class-lesson-edit-button.png)
+### Step 1 - Open the lesson editor
 
-1. Choose **Edit this class's lessons**, then **Make a private copy** if you have not made one for this class.
-2. Choose a **Lesson step**. Change its title, goal, instructions or starting code using the fields below.
-3. Choose **Check it builds** to check the selected step's code. Check each step students use. If a check fails, fix the code and check again.
-4. Choose **Save draft** to keep work in progress. A draft is a saved copy you can keep editing.
-5. Choose **Publish version** when the lessons are ready. A version is a saved set of lessons.
-6. Choose **Use this version** to select that published version for this class. Publishing alone does not change the class's lessons.
+Choose **Edit this class's lessons**.
 
-![Lesson editor before making a private copy](../assets/media/class-lesson-copy.png)
+![Host view with Edit this class's lessons below the class settings](../assets/media/class-lesson-edit-button.png){ width="520" }
 
-![Lesson editor with a step loaded, its text and starting code fields, build check and host notes](../assets/media/class-lesson-editor.png)
+### Step 2 - Make a private copy
+
+Choose **Make a private copy** if you have not made one for this class.
+
+![Lesson editor before making a private copy](../assets/media/class-lesson-copy.png){ width="520" }
+
+### Step 3 - Change a lesson step
+
+Choose a **Lesson step**. Change its title, goal, instructions or starting code using the fields below.
+
+![Lesson editor with a step loaded, its text and starting code fields, build check and host notes](../assets/media/class-lesson-editor.png){ width="520" }
+
+### Step 4 - Check it builds
+
+Choose **Check it builds** to check the selected step's code. Check each step students use. If a check fails, fix the code and check again.
+
+### Step 5 - Save a draft
+
+Choose **Save draft** to keep work in progress. A draft is a saved copy you can keep editing. The publish controls, including **Save draft**, are at the bottom of the editor.
+
+![Bottom of the lesson editor with the unchecked-step warning, Save draft, Publish version and Use this version](../assets/media/class-lesson-publish.png){ width="520" }
+
+### Step 6 - Publish a version
+
+Choose **Publish version** when the lessons are ready. A version is a saved set of lessons. Check the steps before publishing. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build.
+
+### Step 7 - Use the version
+
+Choose **Use this version** to select that published version for this class. Publishing alone does not change the class's lessons.
 
 | Field or control | What it changes |
 | --- | --- |
@@ -163,9 +221,5 @@ Prepare the lessons before students join. In the host view, find **Edit this cla
 | **Saved versions** | Opens a saved draft or published version. Choose a published version before using **Use this version**. |
 
 Guide notes are for class hosts only. Drawings stay as they are in this version; the lesson editor changes text and code.
-
-The publish controls are at the bottom of the editor. Check the steps before publishing. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build.
-
-![Bottom of the lesson editor with the unchecked-step warning, Save draft, Publish version and Use this version](../assets/media/class-lesson-publish.png)
 
 A class keeps its lesson version once it has started, or once a student has joined or saved work. **Use this version** is then unavailable. You can still prepare other versions in the editor.
