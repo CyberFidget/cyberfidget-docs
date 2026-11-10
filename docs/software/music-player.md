@@ -111,7 +111,7 @@ Your choice is kept for next time.
 
 **Back** goes to the **Music Player** menu and the song keeps playing, so you can look through the menus or pick another song while you listen. **Now Playing** in that menu takes you back to it.
 
-While a song plays, your Fidget stays awake. Leaving the app stops the music, and the Fidget remembers the song and where you were. Next time, open Music Player, choose your output and then **Now Playing** to carry on from there.
+While a song plays, your Fidget stays awake. Leaving the app stops the music, and the Fidget remembers the song and where you were. Next time, open Music Player, choose your output and then **Now Playing** to carry on from there. If that song is no longer on the card, the Library opens instead.
 
 ---
 
@@ -156,7 +156,7 @@ The fourth item in the **Music Player** menu shows how sound is going out:
 | A Bluetooth speaker | **Bluetooth** | **Connected:** and the speaker's name; **Disconnect** (back to **Audio Output**); **Forget All Devices** (clears the remembered speakers) |
 | The Fidget's speaker | **Output** | **Output: Onboard Speaker**; **Switch Output...** (back to **Audio Output**, to pick a Bluetooth speaker) |
 
-![The Bluetooth menu on a Cyber Fidget: Connected: Nothing Headp... (the name runs off the screen), then Disconnect and Forget All Devices](../assets/media/device-music-bt-menu.png){ width="384" }
+![The Bluetooth menu on a Cyber Fidget: Connected: and the headphones' name, cut off at the right edge, then Disconnect and Forget All Devices](../assets/media/device-music-bt-menu.png){ width="384" }
 
 ![The Output menu on a Cyber Fidget: Output: Onboard Speaker, then Switch Output...](../assets/media/device-music-output-menu.png){ width="384" }
 
