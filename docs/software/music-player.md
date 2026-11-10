@@ -111,7 +111,7 @@ Your choice is kept for next time.
 
 **Back** goes to the **Music Player** menu and the song keeps playing, so you can look through the menus or pick another song while you listen. **Now Playing** in that menu takes you back to it.
 
-While a song plays, your Fidget stays awake. Leaving the app stops the music.
+While a song plays, your Fidget stays awake. Leaving the app stops the music, and the Fidget remembers the song and where you were. Next time, open Music Player, choose your output and then **Now Playing** to carry on from there.
 
 ---
 
@@ -129,11 +129,19 @@ Bluetooth speakers and Bluetooth headphones both work.
 
 1. Put your speaker or headphones in pairing mode (see their instructions; often you hold the Bluetooth or power button until a light flashes).
 2. Open **Media > Music Player**. On **Audio Output**, choose **Scan for new...**.
-3. The Fidget searches for about 12 seconds and lists what it finds. Each name has stars after it for signal strength: `(***)` is strong, `(*)` is weak. **Back** stops the search.
+3. The Fidget searches for about 12 seconds and lists what it finds. Each name has stars after it for signal strength: `(***)` is strong, `(*)` is weak; a long name can push the stars off the edge of the screen. **Back** stops the search.
 
     ![The Scanning screen on a Cyber Fidget: Searching in the middle and scanning... at the bottom right](../assets/media/device-music-bt-scanning.png){ width="384" }
 
-4. Choose your speaker with **Enter**. The screen shows **Connecting...** and the speaker's name, then the **Music Player** menu, with `BT` in its bottom-right corner.
+    ![The Scanning screen listing one pair of headphones found: Nothing Headphone (1), highlighted](../assets/media/device-music-bt-results.png){ width="384" }
+
+4. Choose your speaker with **Enter**. The screen shows **Connecting...** and the speaker's name; this can take up to 15 seconds. Then the **Music Player** menu opens, with `BT` in its bottom-right corner.
+
+    ![The Bluetooth screen on a Cyber Fidget: Connecting.. above the name Nothing Headphone (1)](../assets/media/device-music-bt-connecting.png){ width="384" }
+
+On Now Playing, the top bar shows a Bluetooth symbol instead of `spk`.
+
+![Now Playing on a Cyber Fidget playing through Bluetooth headphones: a Bluetooth symbol at the top left, the song, || Paused, 0:17 played and -0:23 left](../assets/media/device-music-bt-playing.png){ width="384" }
 
 The Fidget remembers up to 8 speakers. Next time, they are listed on **Audio Output** below **Onboard Speaker** (the one you used last comes first): choose yours to connect, with no scan.
 
@@ -147,6 +155,8 @@ The fourth item in the **Music Player** menu shows how sound is going out:
 |---|---|---|
 | A Bluetooth speaker | **Bluetooth** | **Connected:** and the speaker's name; **Disconnect** (back to **Audio Output**); **Forget All Devices** (clears the remembered speakers) |
 | The Fidget's speaker | **Output** | **Output: Onboard Speaker**; **Switch Output...** (back to **Audio Output**, to pick a Bluetooth speaker) |
+
+![The Bluetooth menu on a Cyber Fidget: Connected: Nothing Headp... (the name runs off the screen), then Disconnect and Forget All Devices](../assets/media/device-music-bt-menu.png){ width="384" }
 
 ![The Output menu on a Cyber Fidget: Output: Onboard Speaker, then Switch Output...](../assets/media/device-music-output-menu.png){ width="384" }
 
@@ -164,13 +174,13 @@ Press **Enter** on a line to change it:
 |---|---|
 | **Mode** | **Off** (lights off, the starting setting), **Reactive** (the lights follow the music: a soft blue glow when it's quiet, green as it gets louder, red with a white flash on loud beats) or **Pulse** (a slow, gentle blue glow, whatever is playing). |
 | **Back LED**, **Front Top**, **Front Mid**, **Front Bot** | Turn each light on or off. The back light glows dimmer than the front ones. |
-| **Sync** | Moves the lights (and the visualizers) earlier or later so they match what you hear, from 0 to 300 ms in steps of 25. Bluetooth speakers play the sound a little late; if the lights flash before the beat, raise it. It may be back at 150 ms when you open Music Player again. |
+| **Sync** | Moves the lights (and the visualizers) earlier or later so they match what you hear, from 0 to 300 ms in steps of 25. Bluetooth speakers play the sound a little late; if the lights flash before the beat, raise it. |
 
 **Sync** is the last line; move down past **Front Bot** to reach it.
 
 ![The LEDs menu scrolled down on a Cyber Fidget: Front Top, Front Mid and Front Bot all On, and Sync: 150ms highlighted](../assets/media/device-music-leds-sync.png){ width="384" }
 
-The mode and which lights are on are kept for next time.
+All of these settings are kept for next time.
 
 ---
 
@@ -179,11 +189,10 @@ The mode and which lights are on are kept for next time.
 | What you see | What to do |
 |---|---|
 | **No SD card** in the Library | Put a memory card in. See [Storage & SD](storage.md). |
-| **No MP3 files found**, but your songs are in the `media` folder | Copy one MP3 file to the top level of the card as well (not inside any folder), then restart your Fidget (switch it off and on again, with no USB cable plugged in) and open **Browse Songs**. The list still shows only the songs in `media`. |
-| A song you added doesn't show up | Check that it ends in `.mp3` and is inside the `media` folder, then restart your Fidget. If it still doesn't show up, delete the file `music.idx` at the top level of the card (the Fidget's saved list of songs) and restart again. |
+| **No MP3 files found** | Check that your songs end in `.mp3` and are inside the `media` folder (or a folder inside it). If you just copied them with a card reader, restart your Fidget (switch it off and on again, with no USB cable plugged in). |
+| A song you added doesn't show up | Check that it ends in `.mp3` and is inside the `media` folder, then restart your Fidget. |
 | **Connection Failed** after **Connecting...** | The speaker didn't answer within 15 seconds. Press **Enter**, put the speaker in pairing mode (or turn it off and on), and choose it again. |
 | **Bluetooth needs a restart** | The Fidget's Bluetooth was switched off since it last started, for example by the [Web Portal](../firmware/web-portal.md), which uses the same radio for WiFi. Restart the Fidget (switch it off and on again, with no USB cable plugged in), then open Music Player again. |
-| The Fidget restarts when you leave Music Player | This happens after a song has played on the Fidget's own speaker. It comes back to the menu after a few seconds, and your Music Player settings are kept. |
 | No sound from the speaker | Move the slider up: at the very bottom it is silent. |
 
 ---

@@ -1778,6 +1778,10 @@ scenes['device-music-player'] = async (r) => {
     'leds-menu': 'device-music-leds',
     'leds-sync': 'device-music-leds-sync',
     'bt-scanning': 'device-music-bt-scanning',
+    'bt-results': 'device-music-bt-results',
+    'bt-connecting': 'device-music-bt-connecting',
+    'bt-menu': 'device-music-bt-menu',
+    'bt-playing': 'device-music-bt-playing',
   };
   for (const [from, name] of Object.entries(stills)) {
     fs.copyFileSync(path.join(HERE, 'frames', 'music-player', from + '.png'), path.join(r.out, name + '.png'));
