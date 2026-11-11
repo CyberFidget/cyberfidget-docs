@@ -208,7 +208,7 @@ display.fillRect(PADDLE_X, paddleY, 3, PADDLE_H);
 
 `int` is a whole number. `static` at the top of the file keeps a variable alive between calls to `update()`, so `paddleY` remembers its value from one frame to the next. `const` means the value never changes: the paddle's x position and height are fixed, so they are `const` and written in capitals as a reminder. `sliderPosition_8Bits_Inverted_Filtered` reads 0 with the slider at the bottom and 255 at the top. `map()` turns that 0-255 range into a screen position from 50 (low on the screen) to 0 (the top). The screen is 64 pixels tall and y counts down from the top, so `64 - PADDLE_H` is the lowest the paddle can go and still fit. `display.fillRect(x, y, width, height)` draws a filled rectangle 3 pixels wide.
 
-**Press REBUILD & RUN** (the first build of a new app; for later builds, use **REBUILD**). You see a short bar on the right. Drag the slider up and down: the bar follows it.
+**Press REBUILD.** You see a short bar on the right. Drag the slider up and down: the bar follows it.
 
 !!! tip "Make it your own"
     `PADDLE_H` is the paddle's height: make it smaller for a harder game. `PADDLE_X` moves the paddle sideways. Later steps use both names, so the catch check follows whatever you choose. Keep `PADDLE_X` below 125 so the paddle stays on the screen.

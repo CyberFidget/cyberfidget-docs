@@ -16,6 +16,18 @@ On the join page, students enter **Event code or your class key** and **Your nam
 
 Each student gets a **class space**: their own Studio workspace with the lesson steps. Studio is the browser tool for making apps. The host can see everything in the class space.
 
+### Inside a class space
+
+The emulator, the on-screen copy of the device, is always visible, and so is its **REBUILD** button directly under it. The build status shows next to **REBUILD**. If the class builds on the build server, the number of builds left shows there as a count such as **30/30 left**, and the **?** next to it opens **Settings**, under **BUILDING**, where **How builds work** is explained. A short note that server builds are public stays in view.
+
+When the steps are open, the class space has three columns: the steps, the code, and the device column with the emulator. The steps column starts closed. Press the step button in the top bar to open or close it. The **Console**, which shows build messages, is a strip at the bottom. On a short screen the emulator shrinks so everything still fits.
+
+Under the emulator, a task card shows one task at a time. Press **DONE - NEXT TASK** to move on. A bar shows progress through the step. **ALL STEPS** opens the full list. After the last task, the button becomes **SUBMIT MY PROJECT**.
+
+### Class key
+
+The class key is the code a student uses to return to their work. The yellow **CLASS KEY** button in the class bar shows it (on a phone the button reads **KEY**). After a student joins, a prompt asks them to write the key down. They can use **COPY**, then press **I WROTE IT DOWN** when it is written. A dot stays on the button until they confirm. Students are reminded again when they leave, and when you end the class while they still have it open.
+
 | Part | What it does |
 | --- | --- |
 | Host view | Lets you run the session and see everyone's work. |

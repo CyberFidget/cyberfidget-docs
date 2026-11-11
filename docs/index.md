@@ -124,7 +124,7 @@ See the [Product overview](product/overview.md) for the full picture, or [Hardwa
 </div>
 
 !!! success "No device? No problem."
-    You can run real Cyber Fidget apps in your browser. Write or generate an app in the [studio](https://cyberfidget.com/create/), press **REBUILD & RUN** in the welcome panel (or **REBUILD** in the emulator panel), and it runs in an on-screen emulator with the same buttons, slider, screen and lights. See the [Browser Emulator](software/emulator.md) guide.
+    You can run real Cyber Fidget apps in your browser. Write or generate an app in the [studio](https://cyberfidget.com/create/), press **REBUILD** under the emulator, and it runs in an on-screen emulator with the same buttons, slider, screen and lights. See the [Browser Emulator](software/emulator.md) guide.
 
 !!! note "Want to work on the firmware itself?"
     Most people never need this. The [Arduino route](getting-started/first-flash-arduino.md) installs firmware from your own toolchain, and the [firmware on GitHub](https://github.com/cyberfidget/cyberfidget-firmware) has the full source, the app functions and the emulator.

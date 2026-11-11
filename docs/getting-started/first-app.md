@@ -82,13 +82,13 @@ Change the text between the quote marks to anything you like, for example `Hi th
 !!! warning "Keep private information out of code"
     Builds on your computer keep your code on your computer. If the studio uses the build server instead, that build is public. Keep personal information and secrets out of your code either way.
 
-Press **REBUILD & RUN** in the welcome panel on the right, or **REBUILD** in the emulator panel.
+Press **REBUILD** directly under the emulator.
 
 The studio compiles your code (turns it into a program the emulator can run). When building on your computer is available, the first build downloads about 23 MB of build tools, so it takes longer. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time. When it succeeds, your app starts in the emulator.
 
 Builds sent to the build server have a daily limit. Builds done on your own computer do not count toward it.
 
-On a phone, the emulator is on the **TEST** tab at the bottom of the screen. The welcome action is **REBUILD & RUN**; the panel's build button is **REBUILD**. After editing code, press **REBUILD** to run your changes.
+On a phone, the emulator is on the **TEST** tab at the bottom of the screen. The build button is **REBUILD**, under the emulator. After editing code, press **REBUILD** to run your changes.
 
 ![The emulator on the TEST tab of a phone, showing the app text on the device screen](../assets/first-app/emulator-running-phone.png)
 
@@ -98,7 +98,7 @@ Try it:
 - Press the bottom-left button to leave your app. **<< RESTART** starts it again.
 
 !!! note "Two things you can ignore"
-    The **Compile** button with a lock in the bottom status bar, and the "Ready. Please sign in." text next to it, are not needed for anything on this page. The emulator panel's **REBUILD** button does the work.
+    The **Compile** button with a lock in the bottom status bar, and the "Ready. Please sign in." text next to it, are not needed for anything on this page. The **REBUILD** button under the emulator does the work.
 
 ---
 

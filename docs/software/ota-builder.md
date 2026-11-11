@@ -11,7 +11,7 @@ The App Builder is the [studio](https://cyberfidget.com/create/), a browser-base
 ## What it does
 
 1. **Write or generate** a C++ app using the code editor or code generator.
-2. **REBUILD & RUN** in the welcome panel, or **REBUILD** in the emulator panel, compiles your code and starts the app emulator, a copy of the device in your browser.
+2. **REBUILD**, under the emulator, compiles your code and starts the app emulator, a copy of the device in your browser.
 3. **Try the controls** with on-screen buttons, the slider, tilt, lights and sound.
 4. **SEND TO MY FIDGET** stages the app. Open **MY FIDGET** to install your changes on a connected device. A [linked Fidget](link-your-fidget.md) can also collect changes over WiFi.
 
@@ -22,7 +22,7 @@ The App Builder is the [studio](https://cyberfidget.com/create/), a browser-base
 1. Go to [cyberfidget.com/create/](https://cyberfidget.com/create/) and press **+ Create an app**.
 2. Choose **Code from Blank Template**, enter an App Name, and press **Create**.
 3. Edit the `.cpp` file on the **CODE** tab.
-4. Press **REBUILD & RUN** in the welcome panel, or **REBUILD** in the emulator panel. On a phone, use the **TEST** tab.
+4. Press **REBUILD** under the emulator. On a phone, use the **TEST** tab.
 5. Try your app in the emulator. To install it, use **SEND TO MY FIDGET**, then **MY FIDGET**.
 
 The [first-app guide](../getting-started/first-app.md) walks through each step. Its browser build does not require GitHub sign-in. The separate **Compile** action in the status bar is not needed for these examples.
@@ -85,7 +85,7 @@ With **Use my own key** selected, choose a **Model** in this card. The **Model**
 
 | Action | What it does |
 |--------|-------------|
-| **REBUILD & RUN** / **REBUILD** | Welcome action / panel button: compiles your code, then runs it in the emulator |
+| **REBUILD** | Compiles your code, then runs it in the emulator |
 | **<< RESTART** | Starts the built app again without compiling |
 | **SEND TO MY FIDGET** | Adds your app to the changes waiting for your device |
 
