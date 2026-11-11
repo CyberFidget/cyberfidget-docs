@@ -200,54 +200,70 @@ A lesson pack is a set of starting projects and lesson steps. Choose one when yo
 
 ## Edit your class's lessons
 
-Prepare the lessons before students join. In the host view, find **Edit this class's lessons** below the class settings. This button appears for classes whose lessons can be edited.
+Prepare the lessons before students join. The editor is its own page, so you have room to work.
+
+### The host view's quick stats
+
+Near the top of the host view, a row of quick stats shows how many students have joined out of the places available, how many builds the class has used out of its limit, and how many generations. When the class gets close to its build limit, a warning appears beside the number.
+
+![Quick stats in the host view: students joined, builds used and generations](../assets/media/class-host-stats.png){ width="520" }
 
 ### Step 1 - Open the lesson editor
 
-Choose **Edit this class's lessons**.
-
-![Host view with Edit this class's lessons below the class settings](../assets/media/class-lesson-edit-button.png){ width="520" }
+In the host view, choose **Edit lessons**. The editor opens on its own page. Choose **Back to class controls** to return to the host view.
 
 ### Step 2 - Make a private copy
 
-Choose **Make a private copy** if you have not made one for this class.
-
-![Lesson editor before making a private copy](../assets/media/class-lesson-copy.png){ width="520" }
+Choose **Edit a copy of these lessons** if you have not made a copy for this class.
 
 ### Step 3 - Change a lesson step
 
-Choose a **Lesson step**. Change its title, goal, instructions or starting code using the fields below.
+The step list is on the left. Choose a step to open it. One step is open at a time. On a smaller screen, the step has tabs instead: **Text**, **Code**, **Notes**, **Checks** and **Step**.
 
-![Lesson editor with a step loaded, its text and starting code fields, build check and host notes](../assets/media/class-lesson-editor.png){ width="520" }
+![The lesson editor page with the step list, the Text tab and one row for each task](../assets/media/class-lesson-editor-page.png){ width="520" }
+
+Students see one task at a time under the device, so each task is one row. Each row counts its characters. Keep a task to about 150 characters or fewer so it fits on the student's screen without scrolling. This is a guide, not a limit: you can still save a longer task.
+
+- **Add task** (or **Enter**) starts a new row.
+- The arrow buttons move a task up or down.
+- **Remove** deletes a task. Choose **Undo** to bring it back.
+- Pasting several lines splits them into one task per line. **Undo** reverses the paste.
+- A step needs 2 to 5 tasks. Buttons that would break this are turned off, with the reason beside them.
 
 ### Step 4 - Check it builds
 
-Choose **Check it builds** to check the selected step's code. Check each step students use. If a check fails, fix the code and check again.
+Choose **Check it builds** on the **Code** tab to check the step's starting code. Check each step students use. If a check fails, fix the code and check again.
 
 ### Step 5 - Save a draft
 
-Choose **Save draft** to keep work in progress. A draft is a saved copy you can keep editing. The publish controls, including **Save draft**, are at the bottom of the editor.
-
-![Bottom of the lesson editor with the unchecked-step warning, Save draft, Publish version and Use this version](../assets/media/class-lesson-publish.png){ width="520" }
+Choose **Save draft** to keep work in progress. A draft is a saved copy you can keep editing. A message beside each button says what happened.
 
 ### Step 6 - Publish a version
 
-Choose **Publish version** when the lessons are ready. A version is a saved set of lessons. Check the steps before publishing. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build.
+Choose **Publish version** when the lessons are ready. A version is a saved set of lessons. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build.
 
 ### Step 7 - Use the version
 
 Choose **Use this version** to select that published version for this class. Publishing alone does not change the class's lessons.
 
+**Saved versions**, at the top of the editor, lists your drafts and published versions and shows which version the class uses. **Open** loads a version into the editor. Opening a version does not change the class.
+
+![Saved versions sheet showing a published version in use by the class and an earlier draft](../assets/media/class-lesson-versions.png){ width="520" }
+
+### Update a running class
+
+After a class has started, **Use this version** is unavailable. If you only changed text, such as a title, a goal or the tasks, choose **Update the running class**. The editor shows the old text beside the new text so you can check it first. If you changed steps or starting code, **Update the running class** is turned off, and the editor says why.
+
 | Field or control | What it changes |
 | --- | --- |
 | **Step title** / **Goal** | The step's name and what students aim to do. |
-| **Instructions - one per line** | The instructions students follow. Write each instruction on its own line. |
+| **Tasks** | The tasks students work through, one at a time. |
 | **Starter header** / **Starter code** | The code students start with for this step. Check it again after editing. |
 | **Hide this step from students** | Leaves the step in your copy but keeps it out of the students' lessons. |
 | **Things to say** | Private guide notes for teaching this step. |
-| **Stuck tips - one per line, as problem - what helps** | Private guide notes for helping students. Write each problem and its help on one line, separated by ` - `. |
-| **Saved versions** | Opens a saved draft or published version. Choose a published version before using **Use this version**. |
+| **Stuck tips** | Private guide notes for helping students. Write each problem and its help on one line, separated by ` - `. |
+| **Saved versions** | Opens a saved draft or published version. |
 
 Guide notes are for class hosts only. Drawings stay as they are in this version; the lesson editor changes text and code.
 
-A class keeps its lesson version once it has started, or once a student has joined or saved work. **Use this version** is then unavailable. You can still prepare other versions in the editor.
+A class keeps its lesson version once it has started, or once a student has joined or saved work. You can still prepare other versions in the editor.
