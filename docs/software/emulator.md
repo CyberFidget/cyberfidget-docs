@@ -15,10 +15,10 @@ The Cyber Fidget browser emulator runs your app in the studio, with no hardware 
 
 ## Where to find it
 
-Open the [studio](https://cyberfidget.com/create/). The emulator panel is beside your code on a computer and on the **TEST** tab on a phone. The emulator is always visible. There is one build button, **REBUILD**, directly under it. Press it to compile and run the app. The build status shows next to it, for example "not built yet" or "code changed since last build". The Rebuild block also keeps a short note that builds on the build server are public.
+Open the [studio](https://cyberfidget.com/create/). The emulator panel is beside your code on a computer and on the **TEST** tab on a phone. The emulator stays visible while you work. There is one build button, **REBUILD**, directly under it. Press it to compile and run the app. The build status shows next to it, for example "not built yet" or "code changed since last build". The Rebuild block also keeps a short note that builds on the build server are public.
 
 !!! example "Screenshot"
-    ![Studio code view with the emulator and the REBUILD button below it](../assets/first-app/starter-code.png)
+    ![Studio with the emulator on the right and the REBUILD button directly under it, the build status beside it](../assets/media/studio-rebuild-under-emulator.png)
 
 ---
 
@@ -100,7 +100,9 @@ The case hides about 8 pixels at each screen corner. Keep important text and pic
 ### Panel controls and hints
 
 - **<< RESTART** starts the built app again, including after its bottom-left button exits.
-- **REBUILD** sits directly under the emulator. Next to it, the build status says whether the app is built, being built, or changed since the last build. If you build on the build server, the Rebuild block also shows how many server builds you have left, and a **?** next to it opens **Settings**, under **BUILDING**. There, **How builds work** explains where builds run. A short note that server builds are public stays in view.
+- **REBUILD** sits directly under the emulator. Next to it, the build status says whether the app is built, being built, or changed since the last build. If your builds run on the build server, the Rebuild block also shows a count such as **N/N left**: the first number is how many server builds you have left, the second is your total. A **?** next to it opens **Settings**, under **BUILDING**, where **How builds work** explains where builds run. A short note that server builds are public stays in view.
+
+    ![Settings opened from the question mark, with the BUILDING section and How builds work](../assets/media/class-settings-building.png)
 - **Volume and mute** adjust browser playback. They do not change the device's volume. Studio apps cannot set device volume with `setVolume()`.
 - **Button hints** show the keyboard shortcuts. Click outside the code editor before using them.
 - **Tilt** uses the mouse on desktop or device orientation where the browser supports it.

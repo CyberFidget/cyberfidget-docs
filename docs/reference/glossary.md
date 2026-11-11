@@ -114,6 +114,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **buffer** | An area of memory holding data while code works on it; the drawing buffer holds the next screen image. |
 | **Build** | Studio's step that turns your project, including its art, into a runnable app. |
 | **Built app** | The runnable copy produced when Studio builds an app. |
+| **Build server** | The service that turns your code into a runnable app when your own computer cannot. Builds on it are public, so keep personal details out of your code. |
 | **Callback** | A function you give the device to call for you when something happens, such as a button press. |
 | **Capture** | An item stored in a Studio project's captures. |
 | **Cel** | An animator's word for one picture of an animation; the studio names a sprite's frames `cel_0`, `cel_1` and so on in code. |

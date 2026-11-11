@@ -90,7 +90,7 @@ Builds sent to the build server have a daily limit. Builds done on your own comp
 
 On a phone, the emulator is on the **TEST** tab at the bottom of the screen. The build button is **REBUILD**, under the emulator. After editing code, press **REBUILD** to run your changes.
 
-![The emulator on the TEST tab of a phone, showing the app text on the device screen](../assets/first-app/emulator-running-phone.png)
+![The emulator on the TEST tab of a phone, with the REBUILD button directly under it](../assets/first-app/emulator-running-phone.png)
 
 Try it:
 

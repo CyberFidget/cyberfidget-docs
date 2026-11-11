@@ -18,15 +18,31 @@ Each student gets a **class space**: their own Studio workspace with the lesson 
 
 ### Inside a class space
 
-The emulator, the on-screen copy of the device, is always visible, and so is its **REBUILD** button directly under it. The build status shows next to **REBUILD**. If the class builds on the build server, the number of builds left shows there as a count such as **30/30 left**, and the **?** next to it opens **Settings**, under **BUILDING**, where **How builds work** is explained. A short note that server builds are public stays in view.
+The emulator is the on-screen copy of the device. It stays visible while students work, with one **REBUILD** button directly under it.
 
-When the steps are open, the class space has three columns: the steps, the code, and the device column with the emulator. The steps column starts closed. Press the step button in the top bar to open or close it. The **Console**, which shows build messages, is a strip at the bottom. On a short screen the emulator shrinks so everything still fits.
+#### Building
+
+1. Press **REBUILD** to turn the student's code into an app and run it in the emulator.
+2. The build status shows next to **REBUILD**.
+3. Builds run on the build server, the service that turns your code into an app. A count such as **N/N left** shows the builds left: the first number is how many remain, the second is the total.
+4. Press the **?** next to the count to open **Settings**, under **BUILDING**. **How builds work** explains where builds run.
+5. A short note stays in view: apps built on the build server are public, so students keep personal details out of their code.
+
+![Class space with the emulator, the REBUILD button with its count and the task card under it](../assets/media/class-space-task.png){ width="520" }
+
+![Settings opened from the question mark, with the BUILDING section](../assets/media/class-settings-building.png){ width="520" }
+
+When the steps are open, the class space has three columns: the steps, the code, and the device column with the emulator. The steps column starts closed. Press the step button in the top bar to open or close it, as in this picture. The **Console**, which shows build messages, is a strip at the bottom. On a short screen the emulator shrinks so everything still fits.
+
+![Class space with the steps column open beside the code and the device](../assets/media/class-space-steps.png){ width="520" }
 
 Under the emulator, a task card shows one task at a time. Press **DONE - NEXT TASK** to move on. A bar shows progress through the step. **ALL STEPS** opens the full list. After the last task, the button becomes **SUBMIT MY PROJECT**.
 
 ### Class key
 
-The class key is the code a student uses to return to their work. The yellow **CLASS KEY** button in the class bar shows it (on a phone the button reads **KEY**). After a student joins, a prompt asks them to write the key down. They can use **COPY**, then press **I WROTE IT DOWN** when it is written. A dot stays on the button until they confirm. Students are reminded again when they leave, and when you end the class while they still have it open.
+The class key is the code a student uses to return to their work. The yellow **CLASS KEY** button in the class bar shows it (on a phone the button reads **KEY**). After a student joins, a prompt asks them to write the key down. They can use **COPY**, then press **I WROTE IT DOWN** when it is written. ![Class key prompt with COPY and I WROTE IT DOWN](../assets/media/class-key-prompt.png){ width="520" }
+
+A dot stays on the button until they confirm. Students are reminded again when they leave, and when you end the class while they still have it open.
 
 | Part | What it does |
 | --- | --- |

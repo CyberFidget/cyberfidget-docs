@@ -2,6 +2,7 @@
 *[ADC]: Analog-to-Digital Converter
 *[API]: Application Programming Interface
 *[BLE]: Bluetooth Low Energy
+*[build server]: The service that turns your code into a runnable app when your own computer cannot
 *[CC BY-SA]: Creative Commons Attribution-ShareAlike; others may reuse and change the work if they credit the maker and share their version under the same license
 *[CC0]: Creative Commons Zero; a public-domain dedication that allows reuse without the usual copyright restrictions
 *[CI]: Continuous Integration; automated checks and builds triggered by code changes
