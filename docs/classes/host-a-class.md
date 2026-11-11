@@ -227,7 +227,7 @@ Students see one task at a time under the device, so each task is one row. Each 
 - **Add task** (or **Enter**) starts a new row.
 - The arrow buttons move a task up or down.
 - **Remove** deletes a task. Choose **Undo** to bring it back.
-- Pasting several lines splits them into one task per line. **Undo** reverses the paste.
+- Pasting several lines splits them into one task per line, up to the five-task limit. If some lines don't fit, a message says how many were left out. **Undo** reverses the paste.
 - A step needs 2 to 5 tasks. Buttons that would break this are turned off, with the reason beside them.
 
 ### Step 4 - Check it builds
@@ -240,7 +240,7 @@ Choose **Save draft** to keep work in progress. A draft is a saved copy you can 
 
 ### Step 6 - Publish a version
 
-Choose **Publish version** when the lessons are ready. A version is a saved set of lessons. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build.
+Choose **Publish version** when the lessons are ready. A version is a saved set of lessons. The checkbox **Publish even if some steps have not been checked. They may not build.** lets you publish without all checks, but those steps may fail to build. On a phone, choose **Details** beside **Publish version** to see which steps are unchecked and to find this checkbox.
 
 ### Step 7 - Use the version
 
