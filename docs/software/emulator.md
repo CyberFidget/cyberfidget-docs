@@ -15,10 +15,10 @@ The Cyber Fidget browser emulator runs your app in the studio, with no hardware 
 
 ## Where to find it
 
-Open the [studio](https://cyberfidget.com/create/). The emulator panel is beside your code on a computer and on the **TEST** tab on a phone. Use **REBUILD & RUN** in the welcome panel to compile and run the app. The persistent build button is **REBUILD**.
+Open the [studio](https://cyberfidget.com/create/). The emulator panel is beside your code on a computer and on the **TEST** tab on a phone. The emulator stays visible while you work. There is one build button, **REBUILD**, directly under it. Press it to compile and run the app. The build status shows next to it, for example "not built yet" or "code changed since last build". The Rebuild block also keeps a short note that builds on the build server are public.
 
 !!! example "Screenshot"
-    ![Studio code view with the REBUILD & RUN button in the emulator panel](../assets/first-app/starter-code.png)
+    ![Studio with the emulator on the right and the REBUILD button directly under it, the build status beside it](../assets/media/studio-rebuild-under-emulator.png)
 
 ---
 
@@ -28,7 +28,7 @@ Open the [studio](https://cyberfidget.com/create/). The emulator panel is beside
 flowchart LR
     A[Open studio] --> B[Code from Blank Template]
     B --> C[Edit code]
-    C --> D[REBUILD & RUN]
+    C --> D[REBUILD]
     D --> E[Try the app in the emulator]
 ```
 
@@ -42,7 +42,7 @@ Choose **Code from Blank Template** to write code, **Modify a Demo App** to expl
 
 ### 3. Compile
 
-Press **REBUILD & RUN** in the welcome panel, or **REBUILD** in the emulator panel. Compilation turns your C++ code into a runnable app. When building on your computer is available, the first build downloads about 23 MB of build tools; allow it to finish. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time.
+Press **REBUILD** under the emulator. Compilation turns your C++ code into a runnable app. When building on your computer is available, the first build downloads about 23 MB of build tools; allow it to finish. Later builds on the computer can take a few seconds. If the computer cannot build, or building there is unavailable, the studio uses its build server; allow more time.
 
 !!! warning "Keep private information out of code"
     Builds on your computer keep your code on your computer. If the studio uses the build server instead, that build is public. Keep personal information and secrets out of your code either way.
@@ -100,6 +100,9 @@ The case hides about 8 pixels at each screen corner. Keep important text and pic
 ### Panel controls and hints
 
 - **<< RESTART** starts the built app again, including after its bottom-left button exits.
+- **REBUILD** sits directly under the emulator. Next to it, the build status says whether the app is built, being built, or changed since the last build. If your builds run on the build server, the Rebuild block also shows a count such as **N/N left**: the first number is how many server builds you have left, the second is your total. A **?** next to it opens **Settings**, under **BUILDING**, where **How builds work** explains where builds run. A short note that server builds are public stays in view.
+
+    ![Settings opened from the question mark, with the BUILDING section and How builds work](../assets/media/class-settings-building.png)
 - **Volume and mute** adjust browser playback. They do not change the device's volume. Studio apps cannot set device volume with `setVolume()`.
 - **Button hints** show the keyboard shortcuts. Click outside the code editor before using them.
 - **Tilt** uses the mouse on desktop or device orientation where the browser supports it.
@@ -108,7 +111,7 @@ Use **Modify a Demo App** in the start panel to load a built-in example you can 
 
 ### Console
 
-The **Console** panel shows build and run messages. The app headers do not provide a `Serial` object, so studio examples cannot call `Serial.println()`. Show a changing value on the screen instead; [The Slider](../concepts/slider.md#code-example-slider-controlled-brightness) demonstrates this with `snprintf()` and a character buffer.
+The **Console** panel, below the emulator, shows build and run messages. The app headers do not provide a `Serial` object, so studio examples cannot call `Serial.println()`. Show a changing value on the screen instead; [The Slider](../concepts/slider.md#code-example-slider-controlled-brightness) demonstrates this with `snprintf()` and a character buffer.
 
 ---
 

@@ -34,7 +34,7 @@ The words on this page:
 | **Actor** | A thing on the screen: a position plus an animation that is playing. |
 | **Collision** | Two sprites touching, meaning a lit pixel of one sits on a lit pixel of the other. |
 
-Every example on this page goes into a fresh [blank template](../getting-started/first-app.md) and works on its own. The first line of each part of an example says where to insert it. The first build of a new app uses **REBUILD & RUN**; after that, use **REBUILD**.
+Every example on this page goes into a fresh [blank template](../getting-started/first-app.md) and works on its own. The first line of each part of an example says where to insert it. Build with **REBUILD**, under the emulator.
 
 ---
 

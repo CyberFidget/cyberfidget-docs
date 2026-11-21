@@ -129,6 +129,8 @@ nav:
     - Files and Versions: studio/files-and-versions.md
     - Sharing: studio/sharing.md
     - 3D Models: studio/3d-models.md
+  - Classes:
+    - Host a class: classes/host-a-class.md
   - Reference:
     - Glossary: reference/glossary.md
     - Serial commands: reference/serial-commands.md

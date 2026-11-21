@@ -665,6 +665,262 @@ function indent(text) {
 
 const scenes = {};
 
+// Classes: use the real pages inside the guided example. Each scene gets a
+// fresh context, so the tour's one-tab lock and student space do not collide.
+// No class requests are mocked by this tool, and no builds are started.
+// A local website server can't always download the released app kit the example class
+// plays with. CF_CAPTURE_KIT_DIR names a folder holding that release's kit files; the
+// capture browser then answers the kit download from it. Nothing on the server changes.
+async function serveLocalKit(page) {
+  const dir = process.env.CF_CAPTURE_KIT_DIR;
+  if (!dir) return;
+  await page.context().route('**/api/app-kit.php?*', async (route) => {
+    const file = new URL(route.request().url()).searchParams.get('file') || '';
+    const target = path.join(dir, file);
+    if (!file || file.includes('..') || !fs.existsSync(target)) return route.fulfill({ status: 404, body: '' });
+    return route.fulfill({ status: 200, body: fs.readFileSync(target) });
+  });
+}
+
+async function classTour(r, { phone = false } = {}) {
+  const page = await r.plainPage();
+  await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1800, height: 1100 });
+  await serveLocalKit(page);
+  // Element shots scroll under the site's fixed header; keep it in the page flow for the capture,
+  // and hide the sign-in notice a local server shows because it isn't cyberfidget.com.
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = '.site-header{position:absolute!important}#header-auth-notice{display:none!important}';
+      document.head.appendChild(style);
+    });
+  });
+  try {
+    await page.goto(r.base + '/class/demo/');
+    const host = page.frameLocator('#cf-demo-host iframe');
+    const student = page.frameLocator('#cf-demo-student iframe');
+    const screen = page.frameLocator('#cf-demo-screen iframe');
+    await host.getByRole('button', { name: 'Unlock next step', exact: true }).waitFor({ timeout: 60000 });
+    await host.getByRole('button', { name: 'Guide', exact: true }).waitFor();
+    return { page, host, student, screen };
+  } catch (error) {
+    await page.__context.close();
+    throw error;
+  }
+}
+
+async function classShot(r, locator, name) {
+  // The shared screen fades each new slide in; let it finish.
+  await locator.page().waitForTimeout(1500);
+  // A large element shot can resize the view, and the shared screen then refits and replays
+  // its fade-in; finish animations for the shot so the slide is captured as people see it.
+  await locator.screenshot({ path: path.join(r.out, name + '.png'), animations: 'disabled' });
+  console.log(`  wrote ${name}.png`);
+}
+
+scenes['class-tour-overview'] = async (r) => {
+  const { page, student, screen } = await classTour(r);
+  try {
+    await student.locator('#cf-class-steps').waitFor();
+    await screen.locator('#cfs-root').waitFor();
+    await classShot(r, page.locator('#cf-demo-panes'), 'class-tour-overview');
+    await classShot(r, page.locator('.cf-demo-end'), 'class-get-in-touch');
+  } finally { await page.__context.close(); }
+};
+
+scenes['class-host-controls'] = async (r) => {
+  const { page, host } = await classTour(r);
+  try {
+    await classShot(r, host.locator('.cfh-controls'), 'class-host-controls');
+    await host.getByRole('button', { name: 'Pause', exact: true }).click();
+    await host.getByRole('button', { name: 'Resume', exact: true }).waitFor();
+    await classShot(r, host.locator('.cfh-controls'), 'class-host-paused');
+    await host.getByRole('button', { name: 'Resume', exact: true }).click();
+    await host.getByRole('button', { name: 'Pause', exact: true }).waitFor();
+    await host.locator('.cfh-show').getByRole('button', { name: 'Review to approve', exact: true }).first().click();
+    await host.locator('#cfh-approve').waitFor();
+    await classShot(r, host.locator('#cfh-viewer'), 'class-host-review');
+    await host.locator('#cfh-viewer').getByRole('button', { name: 'Close', exact: true }).click();
+    await host.locator('#cfh-bestiary-show').waitFor();
+    await classShot(r, host.locator('#cfh-bestiary'), 'class-bestiary');
+  } finally { await page.__context.close(); }
+};
+
+scenes['class-student-steps'] = async (r) => {
+  const { page, host, student } = await classTour(r);
+  try {
+    await student.locator('#cf-class-steps .cf-class-step-row').first().waitFor();
+    const before = await student.locator('#cf-class-steps').innerText();
+    await host.getByRole('button', { name: 'Unlock next step', exact: true }).click();
+    // The real student view polls the class; wait for its steps to change.
+    await student.locator('#cf-class-steps').filter({ hasText: /./ }).waitFor();
+    const frame = page.frames().find((f) => f.url().includes('/class/demo/studio/'));
+    await frame.waitForFunction((old) => {
+      const steps = document.getElementById('cf-class-steps');
+      return steps && steps.innerText !== old;
+    }, before, { timeout: 45000 });
+    await classShot(r, page.locator('#cf-demo-student'), 'class-student-steps');
+  } finally { await page.__context.close(); }
+};
+
+scenes['class-shared-app'] = async (r) => {
+  const { page, host, screen } = await classTour(r);
+  try {
+    const app = host.locator('.cfh-sub').filter({ has: host.getByRole('button', { name: 'Blob the creature', exact: true }) });
+    await app.getByRole('button', { name: 'Show on screen', exact: true }).click();
+    await app.getByRole('button', { name: 'Stop showing', exact: true }).waitFor();
+    await classShot(r, host.locator('.cfh-show'), 'class-show-and-tell');
+    await screen.getByRole('heading', { name: 'Blob the creature', exact: true }).waitFor({ timeout: 45000 });
+    // Do not capture a blank emulator or a loading/error state.
+    const frame = page.frames().find((f) => f.url().includes('/class/demo/screen/'));
+    await frame.waitForFunction(() => {
+      const canvas = document.querySelector('#cfs-emu canvas.cf-device-screen');
+      const status = document.querySelector('.cfs-emu-col [role="status"]');
+      if (!canvas || !status || status.textContent.trim()) return false;
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      // A started app has a clear status and visible pixels. A boot screen
+      // or error message alone is not evidence that the app is playing.
+      return pixels.some((value, index) => index % 4 !== 3 && value > 100);
+    }, null, { timeout: 60000 });
+    await classShot(r, screen.locator('#cfs-root'), 'class-shared-app');
+  } finally { await page.__context.close(); }
+};
+
+scenes['class-guide'] = async (r) => {
+  const { page, host } = await classTour(r);
+  try {
+    await host.getByRole('button', { name: 'Guide', exact: true }).click();
+    await host.locator('#cfh-guide-notes').getByRole('heading').first().waitFor();
+    await classShot(r, host.locator('#cfh-guide'), 'class-guide');
+  } finally { await page.__context.close(); }
+};
+
+scenes['class-tour-phone'] = async (r) => {
+  const { page } = await classTour(r, { phone: true });
+  try {
+    await page.locator('#cf-demo-tab-host').click();
+    await page.locator('.cf-demo-tabs').scrollIntoViewIfNeeded();
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
+      throw new Error('Example class overflows the 390 px viewport');
+    }
+    await r.shot(page, 'class-tour-phone');
+  } finally { await page.__context.close(); }
+};
+
+// The real join form is outside the tour. Read only; do not join a class.
+scenes['class-join'] = async (r) => {
+  const page = await r.plainPage();
+  try {
+    await page.goto(r.base + '/class/');
+    await classShot(r, page.locator('#event-join'), 'class-join');
+  } finally { await page.__context.close(); }
+};
+
+// Explicit-only, interactive supplement: the tour deliberately hides these
+// controls. With --headed, the reviewer signs in to a local example account
+// in this fresh browser. Use an existing class with synthetic participants.
+// The scene reads pages only; it does not create a class or add a co-host.
+// Prepare the first class with a published lesson copy, no students or saved
+// work, and the second class with a lesson pack but no private lesson copy.
+// It does not redeem invites, copy lessons, build, save, publish or use a version.
+scenes['class-host-pages'] = async (r) => {
+  const page = await r.plainPage();
+  // As in the tour scenes: element shots scroll under the fixed site header, and a local
+  // server shows a sign-in notice because it isn't cyberfidget.com.
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = '.site-header{position:absolute!important}#header-auth-notice{display:none!important}';
+      document.head.appendChild(style);
+    });
+  });
+  try {
+    // An empty invite query opens the real invite form even for a host.
+    // Leave the field empty: no usable invite belongs in public media.
+    await page.goto(r.base + '/class/host/?invite=');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).waitFor();
+    await classShot(r, page.locator('.cfh-invite'), 'class-host-invite-signin');
+    // CF_CAPTURE_HOST_KEY: the local hosting demo's setup key (tools/class-demo/start.mjs in the
+    // website repo), stored the way the host page stores it, so the scene runs without a person.
+    if (process.env.CF_CAPTURE_HOST_KEY) {
+      await page.evaluate((key) => sessionStorage.setItem('cf_host_key', key), process.env.CF_CAPTURE_HOST_KEY);
+    } else {
+      console.log('  Sign in to the local example host account in this browser. Waiting for Your classes.');
+    }
+    await page.goto(r.base + '/class/host/');
+    await page.locator('.cfh-class-list').waitFor({ timeout: 180000 });
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    const form = page.locator('.cfh-card').filter({ has: page.getByRole('heading', { name: 'New class', exact: true }) });
+    // Stop before the places and policy fields. Keep their specifics on the website.
+    const top = await form.boundingBox();
+    const places = page.locator('#cfh-create-seat_cap').locator('..');
+    const bottom = await places.boundingBox();
+    await r.shot(page, 'class-host-setup', { x: 0, y: top.y, width: 1280, height: Math.floor(bottom.y - top.y) });
+    await classShot(r, form.getByRole('button', { name: 'Create class', exact: true }), 'class-create-button');
+    // Open the actual picker; the reviewer checks native-menu visibility
+    // in the PNG on the capture platform. Do not synthesize its options.
+    const packs = page.locator('#cfh-create-pack');
+    await packs.click();
+    await r.shot(page, 'class-lesson-packs');
+    await page.keyboard.press('Escape');
+    const fixture = page.locator('.cfh-class-row a').first();
+    if (!await fixture.count()) throw new Error('Prepare an example class in the local website before this scene.');
+    await fixture.click();
+    await page.getByRole('link', { name: 'Open shared screen', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Start', exact: true }).waitFor();
+    // Two adjacent pictures cover the header and session, including Start
+    // when the local example class has not started.
+    await classShot(r, page.locator('.cfh-head'), 'class-host-live-controls');
+    await classShot(r, page.locator('.cfh-controls'), 'class-host-live-session');
+    await page.getByRole('button', { name: 'Add co-host', exact: true }).waitFor();
+    await classShot(r, page.locator('#cfh-hosts'), 'class-cohosts');
+
+    const editLessons = page.getByRole('button', { name: "Edit this class's lessons", exact: true });
+    await editLessons.waitFor();
+    // Include the settings above the button so the picture shows its location.
+    await classShot(r, page.locator('.cfh-col').filter({ has: editLessons }), 'class-lesson-edit-button');
+    await editLessons.click();
+    const lessons = page.locator('.cfh-lessons');
+    await lessons.getByLabel('Lesson step', { exact: true }).waitFor();
+    const useVersion = lessons.getByRole('button', { name: 'Use this version', exact: true });
+    if (!await useVersion.isEnabled()) {
+      throw new Error('Prepare the first class with a published lesson copy, no students or saved work, and no session start.');
+    }
+    await classShot(r, lessons, 'class-lesson-editor');
+    // The warning and button row are adjacent siblings at the bottom.
+    const publishControls = lessons.locator(':scope > .cfh-btn-row').last();
+    const warning = publishControls.locator('xpath=preceding-sibling::label[1]');
+    await warning.scrollIntoViewIfNeeded();
+    await publishControls.scrollIntoViewIfNeeded();
+    const warningBox = await warning.boundingBox();
+    const controlsBox = await publishControls.boundingBox();
+    if (!warningBox || !controlsBox) throw new Error('Lesson publish controls are not visible.');
+    await r.shot(page, 'class-lesson-publish', {
+      x: Math.min(warningBox.x, controlsBox.x), y: warningBox.y,
+      width: Math.max(warningBox.x + warningBox.width, controlsBox.x + controlsBox.width) - Math.min(warningBox.x, controlsBox.x),
+      height: controlsBox.y + controlsBox.height - warningBox.y,
+    });
+
+    await page.goto(r.base + '/class/host/');
+    await page.locator('.cfh-class-list').waitFor();
+    const uncopied = page.locator('.cfh-class-row a').nth(1);
+    if (!await uncopied.count()) throw new Error('Prepare a second example class with lessons but no private copy.');
+    await uncopied.click();
+    await page.getByRole('button', { name: "Edit this class's lessons", exact: true }).click();
+    await page.getByRole('button', { name: 'Make a private copy', exact: true }).waitFor();
+    await classShot(r, page.locator('.cfh-lessons'), 'class-lesson-copy');
+
+    // The signed-in invite form needs a real GitHub sign-in; the hosting demo's setup key isn't one.
+    if (process.env.CF_CAPTURE_HOST_KEY) {
+      console.log('  skipped class-host-invite.png: it needs a GitHub sign-in (run this scene without CF_CAPTURE_HOST_KEY).');
+    } else {
+      await page.goto(r.base + '/class/host/?invite=');
+      await page.getByRole('button', { name: 'Use this invite', exact: true }).waitFor();
+      await classShot(r, page.locator('.cfh-invite'), 'class-host-invite');
+    }
+  } finally { await page.__context.close(); }
+};
+
 // 1. Make a new sprite: Add art > Draw a new sprite > name it > draw > code.
 scenes['new-sprite'] = async (r) => {
   const rec = r.recorder('new-sprite');
@@ -1753,8 +2009,8 @@ async function main() {
     console.log('Scenes: ' + Object.keys(scenes).join(', ') + '\nUsage: node capture.mjs <scene>... | all  [--base URL] [--site URL] [--out DIR] [--headed]');
     return;
   }
-  // Scenes that spend generations only run when named, never as part of `all`.
-  const costly = new Set(['generate-examples']);
+  // Generation spending and interactive host captures only run when named.
+  const costly = new Set(['generate-examples', 'class-host-pages']);
   const names = opts.scenes.includes('all') ? Object.keys(scenes).filter((n) => !costly.has(n)) : opts.scenes;
   for (const n of names) if (!scenes[n]) throw new Error('Unknown scene ' + n + '. Scenes: ' + Object.keys(scenes).join(', '));
   fs.mkdirSync(opts.out, { recursive: true });

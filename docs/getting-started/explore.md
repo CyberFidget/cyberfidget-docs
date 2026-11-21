@@ -10,7 +10,7 @@ After this page you will know what each part of a Cyber Fidget can do, and you w
 
 1. Open the studio at [cyberfidget.com/create/](https://cyberfidget.com/create/) and start from **Code from Blank Template**. Steps 1 and 2 of [Build your first app](first-app.md) show where the buttons are.
 2. Each example's first line says where it goes in the `.cpp` file, for example "Insert inside update(), just above display.display();". `update()` is the part of the app that runs about 50 times a second.
-3. Press **REBUILD & RUN** (the first time) or **REBUILD** (after that) to see it run.
+3. Press **REBUILD** under the emulator to see it run.
 
 Each example works on its own, in a fresh starter. Stuck? Open the **Full code for this step** box under an example: it shows the whole file with the new lines highlighted.
 

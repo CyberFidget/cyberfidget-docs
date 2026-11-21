@@ -52,7 +52,7 @@ You decide how much of an app the generator writes: none of it, one piece, or mo
 3. Describe your app in the **Describe your app...** box. Or press **Make your first app**: it puts an example description (a screensaver with bouncing shapes and LED colors) in the box for you to read and change.
 4. Press **GENERATE** (on a phone, **Go**).
 5. Wait for the reply. It appears in the **Thread** view, and the code goes into your project's files, where you can read and edit it on the **CODE** tab.
-6. Press **REBUILD** in the emulator panel to build the app and try it. To build after every reply without pressing it, turn on **Rebuild automatically after Generate applies changes** below the emulator.
+6. Press **REBUILD** under the emulator to build the app and try it. To build after every reply without pressing it, turn on **Rebuild automatically after Generate applies changes** below the emulator.
 
 The line under the box shows how the generator runs for you. **Generator settings** next to it opens [My account](https://cyberfidget.com/my-fidget/account/) in a new tab at the **App Builder** card. This card shows your free allowance and the choices described in [Free use, credits and privacy](credits.md). Your project stays open in the studio tab.
 

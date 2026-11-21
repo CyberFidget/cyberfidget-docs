@@ -114,6 +114,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **buffer** | An area of memory holding data while code works on it; the drawing buffer holds the next screen image. |
 | **Build** | Studio's step that turns your project, including its art, into a runnable app. |
 | **Built app** | The runnable copy produced when Studio builds an app. |
+| **Build server** | The service that turns your code into a runnable app when your own computer cannot. Builds on it are public, so keep personal details out of your code. |
 | **Callback** | A function you give the device to call for you when something happens, such as a button press. |
 | **Capture** | An item stored in a Studio project's captures. |
 | **Cel** | An animator's word for one picture of an animation; the studio names a sprite's frames `cel_0`, `cel_1` and so on in code. |
@@ -193,12 +194,21 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **API key** | A secret code from a model provider's developer website that lets the studio's code generator use your own account with that provider; the provider charges you for what you use. See [Use your own key](../software/credits.md#use-your-own-key). |
 | **Base64** | A way of writing binary data as plain text using letters, digits, `+` and `/`; update signatures are sent this way. |
 | **Check-in** | A linked Fidget contacting the website over its own WiFi to collect waiting app changes and look for firmware updates. See [Updates](../software/updates.md#when-it-checks). |
+| **Class bestiary** | A catching game combining approved creatures from a class's creature lesson. See [Host a class](../classes/host-a-class.md#choose-what-the-room-sees). |
+| **Class key** | A student's code for returning to their class work. |
+| **Class space** | A student's own Studio workspace for a class, visible to the host. |
 | **Closed beta** | A feature open only to accounts that have been given access, while it is being tried out. See [Beta Access](../software/beta-access.md). |
+| **Co-host** | Another person with hosting access who helps run a class. |
 | **Credits** | Units on a signed-in account that pay for code generator requests. Credits are rolling out. See [Use my credits](../software/credits.md#use-my-credits). |
 | **Digital signature** | A short code that only the holder of a private key can make for one exact file. Anyone with the matching public key can check it, and changing even one byte of the file makes the check fail. Cyber Fidget uses signatures to confirm that an update is official. |
 | **Erase everything and reinstall** | The website's clean-start install over USB: it erases the whole Fidget and installs a fresh copy of the chosen firmware version. See [Update or reset your Fidget](../software/updating.md#erase-everything-and-reinstall-on-the-website). |
 | **Free allowance** | Code generator requests you can use without sign-in or payment. My account's App Builder card shows your current free allowance. See [Free](../software/credits.md#free-built-in). |
+| **GitHub** | A website for storing and sharing code. Cyber Fidget uses a GitHub account to sign you in. |
+| **GitHub login** | The username on a GitHub account. |
 | **Host** | Firmware code that runs a studio app, on the device or in the browser emulator. |
+| **Host view** | The class page for running a session and seeing students' work. |
+| **Lesson guide** | Host-only notes for teaching the steps in a lesson pack. |
+| **Lesson pack** | A set of starting projects and lesson steps for a class. |
 | **Loadout** | The collection of apps and menu choices for your Fidget. |
 | **Manifest (update manifest)** | A small JSON document that identifies a firmware download, its size and Secure Hash Algorithm 256-bit (SHA-256) hash, and the hardware it supports. See the [firmware update manifest reference](firmware-update-manifest.md). |
 | **Model (code generator)** | The program a provider runs to write app code from your description in the App Builder. See [Code generator](../software/code-generator.md) and [Choosing a model](../software/ota-builder.md#choosing-a-model). |
@@ -208,6 +218,9 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Reset to factory** | The **Settings > Reset to factory** item on the Fidget. It erases sent apps, saved WiFi, settings, the account link and the battery record, and keeps the firmware and the memory card. See [Update or reset your Fidget](../software/updating.md). |
 | **Share link** | An unlisted link to a copy of something you made in Studio, as it was when you shared it. Anyone holding the link can open and forward it. See [Share a link](../software/import-export.md#share-a-link). |
 | **Share sheet** | The list of apps your phone offers when you send something on to someone else. |
+| **Shared screen** | The class view for a projector, showing join details, the current step or a chosen app. |
+| **Show and tell** | The host view's list of submitted apps for review and sharing with the class. |
+| **Studio** | The browser tool for making Cyber Fidget apps. |
 | **Sync session** | A run of USB serial commands from the website (or your own program) that copies apps and the menu to the Fidget. While one is active, the Fidget holds off its WiFi check-ins. See [Serial commands](serial-commands.md#sync-sessions-and-a-busy-fidget). |
 | **Test version** | An early firmware build for trying features before general release (a release candidate). Chosen with **Settings > Updates > Versions: Test** or from the **Test versions** group on the website update page. |
 | **The Archives** | The shared collection of apps, screensavers, sprite packs and models at cyberfidget.com/explore. Makers submit their apps for review before they are listed. See [Get apps from The Archives](../software/sharing-apps.md). |
