@@ -1,7 +1,7 @@
 <!-- Cyber Fidget documentation - CC BY-SA 4.0 -->
 # Battery data
 
-Your Cyber Fidget keeps a device health and usage record: its battery readings and charging, when it started, slept and shut down, and its software version. It keeps this on the Fidget whether or not you share it. Sharing a copy with Cyber Fidget is your choice, and each Fidget has **one** setting for it, **Share battery data**:
+Your Cyber Fidget keeps a device health and usage record: its battery readings and charging, when it started, slept and shut down, and its software version. It keeps this on the Fidget whether or not you share it. Sharing a copy with Cyber Fidget is your choice, and each Fidget has **one** setting for it, **Share usage data**:
 
 - **On**: the Fidget's record is sent to Cyber Fidget.
 - **Off**: nothing is sent.
@@ -11,11 +11,11 @@ It starts **off**. You can change it in three places: during the website's first
 
 The [privacy page](https://cyberfidget.com/privacy/) describes what is kept and why.
 
-## Share battery data (on the Fidget)
+## Share usage data (on the Fidget)
 
-Open **Settings > Updates** and select **Share battery data: Off** to turn it on. When you turn it on, the Fidget explains:
+Open **Settings > Updates** and select **Share usage data: Off** to turn it on. When you turn it on, the Fidget explains:
 
-> Share battery data. Daily at update checks: Battery readings and on/off/sleep events with times. No app content or WiFi names. Off anytime.
+> Share usage data. Daily at update checks: Battery readings and on/off/sleep events with times. No app content or WiFi names. Off anytime.
 
 Press Enter or Back to close the explanation.
 
@@ -23,7 +23,7 @@ If you change the setting on the Fidget, the Fidget's own choice wins over an ea
 
 ### When it sends
 
-While **Share battery data** is on, the record is sent whichever way comes first:
+While **Share usage data** is on, the record is sent whichever way comes first:
 
 - **When the Fidget is connected to the website** over a Universal Serial Bus (USB) cable, on **My Fidget** or in **Studio**. The browser reads the record from the Fidget and sends one copy.
 - **At most once a day, when a [linked Fidget](link-your-fidget.md) checks for updates.** The Fidget sends the record itself.
@@ -32,7 +32,7 @@ When it is off, nothing is sent either way.
 
 For the check-in route, the Fidget sends its record only when all of these are true:
 
-- **Share battery data** is on.
+- **Share usage data** is on.
 - The Fidget is [linked](link-your-fidget.md) to an account.
 - It has just finished a successful **automatic** check-in: the daily check-in while asleep, or the check-in at start-up (see [Updates](updates.md#when-it-checks)). Manual checks, Stay awake and Dev mode don't send it.
 - The battery is at least 3.6 volts and 20 percent, the same limit automatic check-ins use.
@@ -60,13 +60,13 @@ Newer software can add more of the same kinds of information: restart and crash 
 
 ### Turn it off
 
-Open **Settings > Updates** and select **Share battery data: On** to turn it off. It stops future reports right away. Reports already sent are kept; to have them deleted, contact Cyber Fidget as described on the [privacy page](https://cyberfidget.com/privacy/).
+Open **Settings > Updates** and select **Share usage data: On** to turn it off. It stops future reports right away. Reports already sent are kept; to have them deleted, contact Cyber Fidget as described on the [privacy page](https://cyberfidget.com/privacy/).
 
-**Reset to factory** on the Fidget, or **Erase everything and reinstall** on the website, erases the battery record on the Fidget and turns **Share battery data** back off. Reports already sent are not affected. See [Update or reset your Fidget](updating.md).
+**Reset to factory** on the Fidget, or **Erase everything and reinstall** on the website, erases the battery record on the Fidget and turns **Share usage data** back off. Reports already sent are not affected. See [Update or reset your Fidget](updating.md).
 
 ## On the website
 
-You can set **Share battery data** from the website too. All of these change the setting stored on the Fidget.
+You can set **Share usage data** from the website too. All of these change the setting stored on the Fidget.
 
 - **First-time setup.** After you name your Fidget, an optional **Share usage data** step asks whether to turn sharing on. **Skip for now** leaves it unchanged.
 
@@ -78,7 +78,7 @@ You can set **Share battery data** from the website too. All of these change the
     >
     > We keep reports from the same Cyber Fidget together using a device identifier. This helps us improve the hardware and decide what to work on next.
     >
-    > Your answer is saved on your Cyber Fidget. You can change it any time in its Settings > Updates ("Share battery data") or on My Fidget.
+    > Your answer is saved on your Cyber Fidget. You can change it any time in its Settings > Updates ("Share usage data") or on My Fidget.
 
     ![The Help improve Cyber Fidget? question on a phone, with What is shared and What the device records links and the Yes, share and No thanks buttons](../assets/media/usage-share-question.png){ width="320" }
 

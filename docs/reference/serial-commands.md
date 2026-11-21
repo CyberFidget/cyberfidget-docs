@@ -21,7 +21,7 @@ The commands that scan for networks and save your WiFi over the cable (the ones 
 | `reboot` | `[cmd] reboot=now`, then the device restarts immediately |
 | `battery` | `[cmd] battery.vcell_mv=<mV\|-1> soc=<percent> crate=<percent/hour>` |
 | `diary` | `[cmd] diary.stats=boot=<n> checkins=<n> on_s=<n> cycles=<n> vmin=<mv> vmax=<mv> written=<n> dropped=<n>`, up to eight `[cmd] diary.rec=<seq> ev=<name> t=<n> mv=<n> soc=<x.x> crate=<x.xx>` lines, then `[cmd] diary.done=<total_records>` |
-| `usage` | `[cmd] usage.share=<on\|off\|unset>`; shows the **Share battery data** setting (see [Battery data](../software/battery-data.md)). A `syncinfo.usage` line in the `syncinfo` reply means this command exists |
+| `usage` | `[cmd] usage.share=<on\|off\|unset>`; shows the **Share usage data** setting (see [Battery data](../software/battery-data.md)). A `syncinfo.usage` line in the `syncinfo` reply means this command exists |
 | `usage on\|off` | `[cmd] usage.share=<on\|off>`; sets it. Using it counts as changing the setting on the Fidget. Invalid argument: `[err] usage.usage=usage [on\|off]`; a failed save: `[err] usage.write` |
 | `diary clear` | `[cmd] diary.clear=ok`; invalid argument: `[err] diary.usage=diary [clear]` |
 | `menutree` | `[cmd] menutree.*` tagged menu-tree lines |
