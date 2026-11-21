@@ -75,7 +75,7 @@ On the **Screen** tab, under **Show and tell**, press **Show** next to **Blob th
 
 #### Step 3 - Send a message
 
-Type a message under **Announce** and press **Send**. The student and shared screen both show it. **Announce** is in the host controls shown in step 1.
+Go back to the **Now** tab if you moved to **Screen**. Type a message under **Announce** and press **Send**. The student and shared screen both show it. **Announce** is in the host controls shown in step 1.
 
 #### Step 4 - Read the lesson notes
 
