@@ -63,15 +63,15 @@ The [guided example class](https://cyberfidget.com/class/demo/) puts the host vi
 
 #### Step 1 - Unlock the next step
 
-In the host view, press **Unlock next step**. A moment later, the student's space has the next step.
+In the host view, press **Unlock step 3**. A moment later, the student's space has the next step.
 
-![Host session controls with Unlock next step, Timer and Announce](../assets/media/class-host-controls.png){ width="520" }
+![Host session controls with Pause, Unlock step 3, Timer and Announce](../assets/media/class-host-controls.png){ width="520" }
 
 #### Step 2 - Show an app on the shared screen
 
-Under **Show and tell**, press **Show on screen** next to **Blob the creature**. It starts playing on the shared screen.
+On the **Screen** tab, under **Show and tell**, press **Show** next to **Blob the creature**. It starts playing on the shared screen.
 
-![Host Show and tell list with Show on screen controls](../assets/media/class-show-and-tell.png){ width="520" }
+![Host Show and tell list with Show controls](../assets/media/class-show-and-tell.png){ width="520" }
 
 #### Step 3 - Send a message
 
@@ -97,11 +97,12 @@ Keep the host view on your computer. Let students work in their class spaces.
 
 | Control in the host view | Use it to... |
 | --- | --- |
-| **Start** | Begin a session that has not started. |
+| **Start class** | Begin a session that has not started. |
 | **Pause** / **Resume** | Ask the group to look up, then let them carry on. |
-| **Unlock next step** | Make the next lesson step available to students. |
-| **Timer** | Choose a preset, or enter minutes and press **Set timer**. |
-| **Clear timer** | Remove the countdown. |
+| **End** | Finish the class. It asks you to confirm first. |
+| **Unlock step N** | Make the next lesson step available to students. |
+| **Timer** | Choose **10**, **30** or **60** minutes, or choose **Other**, enter minutes and press **Set timer**. |
+| **Clear** (beside **Timer**) | Remove the countdown. |
 | **Announce** / **Send** | Show a message in student spaces and on the shared screen. |
 
 ![Host session controls with Pause, lesson steps, Timer and Announce](../assets/media/class-host-controls.png){ width="520" }
@@ -114,15 +115,15 @@ Students see the unlocked lesson steps in their class space. Give them time to t
 
 ### Choose what the room sees
 
-In a real class, choose **Open shared screen** at the top of the host view. Put that window on the projector. Keep your host view on your own screen.
+In a real class, choose **Shared screen** at the top of the host view. Put that window on the projector. Keep your host view on your own screen.
 
-Under **Show and tell**, use **Show on screen** on an approved app. Use **Stop showing** to return to the lesson step, or the welcome view if there is no current step.
+In a narrow window the host view has **Now**, **People** and **Screen** tabs, and **Show and tell** is on **Screen**. Use **Show** on an approved app under **Show and tell**. Use **Stop showing** to return to the lesson step, or the welcome view if there is no current step.
 
-![Host Show and tell list with approval states and Show on screen controls](../assets/media/class-show-and-tell.png){ width="520" }
+![Host Show and tell list with approval states and Show controls](../assets/media/class-show-and-tell.png){ width="520" }
 
 ![Shared screen playing the creature app beside its code](../assets/media/class-shared-app.png){ width="520" }
 
-With **Safety mode**, you approve each app before the class sees it. Choose **Review to approve** to inspect an app. Choose **Approve this version** when it is ready to share.
+With **Safety mode**, you approve each app before the class sees it. Choose **Review** to inspect an app. Choose **Approve this version** when it is ready to share.
 
 ![App review with Approve this version visible](../assets/media/class-host-review.png){ width="520" }
 
@@ -138,11 +139,11 @@ Choose **Guide** at the top of the host view. It appears when the lesson pack ha
 
 ![Host-only Guide panel with notes for the current lesson step](../assets/media/class-guide.png){ width="520" }
 
-For a real class, **Print take-home cards** opens printable class keys for students to take home. A class key is a student's code for returning to their class work.
+For a real class, choose **Class setup** at the top of the host view, then **Print take-home cards**. It opens printable class keys for students to take home. A class key is a student's code for returning to their class work.
 
-![Real host view header with Open shared screen](../assets/media/class-host-live-controls.png){ width="520" }
+![Real host view header with Shared screen, Guide and Class setup](../assets/media/class-host-live-controls.png){ width="520" }
 
-![Real host session with Start and Print take-home cards](../assets/media/class-host-live-session.png){ width="520" }
+![Real host session row with Start class, Unlock step, Timer and Announce](../assets/media/class-host-live-session.png){ width="520" }
 
 ## Who can host
 
@@ -182,7 +183,7 @@ Fill in the class details, choose a lesson pack and use **Create class**.
 
 ### Step 6 - Add co-hosts (optional)
 
-The person who creates a class can add co-hosts: other people who help run it. Under **Class hosts**, enter their **GitHub login** and choose **Add co-host**. A GitHub login is the username on their GitHub account. Choose someone who has signed in to the website and has hosting access.
+The person who creates a class can add co-hosts: other people who help run it. Under **Class hosts** in **Class setup**, enter their **GitHub login** and choose **Add co-host**. A GitHub login is the username on their GitHub account. Choose someone who has signed in to the website and has hosting access.
 
 ![Class hosts section with GitHub login and Add co-host](../assets/media/class-cohosts.png){ width="520" }
 
@@ -202,23 +203,23 @@ A lesson pack is a set of starting projects and lesson steps. Choose one when yo
 
 Prepare the lessons before students join. The editor is its own page, so you have room to work.
 
-### The host view's quick stats
+### What the class has used
 
-Near the top of the host view, a row of quick stats shows how many students have joined out of the places available, how many builds the class has used out of its limit, and how many generations. When the class gets close to its build limit, a warning appears beside the number.
+Choose **Class setup** at the top of the host view. **Use so far** shows how many students have joined out of the places available (**Joined / places**), how many builds the class has used out of its limit (**Builds used**), and how many **Generations** it has made. When the class gets close to its build limit, a warning appears at the top of the host view and opens this section.
 
-![Quick stats in the host view: students joined, builds used and generations](../assets/media/class-host-stats.png){ width="520" }
+![Class setup with Use so far: students joined, builds used and generations](../assets/media/class-host-stats.png){ width="520" }
 
 ### Step 1 - Open the lesson editor
 
-In the host view, choose **Edit lessons**. The editor opens on its own page. Choose **Back to class controls** to return to the host view.
+In the host view, choose **Class setup**, then **Edit lessons**. The editor opens on its own page. Choose **Back to class controls** to return to the host view.
 
-### Step 2 - Make a private copy
+### Step 2 - Make your own copy
 
 Choose **Edit a copy of these lessons** if you have not made a copy for this class.
 
 ### Step 3 - Change a lesson step
 
-The step list is on the left. Choose a step to open it. One step is open at a time. On a smaller screen, the step has tabs instead: **Text**, **Code**, **Notes**, **Checks** and **Step**.
+The step list is on the left. Choose a step to open it. One step is open at a time. On a smaller screen, the step has tabs instead: **Text**, **Code**, **Notes**, **Checks** and **Steps**.
 
 ![The lesson editor page with the step list, the Text tab and one row for each task](../assets/media/class-lesson-editor-page.png){ width="520" }
 
@@ -232,7 +233,7 @@ Students see one task at a time under the device, so each task is one row. Each 
 
 ### Step 4 - Check it builds
 
-Choose **Check it builds** on the **Code** tab to check the step's starting code. Check each step students use. If a check fails, fix the code and check again.
+Choose **Check it builds**, below the step, to check the step's starting code. Check each step students use. If a check fails, fix the code and check again.
 
 ### Step 5 - Save a draft
 
@@ -259,9 +260,9 @@ After a class has started, **Use this version** is unavailable. If you only chan
 | **Step title** / **Goal** | The step's name and what students aim to do. |
 | **Tasks** | The tasks students work through, one at a time. |
 | **Starter header** / **Starter code** | The code students start with for this step. Check it again after editing. |
-| **Hide this step from students** | Leaves the step in your copy but keeps it out of the students' lessons. |
+| The eye beside a step in the step list | Hides the step from students, or shows it again. The step stays in your copy. |
 | **Things to say** | Private guide notes for teaching this step. |
-| **Stuck tips** | Private guide notes for helping students. Write each problem and its help on one line, separated by ` - `. |
+| **Stuck tips - one per line, as problem - what helps** | Private guide notes for helping students. Write each problem and its help on one line, separated by ` - `. |
 | **Saved versions** | Opens a saved draft or published version. |
 
 Guide notes are for class hosts only. Drawings stay as they are in this version; the lesson editor changes text and code.
