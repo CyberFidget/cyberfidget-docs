@@ -534,14 +534,10 @@ async function waitForApp(page) {
   await page.waitForFunction(() => /running your app/i.test(document.getElementById('builder-emulator-status')?.innerText || ''), null, { timeout: 120000 });
 }
 
-// Click REBUILD & RUN for the first build, or REBUILD for later builds; wait for
+// Click REBUILD (the same button for the first build and later builds); wait for
 // the emulator to say it is running.
 async function rebuildAndRun(page, show = false) {
-  const welcome = page.getByRole('button', { name: 'REBUILD & RUN', exact: true });
-  const button = await welcome.isVisible()
-    ? welcome
-    : page.locator('#builder-compile-wasm');
-  await tap(page, button, show);
+  await tap(page, page.locator('#builder-compile-wasm'), show);
   await waitForApp(page);
 }
 
@@ -700,13 +696,19 @@ async function classTour(r, { phone = false } = {}) {
     const host = page.frameLocator('#cf-demo-host iframe');
     const student = page.frameLocator('#cf-demo-student iframe');
     const screen = page.frameLocator('#cf-demo-screen iframe');
-    await host.getByRole('button', { name: 'Unlock next step', exact: true }).waitFor({ timeout: 60000 });
+    await host.getByRole('button', { name: /^Unlock step \d+$/ }).waitFor({ timeout: 60000 });
     await host.getByRole('button', { name: 'Guide', exact: true }).waitFor();
     return { page, host, student, screen };
   } catch (error) {
     await page.__context.close();
     throw error;
   }
+}
+
+// The host view shows Now / People / Screen tabs in a narrow frame; Show and tell is on Screen.
+async function hostScreenTab(host) {
+  const tab = host.locator('#cfh-tab-screen');
+  if (await tab.isVisible()) await tab.click();
 }
 
 async function classShot(r, locator, name) {
@@ -731,13 +733,14 @@ scenes['class-tour-overview'] = async (r) => {
 scenes['class-host-controls'] = async (r) => {
   const { page, host } = await classTour(r);
   try {
-    await classShot(r, host.locator('.cfh-controls'), 'class-host-controls');
+    await classShot(r, host.locator('#cfh-now'), 'class-host-controls');
     await host.getByRole('button', { name: 'Pause', exact: true }).click();
     await host.getByRole('button', { name: 'Resume', exact: true }).waitFor();
-    await classShot(r, host.locator('.cfh-controls'), 'class-host-paused');
+    await classShot(r, host.locator('#cfh-now'), 'class-host-paused');
     await host.getByRole('button', { name: 'Resume', exact: true }).click();
     await host.getByRole('button', { name: 'Pause', exact: true }).waitFor();
-    await host.locator('.cfh-show').getByRole('button', { name: 'Review to approve', exact: true }).first().click();
+    await hostScreenTab(host);
+    await host.locator('.cfh-show').getByRole('button', { name: 'Review to approve' /* accessible name of the Review button */, exact: true }).first().click();
     await host.locator('#cfh-approve').waitFor();
     await classShot(r, host.locator('#cfh-viewer'), 'class-host-review');
     await host.locator('#cfh-viewer').getByRole('button', { name: 'Close', exact: true }).click();
@@ -751,7 +754,7 @@ scenes['class-student-steps'] = async (r) => {
   try {
     await student.locator('#cf-class-steps .cf-class-step-row').first().waitFor();
     const before = await student.locator('#cf-class-steps').innerText();
-    await host.getByRole('button', { name: 'Unlock next step', exact: true }).click();
+    await host.getByRole('button', { name: /^Unlock step \d+$/ }).click();
     // The real student view polls the class; wait for its steps to change.
     await student.locator('#cf-class-steps').filter({ hasText: /./ }).waitFor();
     const frame = page.frames().find((f) => f.url().includes('/class/demo/studio/'));
@@ -766,7 +769,8 @@ scenes['class-student-steps'] = async (r) => {
 scenes['class-shared-app'] = async (r) => {
   const { page, host, screen } = await classTour(r);
   try {
-    const app = host.locator('.cfh-sub').filter({ has: host.getByRole('button', { name: 'Blob the creature', exact: true }) });
+    await hostScreenTab(host);
+    const app = host.locator('.cfh-sub').filter({ hasText: 'Blob the creature' });
     await app.getByRole('button', { name: 'Show on screen', exact: true }).click();
     await app.getByRole('button', { name: 'Stop showing', exact: true }).waitFor();
     await classShot(r, host.locator('.cfh-show'), 'class-show-and-tell');
@@ -813,6 +817,37 @@ scenes['class-join'] = async (r) => {
   try {
     await page.goto(r.base + '/class/');
     await classShot(r, page.locator('#event-join'), 'class-join');
+  } finally { await page.__context.close(); }
+};
+
+// A student's class space in the studio: join the local hosting demo's first class, then
+// capture the class key prompt, the open step, the steps column and the build settings.
+// Joining writes to the local demo only; use it with tools/class-demo/start.mjs (website repo).
+scenes['class-space'] = async (r) => {
+  const page = await r.plainPage();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  try {
+    await page.goto(r.base + '/class/?code=' + (process.env.CF_CAPTURE_CLASS_CODE || 'SBYN-K9D5'));
+    await page.getByLabel(/Your name/).fill('Alex');
+    await page.getByLabel('I accept the sharing notice.').check();
+    await page.getByRole('button', { name: 'Join', exact: true }).click();
+    const prompt = page.locator('#cf-class-key-panel');
+    await prompt.waitFor({ timeout: 60000 });
+    await classShot(r, prompt, 'class-key-prompt');
+    await page.getByRole('button', { name: 'I WROTE IT DOWN', exact: true }).click();
+    await page.locator('#cf-class-steps .cf-class-step-row').first().click();
+    await page.locator('#builder-compile-wasm').waitFor({ timeout: 60000 });
+    await page.locator('#cf-class-task-done').waitFor();
+    await page.waitForTimeout(2000);
+    await r.shot(page, 'class-space-task');
+    await page.locator('#cf-class-build-help').click();
+    await page.getByRole('heading', { name: 'BUILDING', exact: true }).waitFor();
+    await page.waitForTimeout(800);
+    await r.shot(page, 'class-settings-building');
+    await page.locator('button[data-panel="ide"]').first().click();
+    await page.getByRole('button', { name: /^Step 1 of 6/ }).click();
+    await page.waitForTimeout(1200);
+    await r.shot(page, 'class-space-steps');
   } finally { await page.__context.close(); }
 };
 
@@ -863,52 +898,61 @@ scenes['class-host-pages'] = async (r) => {
     await packs.click();
     await r.shot(page, 'class-lesson-packs');
     await page.keyboard.press('Escape');
-    const fixture = page.locator('.cfh-class-row a').first();
-    if (!await fixture.count()) throw new Error('Prepare an example class in the local website before this scene.');
-    await fixture.click();
-    await page.getByRole('link', { name: 'Open shared screen', exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Start', exact: true }).waitFor();
-    // Two adjacent pictures cover the header and session, including Start
-    // when the local example class has not started.
-    await classShot(r, page.locator('.cfh-head'), 'class-host-live-controls');
-    await classShot(r, page.locator('.cfh-controls'), 'class-host-live-session');
+    // The local demo is the only place this scene runs. It makes one unstarted example class
+    // (synthetic name, the First light pack) so the host view shows its Start class button and
+    // the lesson editor starts from the original lessons.
+    await page.locator('#cfh-create-name').fill('Saturday workshop');
+    await page.locator('#cfh-create-pack').selectOption({ label: 'First light' });
+    const inLocal = (hours) => {
+      const d = new Date(Date.now() + hours * 3600000);
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    };
+    await page.locator('#cfh-create-starts_at').fill(inLocal(48));
+    await page.locator('#cfh-create-ends_at').fill(inLocal(50));
+    await form.getByRole('button', { name: 'Create class', exact: true }).click();
+    await page.getByRole('button', { name: 'Start class', exact: true }).waitFor({ timeout: 60000 });
+    await page.getByRole('link', { name: 'Shared screen', exact: true }).waitFor();
+    // Two adjacent pictures: the header, then the session row with Start class.
+    await classShot(r, page.locator('#cfh-top'), 'class-host-live-controls');
+    await classShot(r, page.locator('#cfh-now'), 'class-host-live-session');
+
+    // Class setup holds the use counts, co-hosts and the lessons editor link. Its first section
+    // names the host, so the capture drops that name; the demo class is not a real one.
+    await page.locator('#cfh-setup-btn').click();
+    await page.locator('#cfh-usage').waitFor();
+    await page.evaluate(() => {
+      const line = document.querySelector('#cfh-setup-class p');
+      if (line) line.textContent = line.textContent.replace(/ - hosted by .*? - ends/, ' - ends');
+    });
+    // The spend tile only shows for a site admin (the setup key signs in as one); hosts don't see it.
+    await page.evaluate(() => {
+      for (const node of document.querySelectorAll('#cfh-usage *')) {
+        if (node.children.length === 0 && /^spent \/ budget$/i.test(node.textContent.trim())) node.parentElement.remove();
+      }
+    });
+    await classShot(r, page.locator('#cfh-usage'), 'class-host-stats');
     await page.getByRole('button', { name: 'Add co-host', exact: true }).waitFor();
     await classShot(r, page.locator('#cfh-hosts'), 'class-cohosts');
 
-    const editLessons = page.getByRole('button', { name: "Edit this class's lessons", exact: true });
-    await editLessons.waitFor();
-    // Include the settings above the button so the picture shows its location.
-    await classShot(r, page.locator('.cfh-col').filter({ has: editLessons }), 'class-lesson-edit-button');
-    await editLessons.click();
-    const lessons = page.locator('.cfh-lessons');
-    await lessons.getByLabel('Lesson step', { exact: true }).waitFor();
-    const useVersion = lessons.getByRole('button', { name: 'Use this version', exact: true });
-    if (!await useVersion.isEnabled()) {
-      throw new Error('Prepare the first class with a published lesson copy, no students or saved work, and no session start.');
-    }
-    await classShot(r, lessons, 'class-lesson-editor');
-    // The warning and button row are adjacent siblings at the bottom.
-    const publishControls = lessons.locator(':scope > .cfh-btn-row').last();
-    const warning = publishControls.locator('xpath=preceding-sibling::label[1]');
-    await warning.scrollIntoViewIfNeeded();
-    await publishControls.scrollIntoViewIfNeeded();
-    const warningBox = await warning.boundingBox();
-    const controlsBox = await publishControls.boundingBox();
-    if (!warningBox || !controlsBox) throw new Error('Lesson publish controls are not visible.');
-    await r.shot(page, 'class-lesson-publish', {
-      x: Math.min(warningBox.x, controlsBox.x), y: warningBox.y,
-      width: Math.max(warningBox.x + warningBox.width, controlsBox.x + controlsBox.width) - Math.min(warningBox.x, controlsBox.x),
-      height: controlsBox.y + controlsBox.height - warningBox.y,
-    });
-
-    await page.goto(r.base + '/class/host/');
-    await page.locator('.cfh-class-list').waitFor();
-    const uncopied = page.locator('.cfh-class-row a').nth(1);
-    if (!await uncopied.count()) throw new Error('Prepare a second example class with lessons but no private copy.');
-    await uncopied.click();
-    await page.getByRole('button', { name: "Edit this class's lessons", exact: true }).click();
-    await page.getByRole('button', { name: 'Make a private copy', exact: true }).waitFor();
-    await classShot(r, page.locator('.cfh-lessons'), 'class-lesson-copy');
+    // The lesson editor is its own page.
+    await page.getByRole('link', { name: 'Edit lessons', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit a copy of these lessons', exact: true }).waitFor();
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    await classShot(r, page.locator('#cfh-root'), 'class-lesson-copy');
+    await page.getByRole('button', { name: 'Edit a copy of these lessons', exact: true }).click();
+    await page.getByRole('button', { name: 'Save draft', exact: true }).waitFor({ timeout: 60000 });
+    await page.getByText('Draft saved.').waitFor();
+    await classShot(r, page.locator('#cfh-root'), 'class-lesson-editor-page');
+    // Publish without the build checks (they need the build server), then use the version.
+    await page.getByLabel('Publish even if some steps have not been checked. They may not build.').check();
+    await page.getByRole('button', { name: 'Publish version', exact: true }).click();
+    await page.getByRole('button', { name: 'Use this version', exact: true }).waitFor();
+    await page.waitForFunction(() => !document.querySelector('.cfle-actions button[disabled]#cfh-lesson-use, .cfle-use button:disabled'), null, { timeout: 60000 }).catch(() => {});
+    await page.getByRole('button', { name: 'Use this version', exact: true }).click();
+    await page.getByText(/This class uses version 2|This class uses version 1\./).waitFor({ timeout: 60000 });
+    await page.locator('button#cfh-lesson-versions').click();
+    await page.locator('dialog[open]').waitFor();
+    await classShot(r, page.locator('dialog[open]'), 'class-lesson-versions');
 
     // The signed-in invite form needs a real GitHub sign-in; the hosting demo's setup key isn't one.
     if (process.env.CF_CAPTURE_HOST_KEY) {
@@ -1173,7 +1217,7 @@ scenes['emulator-sprites'] = async (r) => {
   await rec.finish({ from: start, to: end, region: await deviceRegion(page), posterAt: 0.2 });
 };
 
-// 6. The first build: REBUILD & RUN, then the emulator shows the text.
+// 6. The first build: REBUILD, then the emulator shows the text.
 scenes['rebuild-and-run'] = async (r) => {
   const rec = r.recorder('rebuild-and-run');
   const page = await rec.open();
@@ -1212,7 +1256,7 @@ scenes['emulator-build-states'] = async (r) => {
     const code = await readEditorCode(page);
     if (!code.includes('display.display();')) throw new Error('starter code changed: no display.display(); line');
     await setCode(page, code.replace('display.display();', 'display.display()'));
-    await page.getByRole('button', { name: 'REBUILD & RUN', exact: true }).click();
+    await page.locator('#builder-compile-wasm').click();
     await page.waitForFunction(() => document.querySelector('#builder-emulator-container .cf-device')?.getAttribute('data-screen-message') === 'BUILDING...');
     await sleep(300);
     await r.shot(page, 'emulator-building', EMU_COLUMN);

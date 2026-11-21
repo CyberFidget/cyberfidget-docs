@@ -53,7 +53,8 @@ not start builds or send class actions outside the example.
 | `class-guide` | `class-guide.png` |
 | `class-tour-phone` | `class-tour-phone.png` (390 px viewport; checks the tour page for horizontal overflow) |
 | `class-join` | `class-join.png` (real join form; nothing submitted) |
-| `class-host-pages` | `class-host-setup.png`, `class-create-button.png`, `class-lesson-packs.png`, `class-host-live-controls.png`, `class-host-live-session.png`, `class-cohosts.png`; `class-host-invite-signin.png` (signed out), `class-host-invite.png` (signed in; empty invite field, nothing submitted); `class-lesson-edit-button.png`, `class-lesson-copy.png`, `class-lesson-editor.png` (step loaded, code and host notes), `class-lesson-publish.png` (warning and publish/use controls). Prepare the first class with a published lesson copy, no students or saved work, and no session start. Prepare a second class with a lesson pack but no private copy. The scene opens both editors without changing lessons, building, publishing or selecting a version. |
+| `class-host-pages` | `class-host-setup.png`, `class-create-button.png`, `class-lesson-packs.png`, `class-host-live-controls.png`, `class-host-live-session.png` (an unstarted class with Start class), `class-host-stats.png` and `class-cohosts.png` (from Class setup), `class-lesson-copy.png`, `class-lesson-editor-page.png`, `class-lesson-versions.png`; `class-host-invite-signin.png` (signed out), `class-host-invite.png` (signed in; empty invite field, nothing submitted). Local hosting demo only: the scene creates one example class, copies its lessons, saves a draft, publishes and uses the version. |
+| `class-space` | `class-key-prompt.png`, `class-space-task.png`, `class-settings-building.png`, `class-space-steps.png` (joins the demo's first class as a student; set `CF_CAPTURE_CLASS_CODE` to its join code) |
 
 Run a tour scene with `node capture.mjs class-guide --base http://127.0.0.1:8000`.
 The example class's apps play with the released app kit. A local website
@@ -67,14 +68,12 @@ the sign-in notice a local server shows, and they finish animations before
 each shot so the shared screen's fade-in doesn't dim it.
 
 `class-host-pages` is interactive and excluded from `all`. Run it explicitly
-with `--headed --base http://127.0.0.1:8000`. Prepare a local example account
-with hosting access and an existing, unstarted class created by that account.
-Use synthetic class details and participant names. Make that class the first
-entry in the account's list. The scene gives the reviewer three minutes to
-sign in through the website in the capture browser and return to `/class/host/`.
-It creates no class and adds no co-host. It does not read a saved sign-in file.
-The example tour hides these controls, so this supplement captures their real
-pages. Inspect the lesson-pack screenshot to confirm that the capture platform
+against the local hosting demo (`tools/class-demo/start.mjs` in the website repo), with
+`CF_CAPTURE_HOST_KEY=class-demo` so it signs in with the demo's setup key. It creates an
+example class, so run it only against that demo, never a real site. Without the key it waits
+three minutes for you to sign in to a local example host account instead. It does not read
+a saved sign-in file. The example tour hides these controls, so this supplement captures
+their real pages. Inspect the lesson-pack screenshot to confirm that the capture platform
 includes the open native menu. Inspect every output before adding it to this
 public repository.
 
@@ -232,7 +231,7 @@ Every scene follows the same pattern, and `capture.mjs` has a small helper for e
 ### Put full code in the editor and build
 
 - `setCode(page, code)` replaces the code in the visible editor. Take the code from the docs, so the clip follows the page: `finalListing('getting-started/make-a-game.md')` (the listing after `check-examples: final`), or `assembleFragments(await readEditorCode(page), docsBlock('concepts/sprites.md', 'some line'))` to put an "Insert ..." example into the blank template the way a reader does.
-- `rebuildAndRun(page)` clicks the visible **REBUILD & RUN** button for the first build or **REBUILD** for later builds and waits until the emulator says it is running your app. `waitForApp(page)` only waits, for builds started some other way (**Try it in an app** starts one by itself).
+- `rebuildAndRun(page)` clicks **REBUILD** (the same button for every build) and waits until the emulator says it is running your app. `waitForApp(page)` only waits, for builds started some other way (**Try it in an app** starts one by itself).
 - A build takes from a few seconds to about a minute. Don't keep the wait in a clip: cut one clip before it and one after (see "Cut, crop and time a clip").
 
 ### Play the emulator with the mouse
