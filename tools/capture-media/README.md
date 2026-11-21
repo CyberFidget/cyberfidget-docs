@@ -13,6 +13,8 @@ Drives the studio in a headless browser and writes the documentation's screensho
 | `emulator-catcher` | `emulator-catcher.webm` + `.png`: the finished Make a game listing, played with the emulator's slider |
 | `emulator-sprites` | `emulator-sprites.webm` + `.png`: the "Moving an actor" example from the Sprites page |
 | `rebuild-and-run` | `rebuild-and-run.webm` + `.png`; `rebuild-and-run-done.png` |
+| `first-app-starter-code` | `first-app-starter-code.png`: a blank-template app on the CODE tab before its first build, the emulator saying NOT BUILT YET |
+| `emulator-build-states` | `emulator-building.png` (screen says BUILDING...), `emulator-share-error.png` (the Share this error? box), `emulator-build-failed.png` (BUILD FAILED and the compiler message); the failure is real (one semicolon removed) |
 | `3d-new-model` | `3d-new-model.webm` + `.png`: 3D tab, **Add art > Build a 3D model**, name, **Create**; `3d-add-art-menu.png`, `3d-new-model-dialog.png`, `3d-new-model-blank.png`, `3d-starter-models.png` |
 | `3d-add-points-lines` | `3d-add-points-lines.webm` + `.png`: **Add point** with Mirror on, then **Connect**, then a turn of the view; `3d-add-points-lines-done.png` |
 | `3d-move-rotate-view` | `3d-move-rotate-view.webm` + `.png`: the SHIP starter turned, zoomed, a point dragged (its twin follows), a line selected, Mirror off, Undo; `3d-move-rotate-view-mirror-off.png` |
