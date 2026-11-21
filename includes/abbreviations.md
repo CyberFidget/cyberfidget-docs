@@ -41,6 +41,8 @@
 *[kHz]: Kilohertz; 1000 Hz
 *[I2C]: Inter-Integrated Circuit; serial bus used for OLED and some sensors
 *[I2S]: Inter-IC Sound; digital audio interface
+*[ID3]: Song details (such as title, artist and album) stored inside an MP3 file
+*[MP3]: A common compressed music file format; plays on almost any device
 *[IDE]: Integrated Development Environment
 *[IndexedDB]: A database built into the browser; used for studio built apps and the companion's transcription download
 *[JS]: JavaScript

@@ -1,5 +1,9 @@
 # Voice Notes
 
+<video src="../../assets/media/device-voice-notes-rec.webm" poster="../../assets/media/device-voice-notes-rec.png" autoplay loop muted playsinline width="384"></video>
+
+*Voice Notes on a Cyber Fidget: one press of Enter and the tape starts rolling. REC lights up, the reels turn, the timer counts and the bar on the right follows how loud it is; a second press saves the note.*
+
 The Voice Notes app turns the Cyber Fidget into a pocket voice recorder. Press a button, talk, press again -- your memo is saved
 straight to the memory card. Everything happens on the device itself, with no
 internet connection and no account.

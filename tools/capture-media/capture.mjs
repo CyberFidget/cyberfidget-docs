@@ -2046,6 +2046,60 @@ scenes['device-speaker-eq'] = async (r) => {
   console.log('  wrote device-speaker-eq.png (frames/speaker-eq/16.png)');
 };
 
+// The Music Player on a Fidget's speaker, from firmware 1.7.1 (commands in the
+// README, "Music Player screens"): the spectrum visualizer during the demo
+// song (frames/music-spectrum-motion/), the path from opening the app to a
+// playing song (frames/music-path-motion/), and stills of single screens from
+// frames/music-player/ (which also holds the reference frames for the Enter
+// checks: 01-output, 11-main-browse, 20-library).
+scenes['device-music-player'] = async (r) => {
+  await deviceClip(r, {
+    frames: 'music-spectrum-motion',
+    name: 'device-music-spectrum-loop',
+    timed: true,
+    tail: 0.1,
+    posterAt: 4.4,
+  });
+  await deviceClip(r, {
+    frames: 'music-path-motion',
+    name: 'device-music-play-path',
+    timed: true,
+    tail: 1.5,
+    posterAt: 0.3,
+  });
+  const stills = {
+    '01-output': 'device-music-output',
+    'main-menu': 'device-music-menu',
+    '20-library': 'device-music-library',
+    'paused': 'device-music-paused',
+    'volume': 'device-music-volume',
+    'output-menu': 'device-music-output-menu',
+    'leds-menu': 'device-music-leds',
+    'leds-sync': 'device-music-leds-sync',
+    'bt-scanning': 'device-music-bt-scanning',
+    'bt-results': 'device-music-bt-results',
+    'bt-connecting': 'device-music-bt-connecting',
+    'bt-menu': 'device-music-bt-menu',
+    'bt-playing': 'device-music-bt-playing',
+  };
+  for (const [from, name] of Object.entries(stills)) {
+    fs.copyFileSync(path.join(HERE, 'frames', 'music-player', from + '.png'), path.join(r.out, name + '.png'));
+    console.log(`  wrote ${name}.png (frames/music-player/${from}.png)`);
+  }
+};
+
+// Voice Notes recording a short note on a Fidget (firmware 1.7.1), from the
+// ready screen through REC and back: frames/voice-notes-rec-motion/.
+scenes['device-voice-notes'] = async (r) => {
+  await deviceClip(r, {
+    frames: 'voice-notes-rec-motion',
+    name: 'device-voice-notes-rec',
+    timed: true,
+    tail: 0.8,
+    posterAt: 5.0,
+  });
+};
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.list || opts.scenes.length === 0) {

@@ -95,6 +95,14 @@ After this page you will know where to find each part of using and looking after
 
 <div class="grid cards" markdown>
 
+-   **Music Player**
+
+    ---
+
+    Play MP3s from the memory card through the speaker or a Bluetooth speaker, with visualizers and lights.
+
+    [Music Player](../software/music-player.md)
+
 -   **Voice Notes**
 
     ---

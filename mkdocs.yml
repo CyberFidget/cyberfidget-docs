@@ -90,6 +90,7 @@ nav:
     - Overview: your-fidget/index.md
     - Built-in apps and features:
       - Built-in apps: software/apps.md
+      - Music Player: software/music-player.md
       - Voice Notes: firmware/voice-recorder.md
       - Companion: firmware/companion.md
       - Home Remote: firmware/home-remote.md

@@ -24,6 +24,15 @@ Cyber Fidget ships with 29+ built-in apps spanning games, screensavers, tools, a
 
 ---
 
+## Media
+
+| App | Description | Key controls |
+|-----|-------------|--------------|
+| **Music Player** | Plays MP3s from the memory card through the speaker or a Bluetooth speaker, with visualizers and music-reactive lights. See [Music Player](music-player.md) | Enter: choose, pause/play; Left/Right: previous/next song (hold to rewind or fast-forward); Up/Down on Now Playing: visualizer; slider: volume; Back to go back |
+| **Voice Notes** | Records voice memos to the memory card and plays them back. See [Voice Notes](../firmware/voice-recorder.md) | Enter: record/stop; Down: notes list; Up: quality; slider: volume while playing; Select to exit |
+
+---
+
 ## Screensavers
 
 | App | Description |
