@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Media capture
 
-Drives the studio in a headless browser and writes the documentation's screenshots and short looping clips into `docs/assets/media/`. Every capture is a named **scene** in `capture.mjs`, so when the studio changes you re-run one scene instead of redoing media by hand. It runs signed out and never submits anything to a device or an account.
+Drives the studio in a headless browser and writes the documentation's screenshots and short looping clips into `docs/assets/media/`. Every capture is a named **scene** in `capture.mjs`, so when the studio changes you re-run one scene instead of redoing media by hand. Most scenes run signed out and submit nothing to a device or an account. Two scenes write data (`class-space` joins a class, `class-host-pages` creates a class and publishes lessons). They run only against the local hosting demo and refuse anything else, and `all` skips them.
 
 ## What it writes
 
@@ -67,13 +67,7 @@ that message. The scenes also keep the site header in the page flow and hide
 the sign-in notice a local server shows, and they finish animations before
 each shot so the shared screen's fade-in doesn't dim it.
 
-`class-host-pages` is interactive and excluded from `all`. Run it explicitly
-against the local hosting demo (`tools/class-demo/start.mjs` in the website repo), with
-`CF_CAPTURE_HOST_KEY=class-demo` so it signs in with the demo's setup key. It creates an
-example class, so run it only against that demo, never a real site. Without the key it waits
-three minutes for you to sign in to a local example host account instead. It does not read
-a saved sign-in file. The example tour hides these controls, so this supplement captures
-their real pages. Inspect the lesson-pack screenshot to confirm that the capture platform
+`class-host-pages` and `class-space` write data, so they are excluded from `all` and run only when named, against the local hosting demo (`tools/class-demo/start.mjs` in the website repo). Both refuse to start unless three things hold: the `--base` address is this machine, `CF_CAPTURE_HOST_KEY=class-demo` is set, and the server at that address accepts the demo's setup key (a real site refuses it, which also catches a tunnel to a real server). `class-host-pages` creates an example class, copies its lessons, saves a draft, publishes and selects the version. `class-space` joins the demo's first class as a student. Neither reads a saved sign-in file. The example tour hides these controls, so these scenes capture their real pages. their real pages. Inspect the lesson-pack screenshot to confirm that the capture platform
 includes the open native menu. Inspect every output before adding it to this
 public repository.
 

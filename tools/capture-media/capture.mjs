@@ -803,15 +803,19 @@ scenes['class-tour-phone'] = async (r) => {
   const { page } = await classTour(r, { phone: true });
   try {
     await page.locator('#cf-demo-tab-host').click();
-    await page.locator('.cf-demo-tabs').scrollIntoViewIfNeeded();
+    await page.locator('.cf-demo-tabs').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await page.waitForTimeout(500);
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
       throw new Error('Example class overflows the 390 px viewport');
     }
-    await r.shot(page, 'class-tour-phone');
+    // Frame from the tabs down, so the tour page's own instruction list stays out of the picture.
+    const tabs = await page.locator('.cf-demo-tabs').boundingBox();
+    const top = Math.max(0, tabs.y);
+    await r.shot(page, 'class-tour-phone', { x: 0, y: top, width: 390, height: Math.min(844 - top, 700) });
   } finally { await page.__context.close(); }
 };
 
-// The real join form is outside the tour. Read only; do not join a class.
+// The real join form is outside the tour. Nothing is submitted; the form is only photographed.
 scenes['class-join'] = async (r) => {
   const page = await r.plainPage();
   try {
@@ -822,8 +826,26 @@ scenes['class-join'] = async (r) => {
 
 // A student's class space in the studio: join the local hosting demo's first class, then
 // capture the class key prompt, the open step, the steps column and the build settings.
-// Joining writes to the local demo only; use it with tools/class-demo/start.mjs (website repo).
+// WRITES: it submits a real join. requireLocalDemo() refuses to run against anything but the
+// local hosting demo (tools/class-demo/start.mjs in the website repo).
+// Scenes that write (join a class, create a class, publish lessons) must only ever run
+// against the local hosting demo. Three checks, all required: the base URL is this machine;
+// CF_CAPTURE_HOST_KEY is the demo's setup key; and the server itself accepts that key. A real
+// site refuses the demo key (401/403), so the last check catches a local tunnel or proxy to
+// a real server. The demo's own server (demo-prepend.php) is the only one that accepts it.
+async function requireLocalDemo(base) {
+  const host = new URL(base).hostname;
+  if (!['localhost', '127.0.0.1', '[::1]', '::1'].includes(host)) throw new Error('This scene writes data. It only runs against the local hosting demo on this machine, not ' + base);
+  if (process.env.CF_CAPTURE_HOST_KEY !== 'class-demo') throw new Error('This scene writes data. Set CF_CAPTURE_HOST_KEY=class-demo and run it against tools/class-demo/start.mjs.');
+  let status = 0;
+  try {
+    status = (await fetch(base + '/api/admin-event-codes.php', { headers: { Authorization: 'Bearer class-demo' }, cache: 'no-store' })).status;
+  } catch { /* unreachable */ }
+  if (status !== 200) throw new Error('The server at ' + base + ' does not accept the hosting demo key (status ' + status + '), so it is not the local hosting demo.');
+}
+
 scenes['class-space'] = async (r) => {
+  await requireLocalDemo(r.base);
   const page = await r.plainPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   try {
@@ -851,14 +873,13 @@ scenes['class-space'] = async (r) => {
   } finally { await page.__context.close(); }
 };
 
-// Explicit-only, interactive supplement: the tour deliberately hides these
-// controls. With --headed, the reviewer signs in to a local example account
-// in this fresh browser. Use an existing class with synthetic participants.
-// The scene reads pages only; it does not create a class or add a co-host.
-// Prepare the first class with a published lesson copy, no students or saved
-// work, and the second class with a lesson pack but no private lesson copy.
-// It does not redeem invites, copy lessons, build, save, publish or use a version.
+// Explicit-only supplement: the tour deliberately hides these controls. It signs in with the
+// local demo's setup key and uses synthetic class and participant names.
+// WRITES: the scene creates a class, copies its lessons, saves a draft, publishes and
+// selects a version. requireLocalDemo() refuses to run against anything but the local
+// hosting demo (tools/class-demo/start.mjs in the website repo).
 scenes['class-host-pages'] = async (r) => {
+  await requireLocalDemo(r.base);
   const page = await r.plainPage();
   // As in the tour scenes: element shots scroll under the fixed site header, and a local
   // server shows a sign-in notice because it isn't cyberfidget.com.
@@ -956,7 +977,7 @@ scenes['class-host-pages'] = async (r) => {
 
     // The signed-in invite form needs a real GitHub sign-in; the hosting demo's setup key isn't one.
     if (process.env.CF_CAPTURE_HOST_KEY) {
-      console.log('  skipped class-host-invite.png: it needs a GitHub sign-in (run this scene without CF_CAPTURE_HOST_KEY).');
+      console.log('  skipped class-host-invite.png: it needs a GitHub sign-in (it is not captured by this scene).');
     } else {
       await page.goto(r.base + '/class/host/?invite=');
       await page.getByRole('button', { name: 'Use this invite', exact: true }).waitFor();
@@ -2150,8 +2171,8 @@ async function main() {
     console.log('Scenes: ' + Object.keys(scenes).join(', ') + '\nUsage: node capture.mjs <scene>... | all  [--base URL] [--site URL] [--out DIR] [--headed]');
     return;
   }
-  // Generation spending and interactive host captures only run when named.
-  const costly = new Set(['generate-examples', 'class-host-pages']);
+  // Scenes that spend generations or write data only run when named.
+  const costly = new Set(['generate-examples', 'class-host-pages', 'class-space']);
   const names = opts.scenes.includes('all') ? Object.keys(scenes).filter((n) => !costly.has(n)) : opts.scenes;
   for (const n of names) if (!scenes[n]) throw new Error('Unknown scene ' + n + '. Scenes: ' + Object.keys(scenes).join(', '));
   fs.mkdirSync(opts.out, { recursive: true });
