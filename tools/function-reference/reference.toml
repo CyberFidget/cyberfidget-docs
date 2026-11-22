@@ -1303,6 +1303,7 @@ see = "none"
 [ignore]
 "AudioManager::AudioManager" = "Exposed only in emulator headers; outside the portable app intersection."
 "AudioManager::init" = "Exposed only in emulator headers; outside the portable app intersection."
+"AudioManager::getVolume" = "Exposed only in emulator headers; outside the portable app intersection."
 "AudioManager::isAudioActive" = "Exposed only in emulator headers; outside the portable app intersection."
 "AudioManager::isMicEnabled" = "Exposed only in emulator headers; outside the portable app intersection."
 "AudioManager::loop" = "Exposed only in emulator headers; outside the portable app intersection."

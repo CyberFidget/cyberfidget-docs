@@ -1,6 +1,6 @@
 {
   "generated_from": {
-    "firmware_commit": "f6605e4fb70a12f67d8fd0920d061be2dc990773",
+    "firmware_commit": "198da115b1d99aab55f1cc97467894d3f74f721d",
     "headers": [
       "lib/AudioManager/AudioManager.h",
       "lib/ButtonManager/ButtonManager.h",
@@ -148,7 +148,7 @@
           "signature": "void enableMic(bool on)",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 90,
+          "line": 91,
           "target": "emulator"
         }
       ]
@@ -179,7 +179,7 @@
           "signature": "float getMicVolumeDb() const",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 95,
+          "line": 96,
           "target": "emulator"
         }
       ]
@@ -210,7 +210,7 @@
           "signature": "float getMicVolumeLinear() const",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 94,
+          "line": 95,
           "target": "emulator"
         }
       ]
@@ -241,7 +241,7 @@
           "signature": "bool isSequencePlaying() const",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 44,
+          "line": 45,
           "target": "emulator"
         }
       ]
@@ -272,7 +272,7 @@
           "signature": "int playNote(float frequency, int durationMs = 0)",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 54,
+          "line": 55,
           "target": "emulator"
         }
       ]
@@ -303,7 +303,7 @@
           "signature": "void playSequence(const ToneStep* steps, int count)",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 42,
+          "line": 43,
           "target": "emulator"
         }
       ]
@@ -334,7 +334,7 @@
           "signature": "void playTone(float frequency, int durationMs = 0)",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 38,
+          "line": 39,
           "target": "emulator"
         }
       ]
@@ -396,7 +396,7 @@
           "signature": "void stopNote(int handle)",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 55,
+          "line": 56,
           "target": "emulator"
         }
       ]
@@ -427,7 +427,7 @@
           "signature": "void stopNotes()",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 56,
+          "line": 57,
           "target": "emulator"
         }
       ]
@@ -458,7 +458,7 @@
           "signature": "void stopSequence()",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 43,
+          "line": 44,
           "target": "emulator"
         }
       ]
@@ -489,7 +489,7 @@
           "signature": "void stopTone()",
           "kind": "method",
           "header": "lib/AudioManager/AudioManager.h",
-          "line": 39,
+          "line": 40,
           "target": "emulator"
         }
       ]
@@ -554,7 +554,7 @@
           "signature": "ButtonEventType ButtonEvent_Held",
           "kind": "enum",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 17,
+          "line": 18,
           "value": "3",
           "target": "emulator"
         }
@@ -587,7 +587,7 @@
           "signature": "ButtonEventType ButtonEvent_None",
           "kind": "enum",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 14,
+          "line": 15,
           "value": "0",
           "target": "emulator"
         }
@@ -620,7 +620,7 @@
           "signature": "ButtonEventType ButtonEvent_Pressed",
           "kind": "enum",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 15,
+          "line": 16,
           "value": "1",
           "target": "emulator"
         }
@@ -653,7 +653,7 @@
           "signature": "ButtonEventType ButtonEvent_Released",
           "kind": "enum",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 16,
+          "line": 17,
           "value": "2",
           "target": "emulator"
         }
@@ -685,7 +685,7 @@
           "signature": "ButtonCallback getCallback(int buttonIndex) const",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 61,
+          "line": 62,
           "target": "emulator"
         }
       ]
@@ -716,7 +716,7 @@
           "signature": "bool hasCallback(int buttonIndex) const",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 121,
+          "line": 122,
           "target": "emulator"
         }
       ]
@@ -747,7 +747,7 @@
           "signature": "bool isPressed(int buttonIndex) const",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 87,
+          "line": 88,
           "target": "emulator"
         }
       ]
@@ -778,7 +778,7 @@
           "signature": "void registerCallback(int buttonIndex, ButtonCallback callback)",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 103,
+          "line": 104,
           "target": "emulator"
         }
       ]
@@ -809,7 +809,7 @@
           "signature": "void unregisterCallback(int buttonIndex)",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 104,
+          "line": 105,
           "target": "emulator"
         }
       ]
@@ -840,7 +840,7 @@
           "signature": "bool wasPressed(int buttonIndex) const",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 90,
+          "line": 91,
           "target": "emulator"
         }
       ]
@@ -871,7 +871,7 @@
           "signature": "bool wasReleased(int buttonIndex) const",
           "kind": "method",
           "header": "lib/ButtonManager/ButtonManager.h",
-          "line": 91,
+          "line": 92,
           "target": "emulator"
         }
       ]
@@ -1538,7 +1538,7 @@
           "signature": "AudioManager& audioManager()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 113,
+          "line": 114,
           "target": "emulator"
         }
       ]
@@ -1569,7 +1569,7 @@
           "signature": "ButtonManager& buttonManager()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 114,
+          "line": 115,
           "target": "emulator"
         }
       ]
@@ -1600,7 +1600,7 @@
           "signature": "void clearDisplay()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 171,
+          "line": 177,
           "target": "emulator"
         }
       ]
@@ -1631,7 +1631,7 @@
           "signature": "DisplayProxy& displayProxy()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 169,
+          "line": 175,
           "target": "emulator"
         }
       ]
@@ -1662,7 +1662,7 @@
           "signature": "void drawString(int16_t x, int16_t y, const String &text)",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 173,
+          "line": 179,
           "target": "emulator"
         }
       ]
@@ -1693,7 +1693,7 @@
           "signature": "void setRgbLed(int index, uint8_t r, uint8_t g, uint8_t b, uint8_t w)",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 158,
+          "line": 164,
           "target": "emulator"
         }
       ]
@@ -1724,7 +1724,7 @@
           "signature": "void setRgbLedsOff()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 159,
+          "line": 165,
           "target": "emulator"
         }
       ]
@@ -1755,7 +1755,7 @@
           "signature": "void updateDisplay()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 172,
+          "line": 178,
           "target": "emulator"
         }
       ]
@@ -2046,7 +2046,7 @@
           "signature": "extern float accelX",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 49,
+          "line": 50,
           "target": "emulator"
         }
       ]
@@ -2077,7 +2077,7 @@
           "signature": "extern float accelY",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 50,
+          "line": 51,
           "target": "emulator"
         }
       ]
@@ -2108,7 +2108,7 @@
           "signature": "extern float accelZ",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 51,
+          "line": 52,
           "target": "emulator"
         }
       ]
@@ -2140,7 +2140,7 @@
           "signature": "constexpr int button_BottomLeftIndex = 4",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 32,
+          "line": 33,
           "value": "4",
           "target": "emulator"
         }
@@ -2173,7 +2173,7 @@
           "signature": "constexpr int button_BottomRightIndex = 5",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 33,
+          "line": 34,
           "value": "5",
           "target": "emulator"
         }
@@ -2206,7 +2206,7 @@
           "signature": "constexpr int button_DownIndex = button_TopRightIndex",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 38,
+          "line": 39,
           "value": "button_TopRightIndex",
           "target": "emulator"
         }
@@ -2239,7 +2239,7 @@
           "signature": "constexpr int button_EnterIndex = button_BottomRightIndex",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 40,
+          "line": 41,
           "value": "button_BottomRightIndex",
           "target": "emulator"
         }
@@ -2272,7 +2272,7 @@
           "signature": "constexpr int button_LeftIndex = button_MiddleLeftIndex",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 35,
+          "line": 36,
           "value": "button_MiddleLeftIndex",
           "target": "emulator"
         }
@@ -2305,7 +2305,7 @@
           "signature": "constexpr int button_MiddleLeftIndex = 2",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 30,
+          "line": 31,
           "value": "2",
           "target": "emulator"
         }
@@ -2338,7 +2338,7 @@
           "signature": "constexpr int button_MiddleRightIndex = 3",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 31,
+          "line": 32,
           "value": "3",
           "target": "emulator"
         }
@@ -2371,7 +2371,7 @@
           "signature": "constexpr int button_RightIndex = button_MiddleRightIndex",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 36,
+          "line": 37,
           "value": "button_MiddleRightIndex",
           "target": "emulator"
         }
@@ -2404,7 +2404,7 @@
           "signature": "constexpr int button_SelectIndex = button_BottomLeftIndex",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 39,
+          "line": 40,
           "value": "button_BottomLeftIndex",
           "target": "emulator"
         }
@@ -2437,7 +2437,7 @@
           "signature": "constexpr int button_TopLeftIndex = 0",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 28,
+          "line": 29,
           "value": "0",
           "target": "emulator"
         }
@@ -2470,7 +2470,7 @@
           "signature": "constexpr int button_TopRightIndex = 1",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 29,
+          "line": 30,
           "value": "1",
           "target": "emulator"
         }
@@ -2503,7 +2503,7 @@
           "signature": "constexpr int button_UpIndex = button_TopLeftIndex",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 37,
+          "line": 38,
           "value": "button_TopLeftIndex",
           "target": "emulator"
         }
@@ -6176,7 +6176,7 @@
           "signature": "constexpr uint16_t pixel_Back = 0",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 46,
+          "line": 47,
           "value": "0",
           "target": "emulator"
         }
@@ -6209,7 +6209,7 @@
           "signature": "constexpr uint16_t pixel_Front_Bottom = 3",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 45,
+          "line": 46,
           "value": "3",
           "target": "emulator"
         }
@@ -6242,7 +6242,7 @@
           "signature": "constexpr uint16_t pixel_Front_Middle = 2",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 44,
+          "line": 45,
           "value": "2",
           "target": "emulator"
         }
@@ -6275,7 +6275,7 @@
           "signature": "constexpr uint16_t pixel_Front_Top = 1",
           "kind": "constant",
           "header": "lib/HAL/HAL.h",
-          "line": 43,
+          "line": 44,
           "value": "1",
           "target": "emulator"
         }
@@ -6509,7 +6509,7 @@
           "signature": "inline void setLed(int index, uint8_t r, uint8_t g, uint8_t b, uint8_t w)",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 183,
+          "line": 189,
           "target": "emulator"
         }
       ]
@@ -6571,7 +6571,7 @@
           "signature": "inline int slider255()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 75,
+          "line": 76,
           "target": "emulator"
         }
       ]
@@ -6602,7 +6602,7 @@
           "signature": "inline int slider4095()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 81,
+          "line": 82,
           "target": "emulator"
         }
       ]
@@ -6633,7 +6633,7 @@
           "signature": "inline int sliderPercent()",
           "kind": "function",
           "header": "lib/HAL/HAL.h",
-          "line": 67,
+          "line": 68,
           "target": "emulator"
         }
       ]
@@ -6664,7 +6664,7 @@
           "signature": "extern float sliderPosition_12Bits_Filtered",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 58,
+          "line": 59,
           "target": "emulator"
         }
       ]
@@ -6695,7 +6695,7 @@
           "signature": "extern float sliderPosition_12Bits_Inverted_Filtered",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 59,
+          "line": 60,
           "target": "emulator"
         }
       ]
@@ -6726,7 +6726,7 @@
           "signature": "extern int sliderPosition_8Bits_Filtered",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 60,
+          "line": 61,
           "target": "emulator"
         }
       ]
@@ -6757,7 +6757,7 @@
           "signature": "extern int sliderPosition_8Bits_Inverted_Filtered",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 61,
+          "line": 62,
           "target": "emulator"
         }
       ]
@@ -6788,7 +6788,7 @@
           "signature": "extern float sliderPosition_Percentage_Filtered",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 62,
+          "line": 63,
           "target": "emulator"
         }
       ]
@@ -6819,7 +6819,7 @@
           "signature": "extern float sliderPosition_Percentage_Inverted_Filtered",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 64,
+          "line": 65,
           "target": "emulator"
         }
       ]
@@ -6850,7 +6850,7 @@
           "signature": "extern float tempC",
           "kind": "global",
           "header": "lib/HAL/HAL.h",
-          "line": 52,
+          "line": 53,
           "target": "emulator"
         }
       ]
