@@ -24,7 +24,7 @@ The emulator is the on-screen copy of the device. It stays visible while student
 
 1. Press **REBUILD** to turn the student's code into an app and run it in the emulator.
 2. The build status shows next to **REBUILD**.
-3. Builds run on the build server, the service that turns your code into an app. A count such as **N/N left** shows the builds left: the first number is how many remain, the second is the total.
+3. Builds run in the student's own browser first. If the browser can't build the app, for example an older or unsupported browser, the build runs on the build server instead: the service that turns your code into an app. A count such as **N/N left** shows the build-server builds left: the first number is how many remain, the second is the total.
 4. Press the **?** next to the count to open **Settings**, under **BUILDING**. **How builds work** explains where builds run.
 5. A short note stays in view: apps built on the build server are public, so students keep personal details out of their code.
 
@@ -40,7 +40,9 @@ Under the emulator, a task card shows one task at a time. Press **DONE - NEXT TA
 
 ### Class key
 
-The class key is the code a student uses to return to their work. The yellow **CLASS KEY** button in the class bar shows it (on a phone the button reads **KEY**). After a student joins, a prompt asks them to write the key down. They can use **COPY**, then press **I WROTE IT DOWN** when it is written. ![Class key prompt with COPY and I WROTE IT DOWN](../assets/media/class-key-prompt.png){ width="520" }
+The class key is the code a student uses to return to their work. The yellow **CLASS KEY** button in the class bar shows it (on a phone the button reads **KEY**). After a student joins, a prompt asks them to write the key down. They can use **COPY**, then press **I WROTE IT DOWN** when it is written.
+
+![Class key prompt with COPY and I WROTE IT DOWN](../assets/media/class-key-prompt.png){ width="520" }
 
 A dot stays on the button until they confirm. Students are reminded again when they leave, and when you end the class while they still have it open.
 
