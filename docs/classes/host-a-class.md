@@ -122,7 +122,7 @@ Students see the unlocked lesson steps in their class space. Give them time to t
 
 In a real class, choose **Shared screen** at the top of the host view. Put that window on the projector. Keep your host view on your own screen.
 
-On the shared screen, **Fullscreen** fills the display; **Exit fullscreen** leaves it.
+On the shared screen, use the fullscreen button at the right of the top bar (hover to see **Fullscreen**) to fill the display. Hover over it again to see **Exit fullscreen**, then choose it to leave fullscreen.
 
 In a narrow window the host view has **Now**, **People** and **Screen** tabs, and **Show and tell** is on **Screen**. Use **Show** on an approved app under **Show and tell**. Use **Stop showing** to return to the lesson step, or the welcome view if there is no current step.
 
@@ -156,7 +156,7 @@ For a real class, choose **Class setup** at the top of the host view, then **Pri
 
 You need hosting access on your Cyber Fidget account. The Cyber Fidget team can send you an invite code. Without an invite, [get in touch through the contact page](https://cyberfidget.com/contact/) about your class, club or event.
 
-You can have up to three classes that have not ended, including scheduled classes. End one before creating another. Hosting access does not grant changes to spending or build limits; those are set by the site administrator.
+You can have up to three classes you created that have not ended, including scheduled classes. End one before creating another. Build and spending limits for a class are set by the Cyber Fidget team; hosts can't change them.
 
 ![Example class invitation with Get in touch linking to the contact page](../assets/media/class-get-in-touch.png){ width="520" }
 
@@ -260,6 +260,14 @@ Choose **Use this version** to select that published version for this class. Pub
 
 ![Saved versions sheet showing a published version in use by the class and an earlier draft](../assets/media/class-lesson-versions.png){ width="520" }
 
+### Update a running class
+
+Once a class has started or a student has joined, **Saved versions** offers **Update the running class** instead of **Use this version** (or **Go back to version N** for an earlier one). It opens a check first; nothing changes until you confirm.
+
+If you only changed text, such as a step title, a goal or the tasks, the check shows the current text beside the new text. Choose **Update the running class** to apply it. Students see the new text right away; their code is not changed.
+
+If the version adds, removes, moves or hides a step, or changes starter code, **Update the running class** is unavailable. The check lists each change, with **Open step N** beside steps you can open.
+
 | Field or control | What it changes |
 | --- | --- |
 | **Step title** / **Goal** | The step's name and what students aim to do. |
@@ -272,4 +280,4 @@ Choose **Use this version** to select that published version for this class. Pub
 
 Guide notes are for class hosts only. Drawings stay as they are in this version; the lesson editor changes text and code.
 
-A class keeps its lesson version once it has started, or once a student has joined or saved work. You can still prepare other versions in the editor.
+A class keeps its lesson version once it has started, or once a student has joined or saved work, until you confirm an allowed text update. You can still prepare other versions in the editor, but changes to steps or starter code cannot be applied to that class.

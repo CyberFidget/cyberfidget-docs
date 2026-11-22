@@ -38,8 +38,6 @@ You don't need an account to browse, try, or report a problem.
 
 Each card shows the item's picture, its name, its maker and its rating (**no ratings yet** until someone rates it). Open a card to see the item's page: its description (long ones fold behind **Show more**), **Screenshots**, and **How to play** when the maker wrote one.
 
-On a phone, you can dismiss the notice about changes waiting to be sent with its close button (**Dismiss this notice**). Dismissing hides the notice; the changes stay waiting. The notice appears again when another change is added.
-
 ---
 
 ## What you can do with an item
@@ -87,6 +85,8 @@ If it doesn't start, the page says **Couldn't start this one in the browser**. T
 3. Once it is on the device, the card shows **on your Fidget**. Open the app from the Fidget's menu.
 
 To see and manage what is waiting for each Fidget, use [Your Fidgets](your-fidgets.md).
+
+On a phone, you can dismiss the notice about changes waiting to be sent with its close button (**Dismiss this notice**). Dismissing hides the notice; the changes stay waiting. The notice appears again when another change is added.
 
 !!! tip "An app you installed keeps working"
     If an item later leaves The Archives, the copy on your Fidget keeps working exactly as before. Nothing on the website reaches onto your device to remove or change what is installed there.

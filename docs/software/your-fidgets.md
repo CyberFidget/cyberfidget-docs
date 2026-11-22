@@ -54,6 +54,13 @@ When signed in on [My Fidget](https://cyberfidget.com/my-fidget/), switch from *
 
 History uses the Fidget's own app list read over the cable as evidence of what is installed, as well as reports received over WiFi. The dates above the list show how fresh that evidence is. A recorded send alone does not prove the app is still installed. If the Fidget has not reported its list, an item can show **install unknown**.
 
+| Action | What it does |
+| --- | --- |
+| **Add to &lt;Fidget&gt;** | Adds an available item to the selected Fidget's waiting changes. The button uses the Fidget's name and appears when the item is neither installed nor waiting there. If more than one Fidget qualifies, the arrow beside it opens a picker. |
+| **Open** | Opens the item's source in The Archives or your Studio project, when available. |
+| **Remove from history** (under **Details**) | Removes the item from this history list. Apps on your Fidgets and your projects stay as they are. |
+| **Clear history** (below the list) | Asks you to confirm clearing the list for every Fidget on your account. This cannot be undone. Nothing is removed from your Fidgets or projects; later sends start the list again. Choose **Keep it** to cancel. |
+
 Use **Menu** to return to arranging the selected Fidget's menu.
 
 ## Rename

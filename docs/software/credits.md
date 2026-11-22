@@ -12,7 +12,7 @@ Nothing on this page applies if you don't use the **Generate** tab. Writing code
 
 ## Three ways to run the generator
 
-**My account** has an **App Builder** card: "How app generation runs for you, in every project in this browser." Sign in to generate or explain with your own key, or to use account credits.
+**My account** has an **App Builder** card: "How app generation runs for you, in every project in this browser." You can choose settings here without signing in; sign in to generate or explain with your own key, or to use account credits.
 
 In the studio, **Generator settings** under **Describe your app...** opens **My account** in a new tab at this card. Your project stays open in the studio tab. The studio's **Settings** tab holds settings for the current app.
 
@@ -32,7 +32,9 @@ If you reach the allowance or the free service is busy, follow the studio's mess
 
 An API key (Application Programming Interface key) is a secret code from a model provider's developer website. It lets a program, here the studio, use your account with that provider. The provider charges your account for what you use, by its own prices, and sets its own limits.
 
-1. Sign in to your Cyber Fidget account. Your sign-in must be checked successfully before an own-key request can run. Get a key from one of the providers in [Supported models](supported-models.md). The **App Builder** card links to each provider's key page.
+Get a key from one of the providers in [Supported models](supported-models.md). The **App Builder** card links to each provider's key page.
+
+1. Sign in to your Cyber Fidget account; own-key requests need it.
 2. Open [My account](https://cyberfidget.com/my-fidget/account/) directly, or use the studio's **Generator settings** link. In **App Builder**, choose **Use my own key**.
 3. Pick the **Provider** and paste the key into **API Key**. **Verify** checks that the provider accepts it.
 4. Pick a **Model**. **Refresh model list** asks the provider which models your key can use. See [Choosing a model](ota-builder.md#choosing-a-model).
@@ -40,11 +42,11 @@ An API key (Application Programming Interface key) is a secret code from a model
 
 Your key is saved only in this browser.
 
-Choose **Use my own key** and save your settings before generating. **Verify** checks your provider key; it does not sign you in. Own-key generation, follow-up changes and explanations share a daily limit of 200 requests per signed-in account. If you reach it, the message asks you to try again tomorrow. Your provider can also set its own limits.
-
 ![The App Builder card on My account, signed out, with Use my own key selected and the key setup form visible without a key entered](../assets/media/generate-settings.png){ width="640" }
 
 The line under the description box then shows the model name followed by **your key**.
+
+**Verify** checks your provider key; it does not sign you in. Own-key generation, follow-up changes and explanations share a daily request limit per account. If you reach it, try again tomorrow.
 
 In the same card, **Auto-fix failed builds** offers **Ask me first**, **Always (uses your key for one extra call)** and **Never**. **How much explanation do you want?** sets the level of explanation.
 

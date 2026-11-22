@@ -196,7 +196,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **API key** | A secret code from a model provider's developer website that lets the studio's code generator use your own account with that provider; the provider charges you for what you use. See [Use your own key](../software/credits.md#use-your-own-key). |
 | **Base64** | A way of writing binary data as plain text using letters, digits, `+` and `/`; update signatures are sent this way. |
 | **Check-in** | A linked Fidget contacting the website over its own WiFi to collect waiting app changes and look for firmware updates. See [Updates](../software/updates.md#when-it-checks). |
-| **Checkpoint** | A period when students can send creature changes for the next class game edition. See [Collect changes at a checkpoint](../classes/creature-game.md#collect-changes-at-a-checkpoint). |
+| **Checkpoint (class game)** | A period when students can send creature changes for the next class game edition. See [Collect changes at a checkpoint](../classes/creature-game.md#collect-changes-at-a-checkpoint). |
 | **Class bestiary** | The backup net-catching game built from approved class creatures. See [Editions and the backup catching game](../classes/creature-game.md#editions-and-the-backup-catching-game). |
 | **Class key** | A student's code for returning to their class work. |
 | **Class space** | A student's own Studio workspace for a class, visible to the host. |
@@ -204,7 +204,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Co-host** | Another person with hosting access who helps run a class. |
 | **Credits** | Units on a signed-in account that pay for code generator requests. Credits are rolling out. See [Use my credits](../software/credits.md#use-my-credits). |
 | **Digital signature** | A short code that only the holder of a private key can make for one exact file. Anyone with the matching public key can check it, and changing even one byte of the file makes the check fail. Cyber Fidget uses signatures to confirm that an update is official. |
-| **Edition** | A numbered, built copy of the class creature game. See [Publish the first edition](../classes/creature-game.md#publish-the-first-edition). |
+| **Edition (class game)** | A numbered, built copy of the class creature game. See [Publish the first edition](../classes/creature-game.md#publish-the-first-edition). |
 | **Erase everything and reinstall** | The website's clean-start install over USB: it erases the whole Fidget and installs a fresh copy of the chosen firmware version. See [Update or reset your Fidget](../software/updating.md#erase-everything-and-reinstall-on-the-website). |
 | **Free allowance** | Code generator requests you can use without sign-in or payment. My account's App Builder card shows your current free allowance. See [Free](../software/credits.md#free-built-in). |
 | **Fuel gauge** | The chip that measures the battery voltage and estimates its charge. |

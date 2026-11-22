@@ -28,7 +28,7 @@ Choose how to run the generator:
 
 [Free use, credits and privacy](credits.md) explains the choices and links to the privacy rules.
 
-Own-key generation and explanations need a successfully checked sign-in and **Use my own key** selected in **My account**. They share a limit of 200 requests per account per day; see [Use your own key](credits.md#use-your-own-key).
+Own-key generation and explanations need you to sign in and select **Use my own key** in **My account**. They share a daily request limit per account. If you reach it, try again tomorrow; see [Use your own key](credits.md#use-your-own-key).
 
 See the [Terms of Use](https://cyberfidget.com/terms/) for the rules for using the code generator and the [Privacy policy](https://cyberfidget.com/privacy/) for how requests are handled.
 
@@ -84,7 +84,7 @@ The **HOW IT WORKS** view explains the app in your project: what it does, which 
 - **Your own code**, written by hand or generated: press **Explain this code**. The studio sends the code to the code generator and shows the guide it writes.
 - **Explain Deeper** asks for a more detailed explanation.
 
-If an explanation fails, the reason appears under its button: **Try again** appears when another attempt can help, and **Sign in** or **Open My account** appears when that can fix it. If explanations are turned off for an event or a daily limit has been reached, the message says so.
+If an explanation fails, a line under the button gives the reason. The button reads **Try again** when another try can help. When signing in or changing your settings fixes it, **Sign in** or **Open My account** appears beside the reason (in a class, ask your host). When nothing can be done immediately, for example explanations are off for an event or a daily limit is reached, the button keeps its name so you can try later.
 
 ![The How it works view for the Spaceship demo: What does this app do?, the concepts it uses, a numbered step-by-step list, What to try next and an Explain Deeper button](../assets/media/generate-how-it-works.png){ width="640" }
 

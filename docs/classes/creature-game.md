@@ -38,8 +38,8 @@ Ask students to move one point from one stat to another and predict the effect. 
 
 An edition is a numbered, built copy of the class game. Students' edits go into an edition when you publish it, rather than changing a game someone is already playing.
 
-1. Open **Class creature game** in the host view. Students send their creatures from [the class game page](https://cyberfidget.com/class/game/).
-2. Choose **Look at it** beside a creature. Check its name, maker name, every drawing frame and personality. **Approve** accepts it. You can also send it back with a private note or leave it out.
+1. Find the **Class creature game** section in the host view, alongside or below **Shared screen** (on a narrow screen, choose the **Game** tab). The game starts at the creature step in your lessons. Students send their creatures from [the class game page](https://cyberfidget.com/class/game/).
+2. Choose **Look at it** beside a creature. Check its name, maker name, every drawing frame and personality. **Approve** accepts it. You can also choose **Send it back** with a private **Ask for a change** note, or **Leave it out**.
 3. Choose **Build and publish edition 1** after approving at least one creature. The host's browser builds the game, then the website checks and publishes it.
 
 If a build or its checks fail, the edition is not published. When an edition is already available, it stays available after a failed build.
@@ -50,14 +50,14 @@ A checkpoint is a period when students can send changes for the next edition.
 
 1. After publishing the first edition, choose **Open a checkpoint**.
 2. Students edit their own creature, then open **Class game**. The page shows what would change. They choose **Send my changes**, or **No change this time**.
-3. Review names and drawings waiting for you. Choices from the fixed personality lists go straight in when the names and every drawing frame still match what you approved.
+3. Review names and drawings waiting for you. Choices from the fixed personality lists go straight in when the creature's name, the maker's name and every drawing frame still match what you approved.
 4. Choose **Close and build edition N**, where N is the next edition number. To end the checkpoint without publishing its changes, use **Close, change nothing** and confirm.
 
 You can also use **Build and publish edition N** between checkpoints. Publishing does not interrupt a browser game or replace a game installed on a Cyber Fidget.
 
 ## Play, preview and install
 
-Students use [cyberfidget.com/class/game/](https://cyberfidget.com/class/game/). They can choose **Play here**, **See the code**, or **Install edition N on my Fidget** when the class allows installs. Installing needs a computer with a [supported browser](../software/supported-browsers.md) and a USB cable (Universal Serial Bus, the device's cable connection).
+Students use [cyberfidget.com/class/game/](https://cyberfidget.com/class/game/). They can choose **Play here**, **See the code**, or **Install edition N on my Fidget** when **Class installs** is on in **Class setup**. Installing needs a computer with a [supported browser](../software/supported-browsers.md) and a USB cable (Universal Serial Bus, the device's cable connection).
 
 When another edition is published, students can choose **Finish my run first** before switching. An installed game changes when the student installs another edition. The page offers the latest available edition and the one before it. After the class ends, students can return with their class key to open the last edition.
 
@@ -65,13 +65,26 @@ The host has three controls beside the edition's download count:
 
 | Control | What it does |
 | --- | --- |
-| **Open game** | Opens your **HOST PREVIEW** at `/class/game/?event=...`. Play or install the published game without taking a student place or counting toward class downloads. |
+| **Open game** | Opens your **HOST PREVIEW** in a new tab. Play or install the published game without taking a student place or counting toward class downloads. |
 | **Ask all to install** | Sends an announcement to class pages and the shared screen asking students to install that edition. If it would replace your announcement, you choose **Replace it** or **Keep mine**. It does not install on students' devices. |
-| **Install here** | Opens a panel for installing the published edition on Fidgets plugged into your computer, one at a time. It appears when the class allows installs. |
+| **Install here** | Opens a panel for installing the published edition on Fidgets plugged into your computer, one at a time. It appears when **Class installs** is on. |
 
 In **Install here**, plug in one Fidget and choose **Install on this Fidget**. Read the result, unplug it, plug in the next and choose **Connect the next Fidget**. Choose **Done** when finished. These installs do not count toward class downloads.
 
 A download count records downloads from class pages. It does not confirm that each student finished installing, or show what is currently on their Fidget.
+
+### Choose what the shared screen shows
+
+In the host view's **Shared screen** section (the **Screen** tab on a narrow screen), **Show** offers these choices after an edition is published:
+
+| Choice or setting | What the room sees |
+| --- | --- |
+| **Lesson step** / **Welcome** | The current lesson step, or the welcome view for a class without lesson steps. |
+| **Class game** | The published game playing on the shared screen. |
+| **All creatures** | The edition's creatures together, at the same size. |
+| **Checkpoint** | Checkpoint instructions and how many students have sent changes. Offered while a checkpoint is open, or while this view is still selected. |
+| **Makers' names on the shared screen** | Shows or hides maker names on the shared screen. The game itself credits each maker. |
+| **Show the code** | Shows code beside the game. This setting appears while **Class game** is selected. |
 
 ### Where students find the game
 

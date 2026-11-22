@@ -115,10 +115,10 @@ When you want more than three tools, **more tools >** carries the same drawing i
 
 Where a project is saved depends on whether you are signed in.
 
-A refused save leaves the work marked as unsaved. Check the save readout before closing the page; a refused save has not confirmed that your edits were kept.
-
 - **Signed in:** projects are saved to your account as you work, so they follow you to any computer or browser where you sign in. A copy is also kept in the browser you are using. The top bar says **saved to your account** and when; if the account save fails (for example, you are offline), it says **saved on this browser** and your work is kept there until the next save reaches your account.
 - **Signed out:** projects are saved only in the browser you are using. The top bar says **saved on this browser**. They are not visible from another computer or browser, and clearing the browser's site data removes them. To keep a copy, [save the project to a file](../software/import-export.md#keep-a-whole-project).
+
+If the top bar keeps showing **saving...** and doesn't change back to a **saved** line, your latest edits have not been saved (for example, the browser's storage is full). Before closing the page, [save the project to a file](../software/import-export.md#keep-a-whole-project).
 
 The first time you sign in on a browser (or sign in with a different account), Studio opens the project you last worked on with that account.
 

@@ -162,8 +162,6 @@
 *[symbol prefix]: The part of a sprite file name before .cfsprite.json; it becomes the C++ namespace of the generated header
 *[projection]: The step that works out where a point in 3D space lands on the flat screen
 *[class bestiary]: The backup net-catching game built from approved class creatures
-*[checkpoint]: A period when students can send creature changes for the next class game edition
-*[edition]: A numbered, built copy of the class creature game
 *[fuel gauge]: The chip that measures the battery voltage and estimates its charge
 *[percent encoding]: Writing a character as a percent sign followed by its two-digit hexadecimal byte value
 *[stat]: A number describing one of a game creature's abilities
