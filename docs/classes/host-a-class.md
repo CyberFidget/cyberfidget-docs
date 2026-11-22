@@ -260,14 +260,6 @@ Choose **Use this version** to select that published version for this class. Pub
 
 ![Saved versions sheet showing a published version in use by the class and an earlier draft](../assets/media/class-lesson-versions.png){ width="520" }
 
-### Update a running class
-
-Once a class has started or a student has joined, **Saved versions** offers **Update the running class** instead of **Use this version** (or **Go back to version N** for an earlier one). It opens a check first; nothing changes until you confirm.
-
-If you only changed text, such as a step title, a goal or the tasks, the check shows the current text beside the new text. Choose **Update the running class** to apply it. Students see the new text right away; their code is not changed.
-
-If the version adds, removes, moves or hides a step, or changes starter code, **Update the running class** is unavailable. The check lists each change, with **Open step N** beside steps you can open.
-
 | Field or control | What it changes |
 | --- | --- |
 | **Step title** / **Goal** | The step's name and what students aim to do. |
@@ -279,5 +271,13 @@ If the version adds, removes, moves or hides a step, or changes starter code, **
 | **Saved versions** | Opens a saved draft or published version. |
 
 Guide notes are for class hosts only. Drawings stay as they are in this version; the lesson editor changes text and code.
+
+### Update a running class
+
+Once a class has started or a student has joined, **Saved versions** offers **Update the running class** instead of **Use this version** (or **Go back to version N** for an earlier one). It opens a check first; nothing changes until you confirm.
+
+If you only changed text, such as a step title, a goal or the tasks, the check shows the current text beside the new text. Choose **Update the running class** to apply it. Students see the new text right away; their code is not changed.
+
+If the version adds, removes, moves or hides a step, or changes starter code, **Update the running class** is unavailable. The check lists each change, with **Open step N** beside steps you can open.
 
 A class keeps its lesson version once it has started, or once a student has joined or saved work, until you confirm an allowed text update. You can still prepare other versions in the editor, but changes to steps or starter code cannot be applied to that class.
