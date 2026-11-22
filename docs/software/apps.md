@@ -50,6 +50,7 @@ Cyber Fidget ships with 29+ built-in apps spanning games, screensavers, tools, a
 | App | Description | Key controls |
 |-----|-------------|--------------|
 | **Flashlight** | Uses LEDs and display as a flashlight | Back to exit |
+| **Self Test** | Checks controls, screen, lights and sound; keeps the last result (firmware 1.7.1 and later). See [Self Test](self-test.md) for the checks and the firmware 1.7.2 ready wait. | Follow the prompts; Enter confirms a screen or light pattern, Back marks a problem; hold Back for three seconds to abort |
 | **Battery Level** | Shows battery state via MAX17048 fuel gauge | Back to exit |
 | **Slider Status** | Displays slider ADC position with NeoPixel color feedback | Slider + Back |
 | **Clock** | Time display with WiFi/NTP sync (fallback to internal timer) | Back to exit |

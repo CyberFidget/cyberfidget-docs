@@ -38,6 +38,8 @@ You don't need an account to browse, try, or report a problem.
 
 Each card shows the item's picture, its name, its maker and its rating (**no ratings yet** until someone rates it). Open a card to see the item's page: its description (long ones fold behind **Show more**), **Screenshots**, and **How to play** when the maker wrote one.
 
+On a phone, you can dismiss the notice about changes waiting to be sent with its close button (**Dismiss this notice**). Dismissing hides the notice; the changes stay waiting. The notice appears again when another change is added.
+
 ---
 
 ## What you can do with an item

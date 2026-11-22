@@ -90,6 +90,7 @@ nav:
     - Overview: your-fidget/index.md
     - Built-in apps and features:
       - Built-in apps: software/apps.md
+      - Self Test: software/self-test.md
       - Music Player: software/music-player.md
       - Voice Notes: firmware/voice-recorder.md
       - Companion: firmware/companion.md
@@ -132,6 +133,7 @@ nav:
     - 3D Models: studio/3d-models.md
   - Classes:
     - Host a class: classes/host-a-class.md
+    - The class creature game: classes/creature-game.md
   - Reference:
     - Glossary: reference/glossary.md
     - Serial commands: reference/serial-commands.md

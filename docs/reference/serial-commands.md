@@ -47,6 +47,42 @@ The file commands below use paths inside `/apps/` or `/assets/`. They work on th
 | `lapply <len> <crc32>` | `[cmd] lapply.ok=applied <n> entries <n>` |
 | `syncinfo` | `[cmd] syncinfo.fs_total=<n> fs_used=<n> fs_free=<n>`, `[cmd] syncinfo.manifest=<0\|1> entries=<n> schema=<n>`, `[cmd] syncinfo.id=<12 hex digits>`, `[cmd] syncinfo.lapply=<capability>`, `[cmd] syncinfo.usage=<on\|off\|unset>`; ends with `[cmd] syncinfo.fw=<firmware-version>` |
 
+### Self Test
+
+These commands run **Tools > Self Test** in release and test builds with firmware 1.7.1 and later. See [Self Test](../software/self-test.md) for what each check measures and how to use the device controls.
+
+| Command | Reply format |
+| --- | --- |
+| `health start` | `[cmd] health.start=ok`, or `[err] health.start=busy`; acknowledges immediately while the app runs the checks |
+| `health status` | `[cmd] health.status=<step-id> state=<running\|prompt\|answer\|result>`; firmware 1.7.2 and later also uses `[cmd] health.status=ready state=ready`; when not running, including after completion: `[cmd] health.status=idle` |
+| `health answer pass` / `health answer fail` | `[cmd] health.answer=ok`, or `[err] health.answer=not_awaiting_answer`; only accepted while a screen pattern or light check is awaiting an answer |
+| `health abort` | `[cmd] health.abort=ok`, or `[err] health.abort=idle` |
+| `health report` | Replays the last stored step results, summary and `health.done`; `[err] health.report=none` or `[err] health.report=none_or_invalid` if no usable report is stored |
+
+Live events use these formats. `<id>` is one of `charger`, `battery`, `buttons`, `slider`, `accel`, `audio`, `display` or `leds`.
+
+```text
+[cmd] health.step=<id> prompt=<percent-encoded instruction>
+[cmd] health.<id>=<pass|fail|skip> detail=<percent-encoded detail>
+[cmd] health.stored=ok
+[cmd] health.summary id=<info.id> fw=<version> run=<counter> charger=<result> battery=<result> buttons=<result> slider=<result> accel=<result> audio=<result> display=<result> leds=<result>
+[cmd] health.done=<pass|fail|aborted>
+```
+
+Percent encoding replaces a space with `%20` and other escaped characters with `%HH`, where HH is a two-digit hexadecimal byte value (using digits 0-9 and letters A-F). Split fields on spaces and the first `=` before decoding the values. Prompts repeat for each requested button, screen pattern and light check. Report replay omits prompts and `health.stored`. Storage errors use `[err] health.store=failed` or `[err] health.counter=unavailable`; a measured result alone does not confirm it was saved.
+
+In firmware 1.7.2 and later, execution order is `charger battery audio`, the ready wait, then `buttons slider accel display leds`. The ready event is:
+
+```text
+[cmd] health.step=ready prompt=Press%20any%20button%20to%20start
+```
+
+The ready wait has no timeout. Only a physical button press releases it; `health answer` cannot start the hands-on checks. `health status` continues to report `state=ready` until the button release wait ends, and `health abort` remains available. Tests started with `health start` stay awake while waiting.
+
+The starting press is consumed. Buttons begin after all buttons are released for 150 milliseconds, or after 15 seconds if one stays down; a stuck button then fails through the normal button timeout. Screen and light answers are accepted after the 2.5-second instruction screen; an unanswered pattern fails after 30 seconds.
+
+Stored reports and summaries keep the order `charger battery buttons slider accel audio display leds`. The last completed or aborted report stays available during a subsequent run. In an aborted report, unfinished checks fail with an abort reason, except the skipped battery check.
+
 ### Sync sessions and a busy Fidget
 
 While a USB sync is active, the Fidget holds off its own WiFi check-ins until about 10 seconds after the last sync command. If a write arrives while the Fidget is busy (for example, in the middle of a WiFi check-in), it waits up to 5 seconds for that to finish before replying `sync.busy`. Commands that move data count as use, so they keep the Fidget from its 60-second idle sleep. A transfer opened with `fwrite` that sees no data for 60 seconds is cancelled; a later `fwdata` then answers `fwdata.nosession`, and the transfer must start again with `fwrite`.

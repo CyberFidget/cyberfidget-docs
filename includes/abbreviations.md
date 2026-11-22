@@ -161,7 +161,12 @@
 *[cfsprite-regen]: The PlatformIO target that rewrites every sprite header from its .cfsprite.json file
 *[symbol prefix]: The part of a sprite file name before .cfsprite.json; it becomes the C++ namespace of the generated header
 *[projection]: The step that works out where a point in 3D space lands on the flat screen
-*[class bestiary]: A catching game combining approved creatures from a class's creature lesson
+*[class bestiary]: The backup net-catching game built from approved class creatures
+*[checkpoint]: A period when students can send creature changes for the next class game edition
+*[edition]: A numbered, built copy of the class creature game
+*[fuel gauge]: The chip that measures the battery voltage and estimates its charge
+*[percent encoding]: Writing a character as a percent sign followed by its two-digit hexadecimal byte value
+*[stat]: A number describing one of a game creature's abilities
 *[class key]: A student's code for returning to their class work
 *[class space]: A student's own Studio workspace for a class, visible to the host
 *[co-host]: Another person with hosting access who helps run a class

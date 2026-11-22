@@ -13,7 +13,7 @@ The App Builder is the [studio](https://cyberfidget.com/create/), a browser-base
 1. **Write or generate** a C++ app using the code editor or code generator.
 2. **REBUILD**, under the emulator, compiles your code and starts the app emulator, a copy of the device in your browser.
 3. **Try the controls** with on-screen buttons, the slider, tilt, lights and sound.
-4. **SEND TO MY FIDGET** stages the app. Open **MY FIDGET** to install your changes on a connected device. A [linked Fidget](link-your-fidget.md) can also collect changes over WiFi.
+4. **Send to my Fidget** adds the built app to the selected Fidget's changes. Open **My Fidget** to send them over the cable. A [linked Fidget](link-your-fidget.md) can also collect changes over WiFi. Check the named Fidget in the confirmation.
 
 ---
 
@@ -23,7 +23,7 @@ The App Builder is the [studio](https://cyberfidget.com/create/), a browser-base
 2. Choose **Code from Blank Template**, enter an App Name, and press **Create**.
 3. Edit the `.cpp` file on the **CODE** tab.
 4. Press **REBUILD** under the emulator. On a phone, use the **TEST** tab.
-5. Try your app in the emulator. To install it, use **SEND TO MY FIDGET**, then **MY FIDGET**.
+5. Try your app in the emulator. Choose **Send to my Fidget**, then open **My Fidget** to send the waiting changes to the connected device.
 
 The [first-app guide](../getting-started/first-app.md) walks through each step. Its browser build does not require GitHub sign-in. The separate **Compile** action in the status bar is not needed for these examples.
 
@@ -87,7 +87,9 @@ With **Use my own key** selected, choose a **Model** in this card. The **Model**
 |--------|-------------|
 | **REBUILD** | Compiles your code, then runs it in the emulator |
 | **<< RESTART** | Starts the built app again without compiling |
-| **SEND TO MY FIDGET** | Adds your app to the changes waiting for your device |
+| **Send to my Fidget** | Adds the built app to the selected Fidget's changes; the message names it and says how to send |
+
+Build the latest code before sending. If the app is unchanged, the message says **Already on your Fidget - nothing to send.** If a different Fidget is plugged in, **Which Fidget?** asks you to choose. Sending from **My Fidget** checks the device's identity before writing; it does not send to another Fidget in its place. Account changes that the cable did not carry stay waiting for that linked Fidget's WiFi check-in.
 
 Compilation turns code into a runnable app. The studio can build on your computer or use the build server, depending on its build settings and availability. When building on your computer is available, the first build downloads about 23 MB of build tools. It takes longer while the studio fetches what it needs; later builds on the computer can take a few seconds. If the computer cannot build, the studio uses its build server; allow more time. The emulator runs the result. Editing code does not change the running copy until you rebuild.
 

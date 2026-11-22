@@ -30,6 +30,8 @@ If the project has no art yet, the 2D tab shows **This project has no art yet** 
 
 Choose **Add art > Draw a new sprite**, or **DRAW A SPRITE** on the empty 2D tab. A **New sprite** dialog asks for a **Sprite name**. Studio suggests one such as `Sprite 1`. Type your own name and choose **Create**. The new sprite opens in the 2D tab with one blank frame.
 
+A sprite and a 3D model in the same project need different names. Studio refuses a name that would give them the same name in code; changing capitalization alone does not make it different.
+
 ![The New sprite dialog with the name Ball typed in the Sprite name field](../assets/media/new-sprite-dialog.png)
 
 <video src="../../assets/media/new-sprite.webm" poster="../../assets/media/new-sprite.png" autoplay loop muted playsinline width="560"></video>

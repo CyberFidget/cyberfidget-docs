@@ -29,6 +29,8 @@ Click **3D** in Studio's tab strip (alongside **Generate**, **Code**, and **2D**
 
 *Opening the 3D tab, then Add art > Build a 3D model, naming the model Arrow and choosing Create.*
 
+Give a model a different name from every sprite in the same project. Studio refuses a name that would match a sprite's name in code, including names that differ only in capitalization.
+
 ![The Free starters tab scrolled down to Starter Models, with SHIP, CUBE and PYRAMID cards](../assets/media/3d-starter-models.png)
 
 ---

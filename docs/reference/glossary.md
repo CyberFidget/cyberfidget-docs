@@ -196,15 +196,18 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **API key** | A secret code from a model provider's developer website that lets the studio's code generator use your own account with that provider; the provider charges you for what you use. See [Use your own key](../software/credits.md#use-your-own-key). |
 | **Base64** | A way of writing binary data as plain text using letters, digits, `+` and `/`; update signatures are sent this way. |
 | **Check-in** | A linked Fidget contacting the website over its own WiFi to collect waiting app changes and look for firmware updates. See [Updates](../software/updates.md#when-it-checks). |
-| **Class bestiary** | A catching game combining approved creatures from a class's creature lesson. See [Host a class](../classes/host-a-class.md#choose-what-the-room-sees). |
+| **Checkpoint** | A period when students can send creature changes for the next class game edition. See [Collect changes at a checkpoint](../classes/creature-game.md#collect-changes-at-a-checkpoint). |
+| **Class bestiary** | The backup net-catching game built from approved class creatures. See [Editions and the backup catching game](../classes/creature-game.md#editions-and-the-backup-catching-game). |
 | **Class key** | A student's code for returning to their class work. |
 | **Class space** | A student's own Studio workspace for a class, visible to the host. |
 | **Closed beta** | A feature open only to accounts that have been given access, while it is being tried out. See [Beta Access](../software/beta-access.md). |
 | **Co-host** | Another person with hosting access who helps run a class. |
 | **Credits** | Units on a signed-in account that pay for code generator requests. Credits are rolling out. See [Use my credits](../software/credits.md#use-my-credits). |
 | **Digital signature** | A short code that only the holder of a private key can make for one exact file. Anyone with the matching public key can check it, and changing even one byte of the file makes the check fail. Cyber Fidget uses signatures to confirm that an update is official. |
+| **Edition** | A numbered, built copy of the class creature game. See [Publish the first edition](../classes/creature-game.md#publish-the-first-edition). |
 | **Erase everything and reinstall** | The website's clean-start install over USB: it erases the whole Fidget and installs a fresh copy of the chosen firmware version. See [Update or reset your Fidget](../software/updating.md#erase-everything-and-reinstall-on-the-website). |
 | **Free allowance** | Code generator requests you can use without sign-in or payment. My account's App Builder card shows your current free allowance. See [Free](../software/credits.md#free-built-in). |
+| **Fuel gauge** | The chip that measures the battery voltage and estimates its charge. |
 | **GitHub** | A website for storing and sharing code. Cyber Fidget uses a GitHub account to sign you in. |
 | **GitHub login** | The username on a GitHub account. |
 | **Host** | Firmware code that runs a studio app, on the device or in the browser emulator. |
@@ -215,6 +218,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Manifest (update manifest)** | A small JSON document that identifies a firmware download, its size and Secure Hash Algorithm 256-bit (SHA-256) hash, and the hardware it supports. See the [firmware update manifest reference](firmware-update-manifest.md). |
 | **Model (code generator)** | The program a provider runs to write app code from your description in the App Builder. See [Code generator](../software/code-generator.md) and [Choosing a model](../software/ota-builder.md#choosing-a-model). |
 | **Pairing / linking** | Establishing an association between a Cyber Fidget and an account. On the device and website, the action is called "link your Fidget." |
+| **Percent encoding** | Writing a character as a percent sign followed by its two-digit hexadecimal byte value; for example, a space is `%20`. Self Test serial replies use it for instructions and result details. |
 | **Polyphony** | Playing several notes at the same time, such as a chord. In an app, use `playNote()`; see [Notes](../concepts/audio.md#notes-several-sounds-at-once). |
 | **Remix** | Make your own copy of something another person shared, such as an app or art from The Archives, and change it. |
 | **Reset to factory** | The **Settings > Reset to factory** item on the Fidget. It erases sent apps, saved WiFi, settings, the account link and the battery record, and keeps the firmware and the memory card. See [Update or reset your Fidget](../software/updating.md). |
@@ -222,6 +226,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Share sheet** | The list of apps your phone offers when you send something on to someone else. |
 | **Shared screen** | The class view for a projector, showing join details, the current step or a chosen app. |
 | **Show and tell** | The host view's list of submitted apps for review and sharing with the class. |
+| **Stat** | A number describing one of a game creature's abilities. The class creature game's stats are Might, Shell and Zip. |
 | **Studio** | The browser tool for making Cyber Fidget apps. |
 | **Sync session** | A run of USB serial commands from the website (or your own program) that copies apps and the menu to the Fidget. While one is active, the Fidget holds off its WiFi check-ins. See [Serial commands](serial-commands.md#sync-sessions-and-a-busy-fidget). |
 | **Test version** | An early firmware build for trying features before general release (a release candidate). Chosen with **Settings > Updates > Versions: Test** or from the **Test versions** group on the website update page. |

@@ -16,7 +16,7 @@ All controls below have no dedicated keyboard shortcut. Tap them on a touch scre
 | History | Open saved versions to compare and restore. | Right-panel footer | Tap History in the Files sheet; tap Restore on an entry, or the **Files** back button to return. |
 | Save to My Assets | Save a reusable copy in your account library. | Right-panel footer | Tap it in the Files sheet and review the name in the dialog. |
 | Download animation | Save an animated Graphics Interchange Format (GIF) image. This is a viewing file, not an editable Studio backup. | Right-panel footer | Tap Download animation in the Files sheet. |
-| Save to file | Save an editable `.cfsprite.json` sprite file. | **Sprite file** menu | Tap Save to file in the Files sheet. |
+| Save to file | Save an editable `.cfsprite.json` sprite file named after the sprite, for example `Ball.cfsprite.json`. Characters a filename cannot use are replaced with dashes. | **Sprite file** menu | Tap Save to file in the Files sheet. |
 | Add from file | Add a sprite to the open project without replacing existing art. | **Sprite file** menu, or **Add art > Import from a file** in the file strip | Tap Add from file in the Files sheet. |
 | Load demo | Load example art to explore the editor. | **Sprite file** menu | Tap Load demo in the Files sheet. |
 | All files | List the project's files, including sprites whose editor tabs are closed. See [Your sprite library](your-sprite-library.md). | **All files** button at the left of the file strip | The Files sheet lists the project's sprites. **New sprite** is there too. |

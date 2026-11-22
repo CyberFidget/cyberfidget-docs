@@ -53,7 +53,8 @@ A dot stays on the button until they confirm. Students are reminded again when t
 | Shared screen | Shows the join details, current step or an app you choose on the projector. |
 | Lesson guide | Gives the host notes for teaching each step. |
 | Show and tell | Lists submitted apps for review and sharing with the class. |
-| Class bestiary | Combines approved creatures from the creature lesson into one catching game. A bestiary is a collection of creatures. |
+| Class creature game | Combines classmates' creatures into an adventure. Publish editions, collect changes at checkpoints and help students play or install it. See [The class creature game](creature-game.md). |
+| Backup catching game | A net-catching game built from approved creatures, under the closed editions and backup section. |
 
 ![Example class overview with the host view, student space and shared screen](../assets/media/class-tour-overview.png){ width="520" }
 
@@ -78,6 +79,8 @@ On the **Screen** tab, under **Show and tell**, press **Show** next to **Blob th
 #### Step 3 - Send a message
 
 Go back to the **Now** tab if you moved to **Screen**. Type a message under **Announce** and press **Send**. The student and shared screen both show it. **Announce** is in the host controls shown in step 1.
+
+While sending, the button reads **Sending...**. **Announcement sent.** confirms delivery. If it says **Couldn't send the announcement. Please try again.**, your typed message stays so you can send it again.
 
 #### Step 4 - Read the lesson notes
 
@@ -119,6 +122,8 @@ Students see the unlocked lesson steps in their class space. Give them time to t
 
 In a real class, choose **Shared screen** at the top of the host view. Put that window on the projector. Keep your host view on your own screen.
 
+On the shared screen, **Fullscreen** fills the display; **Exit fullscreen** leaves it.
+
 In a narrow window the host view has **Now**, **People** and **Screen** tabs, and **Show and tell** is on **Screen**. Use **Show** on an approved app under **Show and tell**. Use **Stop showing** to return to the lesson step, or the welcome view if there is no current step.
 
 ![Host Show and tell list with approval states and Show controls](../assets/media/class-show-and-tell.png){ width="520" }
@@ -129,11 +134,11 @@ With **Safety mode**, you approve each app before the class sees it. Choose **Re
 
 ![App review with Approve this version visible](../assets/media/class-host-review.png){ width="520" }
 
-For the creature lesson, **Class bestiary** collects approved creatures in one game. In a real class, choose **Build the class bestiary**, then **Show on the shared screen**. The example class has this game built already.
+For the creature lesson, **Class creature game** lets you review creatures, publish numbered editions and collect changes at checkpoints. Students play or install the game from their class page. See [The class creature game](creature-game.md) for the lesson's personality choices and the host's publishing and install controls.
+
+For a catching game, open **Editions, taking one down, and the backup game**, which starts closed. Under **The backup game**, choose **Build the catching game instead**. It uses the same approved creatures without their personality choices and puts the catching game on the shared screen.
 
 Collecting everyone's approved work into one thing the whole room sees together is a good pattern for other lessons too, and hosts are encouraged to use it. Show and tell already works this way for any lesson: students submit apps, you approve them and show them on the shared screen.
-
-![Class bestiary with approved creatures and its build and shared-screen controls](../assets/media/class-bestiary.png){ width="520" }
 
 ### Use the lesson guide
 
@@ -150,6 +155,8 @@ For a real class, choose **Class setup** at the top of the host view, then **Pri
 ## Who can host
 
 You need hosting access on your Cyber Fidget account. The Cyber Fidget team can send you an invite code. Without an invite, [get in touch through the contact page](https://cyberfidget.com/contact/) about your class, club or event.
+
+You can have up to three classes that have not ended, including scheduled classes. End one before creating another. Hosting access does not grant changes to spending or build limits; those are set by the site administrator.
 
 ![Example class invitation with Get in touch linking to the contact page](../assets/media/class-get-in-touch.png){ width="520" }
 
@@ -179,7 +186,7 @@ With hosting access, open the [host page](https://cyberfidget.com/class/host/). 
 
 ### Step 5 - Create the class
 
-Fill in the class details, choose a lesson pack and use **Create class**.
+Fill in the class details. **Lesson pack** starts on **Choose lessons**; choose a pack or **No lessons - an empty class space**, then use **Create class**.
 
 ![Create class button at the end of the class form](../assets/media/class-create-button.png){ width="520" }
 
@@ -252,10 +259,6 @@ Choose **Use this version** to select that published version for this class. Pub
 **Saved versions**, at the top of the editor, lists your drafts and published versions and shows which version the class uses. **Open** loads a version into the editor. Opening a version does not change the class.
 
 ![Saved versions sheet showing a published version in use by the class and an earlier draft](../assets/media/class-lesson-versions.png){ width="520" }
-
-### Update a running class
-
-After a class has started, **Use this version** is unavailable. If you only changed text, such as a title, a goal or the tasks, choose **Update the running class**. The editor shows the old text beside the new text so you can check it first. If you changed steps or starting code, **Update the running class** is turned off, and the editor says why.
 
 | Field or control | What it changes |
 | --- | --- |

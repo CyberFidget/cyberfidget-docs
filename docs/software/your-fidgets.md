@@ -17,7 +17,7 @@ Each Fidget has a tab with its name, the last four characters of its ID, and a l
 | **On this browser** | Only this browser knows it, from a USB connection. It is not linked. |
 | **Linked elsewhere** | Someone linked it to a different account, so it no longer gets your changes. |
 
-For a linked Fidget, the tab shows its name, board, firmware version, last check-in (for example **just now**, **yesterday**, or a date), how it checks in, and how many changes are waiting. The check-in line reads **Everyday - checks in on its own schedule**, or **Dev mode - checks in every few seconds** / **Always on - checks in every few seconds** while [Dev mode](awake-and-dev-mode.md) is on. Anything the Fidget has not reported yet shows **not known yet**.
+For a linked Fidget, the tab shows its name, board, firmware version, last check-in (for example **just now**, **yesterday**, or a date), how it checks in, and how many changes are waiting. The check-in line reads **Everyday - checks in on its own schedule**, or **Dev mode - checks in often while the Studio sends, about every 30 s otherwise** / **Always on - checks in often while the Studio sends, about every 30 s otherwise** while [Dev mode](awake-and-dev-mode.md) is on. Anything the Fidget has not reported yet shows **not known yet**.
 
 The **Device** card lists the changes waiting for that Fidget (new apps, new versions, hidden or shown apps, menu order). A linked Fidget receives them the next time it checks in; see [Updates](updates.md#when-it-checks). A Fidget only this browser knows receives them when you plug it in over USB, or once you link it (**Link it to your account**).
 
@@ -36,11 +36,25 @@ If you plug in a different Fidget from the one on screen, the page says **Anothe
 
 **Send to my Fidget** sends your changes over USB. It doesn't restart a Fidget the page already recognises. If the Fidget is busy with its own WiFi check-in, the page waits, then checks whether the Fidget already received the changes that way before sending them again.
 
+The send checks the selected Fidget's identity before writing and does not substitute another plugged-in Fidget. Changes on your account that the cable did not carry stay waiting for that Fidget's WiFi check-in. Read the result beside the send control to see what reached it.
+
+While the browser reads the connected Fidget, the device rail (the panel showing its connection and changes) says **Checking this Fidget...**. When disconnected, the rail can show **last synced** with an elapsed time. This is the time of its last recorded sync, rather than proof of a current connection.
+
+Choosing a Fidget tab switches the page to it and, with a cable connected, asks the browser to read that Fidget. If its app list cannot be read, the page says **Couldn't list what's on this Fidget**, with **Try again**. It does not treat the unreadable list as an empty menu.
+
 To use a Fidget without the cable, see [Link it from the My Fidget page](link-your-fidget.md#link-it-from-the-my-fidget-page).
 
 ### Arrange the menu
 
 The menu you arrange on **My Fidget** uses the same sections as the Fidget's own menu. Installed apps can be moved out of their section to the top level, where they appear under **Apps**. Built-in apps stay in a section. If you place installed apps at the top level in more than one run, the later runs show as **Apps (continued)** until the Fidget regroups them.
+
+### History
+
+When signed in on [My Fidget](https://cyberfidget.com/my-fidget/), switch from **Menu** to **History** to see what was sent to each Fidget. Each item shows its source when available, the Fidgets it was sent to, and whether it is installed or waiting to send. **Details** shows recorded dates, versions and whether a send used WiFi or the cable.
+
+History uses the Fidget's own app list read over the cable as evidence of what is installed, as well as reports received over WiFi. The dates above the list show how fresh that evidence is. A recorded send alone does not prove the app is still installed. If the Fidget has not reported its list, an item can show **install unknown**.
+
+Use **Menu** to return to arranging the selected Fidget's menu.
 
 ## Rename
 
