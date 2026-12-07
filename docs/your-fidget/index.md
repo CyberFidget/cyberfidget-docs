@@ -75,7 +75,7 @@ After this page you will know where to find each part of using and looking after
 
     ---
 
-    It shuts down to protect the battery. Charge it, then switch it off and on again.
+    It shuts down to protect the battery. Charge it with the switch on, then unplug USB and switch it off and on again.
 
     [When the battery runs very low](../product/battery-and-power.md#when-the-battery-runs-very-low)
 
