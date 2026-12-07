@@ -48,7 +48,7 @@ While it sleeps, the device briefly wakes itself about once an hour to check the
 
 ## When the battery runs very low
 
-If an hourly check finds that the battery is very low, Cyber Fidget shuts down completely instead of returning to normal sleep. No button will wake it in this state. The device stops waking up so it can preserve the last bit of charge.
+If an hourly check finds that the battery is very low, Cyber Fidget shuts down completely instead of returning to normal sleep. None of the six buttons will wake it in this state. The device stops waking up so it can preserve the last bit of charge.
 
 If the battery runs very low while you are using the device, Cyber Fidget waits until it has stayed low for a few seconds. Brief dips during loud sounds or bright lights do not trigger the shutdown. The screen then shows:
 
@@ -65,9 +65,15 @@ This protection matters because draining a rechargeable pouch battery too far pe
 
 ## How to start again
 
-Connect USB power to charge the battery. Then slide the power switch off and back on. Cyber Fidget will start normally.
+1. Make sure the power switch is **on**, then connect USB power. The battery only charges while the switch is on. The screen stays dark while it charges; that is normal.
+2. Let it charge for about 30 minutes.
+3. Unplug the USB cable, then slide the power switch off and back on. Cyber Fidget will start normally.
 
-Cycling the power switch always ends the protective shutdown, but charge the battery first. If the battery is still very low, the protection will simply engage again.
+The order matters: while USB is plugged in, the cable keeps Cyber Fidget powered even with the switch off, so cycling the switch will not restart it. Unplug first.
+
+Pressing the reset button on the circuit board also ends the protective shutdown. With USB plugged in, it works right away.
+
+If the battery is still very low when Cyber Fidget starts, the protection will simply engage again. Charge it longer and try again.
 
 ---
 
