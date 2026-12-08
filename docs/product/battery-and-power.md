@@ -71,8 +71,6 @@ This protection matters because draining a rechargeable pouch battery too far pe
 
 The order matters: while USB is plugged in, the cable keeps Cyber Fidget powered even with the switch off, so cycling the switch will not restart it. Unplug first.
 
-Pressing the reset button on the circuit board also ends the protective shutdown. With USB plugged in, it works right away.
-
 If the battery is still very low when Cyber Fidget starts, the protection will simply engage again. Charge it longer and try again.
 
 ---
