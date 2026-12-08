@@ -67,7 +67,7 @@ This protection matters because draining a rechargeable pouch battery too far pe
 
 1. Make sure the power switch is **on**, then connect USB power. The battery only charges while the switch is on. The screen stays dark while it charges; that is normal.
 2. Let it charge for about 30 minutes.
-3. Unplug the USB cable, then slide the power switch off and back on. Cyber Fidget will start normally.
+3. Unplug the USB cable. Slide the power switch off, wait a couple of seconds, then slide it back on. Cyber Fidget will start normally.
 
 The order matters: while USB is plugged in, the cable keeps Cyber Fidget powered even with the switch off, so cycling the switch will not restart it. Unplug first.
 
