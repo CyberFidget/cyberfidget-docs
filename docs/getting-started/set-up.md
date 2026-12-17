@@ -36,7 +36,7 @@ The page checks which firmware (the Fidget's built-in software) it has. If there
 
 ![There's a newer version for your Fidget: it has 1.3.2, the latest is newer, with Update and Not now buttons](../assets/media/set-up-update-offer.png){ width="556" }
 
-Press **Update**. The **Settings** menu with **Setup WiFi** and **Link**, which the rest of this page uses, comes with newer firmware, so a Fidget without them needs this update first. If you choose **Not now**, setup carries on, but those steps won't be on the Fidget.
+Press **Update**. The **Settings** menu with **Setup WiFi** and **Link**, which the rest of this page uses, comes with newer firmware: if your Fidget doesn't have them, don't choose **Not now**.
 
 The update takes about a minute. Keep the cable plugged in until it finishes; the Fidget restarts by itself. Saved WiFi and settings are kept.
 
@@ -124,7 +124,7 @@ Your Fidget is ready. From here:
 | --- | --- |
 | The browser's device box is empty | Try a different USB-C cable - many only charge. Try another USB port. On Windows, install the [Silicon Labs USB driver](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads), then unplug the Fidget and plug it back in. |
 | The page has no **Connect** button and offers to set it up over WiFi from its own screen | This browser can't connect to USB devices. Your computer's ports are fine: open the page in a [supported browser](../software/supported-browsers.md) on a computer. |
-| **We couldn't reach your Fidget** | Another tab or app is using the Fidget. Close it there, then try again. |
+| **We couldn't reach your Fidget** | Another tab or app may be using the Fidget: close it there. Check the cable is plugged in, then try again. |
 | **The update didn't finish** | Check the cable is still plugged in, then press **Try again**. |
 | **The Fidget changed - pick it again.** | Press **Connect** and select the Fidget again. |
 | The page shows your Fidgets instead of **Set up your Fidget** (your account already has a Fidget) | Open [cyberfidget.com/my-fidget/?setup=1](https://cyberfidget.com/my-fidget/?setup=1). |
