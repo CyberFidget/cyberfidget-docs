@@ -1820,6 +1820,156 @@ scenes['update-page'] = async (r) => {
   await page.__context.close();
 };
 
+// 16b. The website's one-time setup (My Fidget) with a Fidget whose firmware
+// is older than the setup page, the way a first-time owner of an early unit
+// sees it. The scene puts a stand-in Fidget in the capture browser through
+// the website's own test seam (window.__CF_RAIL_TEST__, as its browser tests
+// do): until "installed", it answers like released 1.2.x firmware (version,
+// info and help only). The install itself is faked in the browser; the real
+// firmware files may be downloaded from the website but nothing is written to
+// any device and nothing reaches an account (signed out). Stills: the setup
+// page; the update offer; the update running; the name step.
+scenes['set-up'] = async (r) => {
+  // The newest stable release, so the stand-in reports it after "installing".
+  const probe = await r.sitePage();
+  const listed = await probe.goto(r.site + '/update/firmware.php?list=1');
+  const list = await listed.json();
+  await probe.__context.close();
+  const latest = (list.releases || []).find((x) => !x.prerelease)?.tag?.replace(/^v/, '') || '1.7.2';
+
+  const page = await r.sitePage();
+  await page.addInitScript((latestFw) => {
+    const ENC = new TextEncoder();
+    const DEC = new TextDecoder();
+    let flashed = false;
+    class StandIn {
+      constructor() { this.buf = new Uint8Array(0); }
+      emit(u8) { const n = new Uint8Array(this.buf.length + u8.length); n.set(this.buf, 0); n.set(u8, this.buf.length); this.buf = n; }
+      line(s) { this.emit(ENC.encode(s + '\n')); }
+      async sendLine(l) {
+        const verb = l.split(/\s+/)[0];
+        // Before the install it answers like the v1.3.2 release (its
+        // version, info, syncinfo and lget replies); after, like the latest.
+        // info.mac is printed in the byte order a real unit uses, the
+        // reverse of the chip MAC the installer reads, as in the website's
+        // own browser tests; the installer refuses a mismatch.
+        const fw = flashed ? latestFw + '+0000000' : '1.3.2+f63df71';
+        if (verb === 'version') this.line('[cmd] version=' + fw);
+        else if (verb === 'info' && !flashed) {
+          for (const f of ['fw=' + fw, 'type=release', 'built=2026-07-14T03:00:08-04:00', 'git=f63df71', 'dirty=0',
+            'chip=ESP32-PICO-V3-02 rev 301', 'mac=55:44:33:22:11:00', 'uptime_ms=2715']) this.line('[cmd] info.' + f);
+        } else if (verb === 'info') { this.line('[cmd] info.id=001122334455'); this.line('[cmd] info.fw=' + fw); this.line('[cmd] info.type=release'); }
+        else if (verb === 'syncinfo') {
+          this.line('[cmd] syncinfo.fs_total=1441792 fs_used=131072 fs_free=1310720');
+          this.line('[cmd] syncinfo.manifest=0 entries=0 schema=1');
+          this.line('[cmd] syncinfo.fw=' + fw);
+        } else if (verb === 'lget') this.line('[cmd] lget.present=0 entries=0 schema=1 len=0 crc=00000000');
+        else this.line('[err] unknown command: ' + l);
+      }
+      async sendBytes() {}
+      async close() {}
+      // Waits for a whole line (a stand-in that answers nothing times out the
+      // way a silent device does, instead of spinning the page).
+      async readLine(timeoutMs = 3000) {
+        const end = Date.now() + timeoutMs;
+        while (this.buf.indexOf(10) < 0) {
+          if (Date.now() > end) throw Object.assign(new Error('read timed out'), { name: 'SyncTimeout' });
+          await new Promise((res) => setTimeout(res, 20));
+        }
+        const nl = this.buf.indexOf(10); const s = this.buf.slice(0, nl); this.buf = this.buf.slice(nl + 1); return DEC.decode(s);
+      }
+      async readBytes(n) { const o = this.buf.slice(0, n); this.buf = this.buf.slice(n); return o; }
+    }
+    const port = { getInfo: () => ({ usbVendorId: 0x10C4, usbProductId: 0xEA60 }), setSignals: async () => {} };
+    const granted = [];
+    window.__CF_RAIL_TEST__ = {
+      supported: true,
+      serialApi: {
+        getPorts: async () => granted,
+        requestPort: async () => { if (!granted.includes(port)) granted.push(port); return port; },
+        addEventListener: () => {},
+      },
+      sessionFactory: async () => new StandIn(),
+      transportFactory: () => ({ disconnect: async () => {}, setDTR: async () => {} }),
+      loaderFactory: () => ({
+        main: async () => 'ESP32-PICO-V3-02 (revision v3.1)',
+        chip: { readMac: async () => '00:11:22:33:44:55' },
+        writeFlash: async ({ reportProgress }) => {
+          reportProgress(0, 45, 100);
+          window.__cfHoldFlash = true;
+          while (window.__cfHoldFlash) await new Promise((res) => setTimeout(res, 100));
+          flashed = true;
+          reportProgress(0, 100, 100);
+        },
+      }),
+    };
+  }, latest);
+  await page.setViewportSize({ width: VIEW.width, height: 1000 });
+  await page.goto(r.site + '/my-fidget/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Connect', exact: true }).waitFor();
+  await sleep(1500);
+  const panel = async (name) => {
+    const box = await page.locator('.cf-fvj-body').boundingBox();
+    await r.shot(page, name, { x: box.x - 8, y: Math.max(box.y - 140, 0), width: box.width + 16, height: Math.min(box.height + 150, 1000 - Math.max(box.y - 140, 0)) });
+  };
+  await panel('set-up-connect');
+
+  page.on('console', (m) => { if (process.env.CF_CAPTURE_DEBUG) console.log('  console: ' + m.text()); });
+  await page.locator('.cf-fvj-body button.cf-fvj-connect').first().evaluate((b) => b.click());
+  try {
+    await page.getByText("There's a newer version for your Fidget").waitFor({ timeout: 30000 });
+  } catch (e) {
+    await r.shot(page, 'set-up-debug');
+    console.log('  page text: ' + (await page.locator('.cf-fvj-body').innerText()).slice(0, 600));
+    throw e;
+  }
+  await sleep(1200);
+  {
+    const card = await page.locator('.cf-fvj-message-card').first().boundingBox();
+    await r.shot(page, 'set-up-update-offer', { x: card.x - 16, y: card.y - 16, width: card.width + 32, height: card.height + 32 });
+  }
+
+  await page.locator('.cf-fvj-message-card button', { hasText: /^Update$/i }).first().evaluate((b) => b.click());
+  try {
+    await page.waitForFunction(() => window.__cfHoldFlash === true, null, { timeout: 120000 });
+  } catch (e) {
+    await r.shot(page, 'set-up-debug');
+    console.log('  page text: ' + (await page.locator('.cf-fvj-body').innerText()).slice(0, 600));
+    throw e;
+  }
+  await sleep(2500);
+  // From the progress line down to just above the "try one in your browser"
+  // game that plays while it waits.
+  {
+    const box = await page.locator('.cf-fvj-body').boundingBox();
+    const line = await page.getByText(/^Updating your Fidget/).first().boundingBox();
+    const tryBox = await page.locator('.cf-fvj-try').boundingBox();
+    const top = line.y - 24;
+    await r.shot(page, 'set-up-updating', { x: box.x - 8, y: top, width: box.width + 16, height: (tryBox ? tryBox.y - 8 : line.y + 160) - top });
+  }
+  await page.evaluate(() => { window.__cfHoldFlash = false; });
+
+  // The name form alone (the step list above it carries the sign-in offer's
+  // credit line, which changes; the docs don't quote it).
+  await page.getByRole('button', { name: 'Save name' }).waitFor({ timeout: 60000 });
+  await sleep(1200);
+  {
+    const form = await page.locator('form.cf-fvj-name').boundingBox();
+    await r.shot(page, 'set-up-name', { x: form.x - 16, y: form.y - 16, width: form.width + 32, height: form.height + 32 });
+  }
+  await page.locator('form.cf-fvj-name button', { hasText: /^Save name$/i }).evaluate((b) => b.click());
+  await sleep(2500);
+  // Signed out, the next step offers sign-in (a real GitHub sign-in, so the
+  // scene stops here; the signed-in WiFi and link panel is captured by hand).
+  {
+    const signIn = page.locator('.cf-fvj-body').getByText(/Sign in to use it without the cable/i).first();
+    await signIn.waitFor();
+    const row = await signIn.locator('xpath=..').boundingBox();
+    await r.shot(page, 'set-up-sign-in', { x: row.x - 16, y: row.y - 16, width: Math.min(row.width + 32, 700), height: row.height + 32 });
+  }
+  await page.__context.close();
+};
+
 // 17. Real code generator examples. THIS SCENE SPENDS GENERATIONS: it uses the
 // signed-out free allowance (three generations) on the site given by --base,
 // plus one explanation. Run it on purpose, not as part of `all` on a whim.

@@ -30,9 +30,19 @@ Cyber Fidget ships as a high-quality kit -- no soldering required, just screws. 
 
     [Assembly guide](assembly/guide.md)
 
+-   ![The website's Set up your Fidget page with its three numbered steps and the pink Connect button](../assets/media/set-up-connect.png){ .no-lightbox .cf-contain loading=lazy width="596" height="600" }
+
+    **2. Set it up**
+
+    ---
+
+    Connect it once with a cable: update, name it, and put it on WiFi and your account.
+
+    [Set up your Fidget](set-up.md)
+
 -   ![The emulator running an app with a small face on the screen that the slider and buttons move](../assets/media/emulator-sprites.png){ .no-lightbox .cf-contain loading=lazy width="300" height="400" }
 
-    **2. Explore what it can do**
+    **3. Explore what it can do**
 
     ---
 
@@ -42,7 +52,7 @@ Cyber Fidget ships as a high-quality kit -- no soldering required, just screws. 
 
 -   ![The emulator panel in the studio running a first app that shows Hello on the screen, with the REBUILD button below it](../assets/media/rebuild-and-run-done.png){ .no-lightbox .cf-contain loading=lazy width="418" height="620" }
 
-    **3. Build your first app**
+    **4. Build your first app**
 
     ---
 
@@ -52,7 +62,7 @@ Cyber Fidget ships as a high-quality kit -- no soldering required, just screws. 
 
 -   ![The emulator playing a catch game: a paddle on the right edge catches dots flying across from the left](../assets/media/emulator-catcher.png){ .no-lightbox .cf-contain loading=lazy width="300" height="400" }
 
-    **4. Make a game, step by step**
+    **5. Make a game, step by step**
 
     ---
 
@@ -93,15 +103,19 @@ Near the end of assembly you flip the battery switch on the board to **On** ([As
 
 After about a minute without interaction (pressing a button or moving the slider), when running on battery, it goes to sleep to save power. Press the bottom-right button to wake it. Charge it with a USB-C cable. More in [Battery and Power](../product/battery-and-power.md).
 
-### 3. Explore built-in apps
+### 3. Set it up on the website
+
+Connect it once with a cable to update its firmware, give it a name and, if you sign in, put it on WiFi and your account. After that, apps you pick on the website reach it without the cable. Follow [Set up your Fidget](set-up.md).
+
+### 4. Explore built-in apps
 
 The firmware ships with 29+ built-in apps: games, screensavers, tools, and code examples. See the [Apps](../software/apps.md) page for the full catalog and each app's controls.
 
-### 4. Build your first app in the browser
+### 5. Build your first app in the browser
 
 Write a small app, watch it run in the on-screen emulator, and send it to your device. Nothing to install. Follow [Build your first app in the browser](first-app.md). You can do most of it before your kit even arrives. To see what each part of the device can do first, with a few lines of code for each, read [Explore what it can do](explore.md).
 
-### 5. Go further
+### 6. Go further
 
 Build bigger apps with the [App Builder](https://cyberfidget.com/create/), or work on the firmware itself (see the advanced route below).
 
@@ -127,6 +141,7 @@ Most people never need this. If you want to change the firmware itself, or build
 
 ## Where to go next
 
+- **[Set up your Fidget](set-up.md)** -- Connect it once: update, name, WiFi and your account
 - **[Explore what it can do](explore.md)** -- Each part of the device, with a few lines of code to try
 - **[Build your first app](first-app.md)** -- Write and run an app in your browser
 - **[Assembly Guide](assembly/guide.md)** -- Build your device step by step

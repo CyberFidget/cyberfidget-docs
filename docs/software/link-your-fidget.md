@@ -7,6 +7,10 @@ Linking puts a Cyber Fidget on your account. Once it has saved WiFi, it can rece
 
 ## Before you start
 
+Setting up a Fidget for the first time? [Set up your Fidget](../getting-started/set-up.md) walks through the whole first connection, including WiFi and linking.
+
+No **Settings** on your Fidget, or no **Setup WiFi** or **Link** in it? Its firmware is older than these features. Update it once over a USB cable, as in [Set up your Fidget](../getting-started/set-up.md#3-update-it-if-the-page-asks), then come back.
+
 Save a WiFi network on the Fidget: open **Settings > Setup WiFi** and follow [Setting up WiFi](../firmware/web-portal.md#setting-up-wifi). A Fidget can remember up to three networks. Sign in at [cyberfidget.com](https://cyberfidget.com/). The Fidget needs to be able to reach the website using its saved network.
 
 ## Link it
