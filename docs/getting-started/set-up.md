@@ -12,6 +12,13 @@ After this page your Fidget has the latest firmware and a name, and (if you sign
 - A computer with a [supported browser](../software/supported-browsers.md). A phone or tablet can't do the cable steps.
 - For WiFi and linking: a GitHub account to sign in with, and the name and password of your WiFi network.
 
+### Check this browser
+
+Open this page on the computer you'll use. This box asks the browser right now whether it can connect to your Fidget over USB:
+
+<div class="cf-usb-check" data-cf-usb-check role="status" aria-live="polite">Checking this browser...</div>
+<noscript>This browser check needs JavaScript. Use a computer with Chrome, Edge or Firefox for the cable steps.</noscript>
+
 ## 1. Open the setup page
 
 On the computer, open [cyberfidget.com/my-fidget](https://cyberfidget.com/my-fidget/). The first time, it shows **Set up your Fidget**.
