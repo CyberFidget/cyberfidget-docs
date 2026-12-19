@@ -14,6 +14,7 @@
 After this page you will know where to find each part of using and looking after your Cyber Fidget, and where to look when something goes wrong.
 
 [Turn it on](../getting-started/overview.md#2-turn-it-on-and-find-your-way-around){ .md-button .md-button--primary }
+[Set it up](../getting-started/set-up.md){ .md-button }
 [Built-in apps](../software/apps.md){ .md-button }
 
 </div>

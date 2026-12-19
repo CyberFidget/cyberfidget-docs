@@ -13,6 +13,7 @@ Your Cyber Fidget checks for app changes and firmware updates over saved WiFi. A
 - After installation, it restarts and reports `Updated to <version>`.
 - If it asks you to update from the website, use the [update page](https://cyberfidget.com/update/) in a [supported browser](supported-browsers.md) on a computer with a USB cable.
 - App changes from your account need a [linked Fidget](link-your-fidget.md).
+- No **Settings** menu, or no **Check for updates**, on your Fidget? Its firmware is older than these features: update it once over the cable, as in [Set up your Fidget](../getting-started/set-up.md).
 
 ## When it checks
 

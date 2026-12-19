@@ -282,3 +282,9 @@
     <img src="../11/4.jpg" alt="4.jpg">
   </div>
 </div>
+
+## Next: set it up
+
+Switch it on and connect it to the website once: it gets the latest firmware, a name and, if you sign in, WiFi and your account, so you can add games and apps without the cable.
+
+[Set up your Fidget](../set-up.md){ .md-button .md-button--primary }

@@ -30,13 +30,13 @@
 
     [Product overview](product/overview.md) | [Explore what it can do](getting-started/explore.md)
 
--   **Got a kit? Put it together and turn it on**
+-   **Got a kit? Put it together and set it up**
 
     ---
 
-    About 15 minutes with a small screwdriver. Then find your way around the built-in apps, and get more from The Archives.
+    About 15 minutes with a small screwdriver, then a few minutes connecting it to the website: the latest firmware, a name, and WiFi so you can add games and apps without the cable.
 
-    [Assembly guide](getting-started/assembly/guide.md) | [Turn it on](getting-started/overview.md#2-turn-it-on-and-find-your-way-around) | [Built-in apps](software/apps.md) | [Get apps from The Archives](software/sharing-apps.md)
+    [Assembly guide](getting-started/assembly/guide.md) | [Set up your Fidget](getting-started/set-up.md) | [Turn it on](getting-started/overview.md#2-turn-it-on-and-find-your-way-around) | [Built-in apps](software/apps.md) | [Get apps from The Archives](software/sharing-apps.md)
 
 -   **Make your first app**
 

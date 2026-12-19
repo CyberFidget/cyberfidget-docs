@@ -62,6 +62,7 @@ nav:
   - Getting started:
     - Overview: getting-started/overview.md
     - Assembly: getting-started/assembly/guide.md
+    - Set up your Fidget: getting-started/set-up.md
     - Explore what it can do: getting-started/explore.md
     - Build your first app: getting-started/first-app.md
     - Make a game, step by step: getting-started/make-a-game.md

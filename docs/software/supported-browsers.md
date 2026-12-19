@@ -34,6 +34,8 @@ This box asks your browser right now. Press **Check again** to repeat it.
 
 If your browser can't connect over USB, the page tells you and offers the WiFi route. The update page hides the install steps and disables **Install update**.
 
+This route needs firmware that has **Settings > Setup WiFi** and **Settings > Link**. If your Fidget has no **Settings**, or no such items in it, it needs one update over a cable first: see [Set up your Fidget](../getting-started/set-up.md).
+
 On the Fidget, open **Settings > Setup WiFi**. Then [link your Fidget](https://cyberfidget.com/my-fidget/link/) to your account. [Link your Fidget](link-your-fidget.md) walks through the steps. App changes arrive over WiFi at its next check-in; see [Updates](updates.md).
 
 Installing firmware from the website needs the cable.

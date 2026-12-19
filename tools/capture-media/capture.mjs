@@ -1820,6 +1820,273 @@ scenes['update-page'] = async (r) => {
   await page.__context.close();
 };
 
+// 16b. The website's one-time setup (My Fidget), the way a first-time owner
+// of an early unit sees it. A stand-in Fidget goes into the capture browser
+// through the website's own test seam (window.__CF_RAIL_TEST__, as its
+// browser tests do). Before its faked install it answers like the v1.3.2
+// release; after, like the latest release (it announces cable WiFi setup and
+// the usage-sharing question, scans three made-up networks and accepts a
+// save). The install is faked in the browser; the real firmware files may be
+// downloaded from the website, but nothing is written to any device.
+// Two passes:
+//   signed out - the setup page, the update offer, the update running, the
+//     name form, the usage question, the sign-in buttons;
+//   signed in - the WiFi form (a made-up network and password typed in) and
+//     the link-code form, not submitted. "Signed in" is faked in the capture
+//     browser the way the website's browser tests do it: a made-up token, and
+//     the GitHub user check and the website's own /api/ requests answered in
+//     the browser, so the token reaches no server.
+async function setUpPage(r, { latestFw, startUpdated, signedIn }) {
+  const page = await r.sitePage();
+  if (signedIn) {
+    await page.route('https://api.github.com/**', (route) => route.fulfill({ json: { login: 'docs-reader', id: 1 } }));
+    // Requests that carry the made-up token are answered here; the rest go
+    // to the website as usual.
+    await page.route(r.site + '/api/**', (route) => {
+      const req = route.request();
+      if (!req.headers().authorization) return route.continue();
+      if (process.env.CF_CAPTURE_DEBUG) console.log('  answered ' + req.method() + ' ' + req.url());
+      if (req.url().includes('/api/devices.php')) return route.fulfill({ json: { devices: [] } });
+      return route.fulfill({ json: {} });
+    });
+    await page.addInitScript(() => {
+      localStorage.setItem('cf_auth_version', '2');
+      localStorage.setItem('cf_github_token', 'capture-only-token');
+      localStorage.setItem('cf_signin_counted_day', new Date().toISOString().slice(0, 10));
+    });
+  }
+  await page.addInitScript(([latest, updated, debug]) => {
+    const ENC = new TextEncoder();
+    const DEC = new TextDecoder();
+    const hex = (s) => Array.from(ENC.encode(s), (b) => b.toString(16).padStart(2, '0')).join('');
+    const NETWORKS = [['HomeNetwork', -48], ['HomeNetwork-5G', -55], ['Neighbors WiFi', -79]];
+    let flashed = updated;
+    let usage = 'unset';
+    let saved = null;
+    class StandIn {
+      constructor() { this.buf = new Uint8Array(0); }
+      emit(u8) { const n = new Uint8Array(this.buf.length + u8.length); n.set(this.buf, 0); n.set(u8, this.buf.length); this.buf = n; }
+      line(s) { this.emit(ENC.encode(s + '\n')); }
+      async sendLine(l) {
+        const [verb, ...args] = l.trim().split(/\s+/);
+        if (window.__cfCaptureDebug) console.log('stand-in got: ' + l.trim());
+        // Before the install it answers like the v1.3.2 release (version,
+        // info, syncinfo and lget); after, like the latest. info.mac is
+        // printed in the byte order a real unit uses, the reverse of the chip
+        // MAC the installer reads, as in the website's own browser tests; the
+        // installer refuses a mismatch.
+        const fw = flashed ? latest + '+0000000' : '1.3.2+f63df71';
+        if (verb === 'version') this.line('[cmd] version=' + fw);
+        else if (verb === 'info' && !flashed) {
+          for (const f of ['fw=' + fw, 'type=release', 'built=2026-07-14T03:00:08-04:00', 'git=f63df71', 'dirty=0',
+            'chip=ESP32-PICO-V3-02 rev 301', 'mac=55:44:33:22:11:00', 'uptime_ms=2715']) this.line('[cmd] info.' + f);
+        } else if (verb === 'info') {
+          // The latest release's reply ends with wake.cause.
+          for (const f of ['fw=' + fw, 'type=release', 'git=0000000', 'dirty=0', 'chip=ESP32-PICO-V3-02 rev 301',
+            'mac=55:44:33:22:11:00', 'id=001122334455', 'uptime_ms=2715', 'wake.cause=power_on']) this.line('[cmd] info.' + f);
+        }
+        else if (verb === 'syncinfo') {
+          this.line('[cmd] syncinfo.fs_total=1441792 fs_used=131072 fs_free=1310720');
+          this.line('[cmd] syncinfo.manifest=0 entries=0 schema=1');
+          if (flashed) { this.line('[cmd] syncinfo.id=001122334455'); this.line('[cmd] syncinfo.setup=1'); this.line('[cmd] syncinfo.usage=' + usage); }
+          this.line('[cmd] syncinfo.fw=' + fw);
+        } else if (verb === 'lget') this.line('[cmd] lget.present=0 entries=0 schema=1 len=0 crc=00000000');
+        else if (verb === 'usage' && flashed) { if (args[0]) usage = args[0]; this.line('[cmd] usage.share=' + usage); }
+        else if (verb === 'wifi' && flashed && args[0] === 'scan') {
+          this.line('[cmd] wifi.scan=started');
+          setTimeout(() => {
+            for (const [name, rssi] of NETWORKS) this.line(`[cmd] wifi.net=rssi=${rssi} sec=wpa2 ssid_hex=${hex(name)}`);
+            this.line('[cmd] wifi.scan.done=' + NETWORKS.length);
+          }, 1200);
+        } else if (verb === 'wifi' && flashed && args[0] === 'saved') {
+          this.line('[cmd] wifi.saved.n=' + (saved ? 1 : 0));
+          if (saved) this.line('[cmd] wifi.saved.net=ssid_hex=' + saved);
+          this.line('[cmd] wifi.saved.done=' + (saved ? 1 : 0));
+        } else if (verb === 'wifi' && flashed && args[0] === 'try') {
+          this.line('[cmd] wifi.try=started');
+          setTimeout(() => this.line('[cmd] wifi.try=ok ssid_hex=' + saved), 1500);
+        } else this.line('[err] unknown command: ' + l.trim());
+      }
+      // `wifi add` arrives as one frame: the header line, then name NUL password.
+      async sendBytes(u8) {
+        const nl = u8.indexOf(10);
+        const header = DEC.decode(u8.slice(0, nl));
+        if (!header.startsWith('wifi add')) return;
+        const payload = u8.slice(nl + 1);
+        const name = payload.slice(0, payload.indexOf(0));
+        saved = Array.from(name, (b) => b.toString(16).padStart(2, '0')).join('');
+        this.line('[cmd] wifi.saved=ssid_hex=' + saved + ' position=1');
+      }
+      async close() {}
+      // Waits for a whole line (a stand-in that answers nothing times out the
+      // way a silent device does, instead of spinning the page).
+      async readLine(timeoutMs = 3000) {
+        const end = Date.now() + timeoutMs;
+        while (this.buf.indexOf(10) < 0) {
+          if (Date.now() > end) throw Object.assign(new Error('read timed out'), { name: 'SyncTimeout' });
+          await new Promise((res) => setTimeout(res, 20));
+        }
+        const nl = this.buf.indexOf(10); const s = this.buf.slice(0, nl); this.buf = this.buf.slice(nl + 1); return DEC.decode(s);
+      }
+      async readBytes(n) { const o = this.buf.slice(0, n); this.buf = this.buf.slice(n); return o; }
+    }
+    const port = { getInfo: () => ({ usbVendorId: 0x10C4, usbProductId: 0xEA60 }), setSignals: async () => {} };
+    const granted = [];
+    window.__CF_RAIL_TEST__ = {
+      supported: true,
+      serialApi: {
+        getPorts: async () => granted,
+        requestPort: async () => { if (!granted.includes(port)) granted.push(port); return port; },
+        addEventListener: () => {},
+      },
+      sessionFactory: async () => new StandIn(),
+      transportFactory: () => ({ disconnect: async () => {}, setDTR: async () => {} }),
+      loaderFactory: () => ({
+        main: async () => 'ESP32-PICO-V3-02 (revision v3.1)',
+        chip: { readMac: async () => '00:11:22:33:44:55' },
+        writeFlash: async ({ reportProgress }) => {
+          reportProgress(0, 45, 100);
+          window.__cfHoldFlash = true;
+          while (window.__cfHoldFlash) await new Promise((res) => setTimeout(res, 100));
+          flashed = true;
+          reportProgress(0, 100, 100);
+        },
+      }),
+    };
+    window.__cfCaptureDebug = debug;
+  }, [latestFw, startUpdated, !!process.env.CF_CAPTURE_DEBUG]);
+  page.on('console', (m) => { if (process.env.CF_CAPTURE_DEBUG) console.log('  console: ' + m.text()); });
+  await page.setViewportSize({ width: VIEW.width, height: 1000 });
+  await page.goto(r.site + '/my-fidget/', { waitUntil: 'networkidle' });
+  await page.locator('.cf-fvj-body button.cf-fvj-connect').first().waitFor();
+  await sleep(1500);
+  return page;
+}
+
+// Waits for a state; on a miss, writes set-up-debug.png and the page text.
+async function expectState(r, page, locator, timeout = 30000) {
+  try {
+    await locator.waitFor({ timeout });
+  } catch (e) {
+    await r.shot(page, 'set-up-debug');
+    console.log('  page text: ' + (await page.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 900));
+    throw e;
+  }
+}
+
+// A still of one element with a margin.
+async function shotOf(r, page, name, locator, pad = 16) {
+  const b = await locator.boundingBox();
+  await r.shot(page, name, { x: b.x - pad, y: b.y - pad, width: b.width + 2 * pad, height: b.height + 2 * pad });
+}
+
+// Clicks through the page's own handler (the site's floating widgets can
+// cover a button at this viewport, which a pointer click would hit instead).
+const press = (locator) => locator.first().evaluate((b) => b.click());
+
+scenes['set-up'] = async (r) => {
+  // The newest stable release, so the stand-in reports it after "installing".
+  const probe = await r.sitePage();
+  const list = await (await probe.goto(r.site + '/update/firmware.php?list=1')).json();
+  await probe.__context.close();
+  const latestFw = (list.releases || []).find((x) => !x.prerelease)?.tag?.replace(/^v/, '') || '1.7.2';
+
+  // Signed out, starting on 1.3.2.
+  let page = await setUpPage(r, { latestFw, startUpdated: false, signedIn: false });
+  {
+    const box = await page.locator('.cf-fvj-body').boundingBox();
+    const top = Math.max(box.y - 140, 0);
+    await r.shot(page, 'set-up-connect', { x: box.x - 8, y: top, width: box.width + 16, height: Math.min(box.height + 150, 1000 - top) });
+  }
+  await press(page.locator('.cf-fvj-body button.cf-fvj-connect'));
+  await expectState(r, page, page.getByText("There's a newer version for your Fidget"));
+  await sleep(1200);
+  await shotOf(r, page, 'set-up-update-offer', page.locator('.cf-fvj-message-card').first());
+
+  await press(page.locator('.cf-fvj-message-card button', { hasText: /^Update$/i }));
+  try {
+    await page.waitForFunction(() => window.__cfHoldFlash === true, null, { timeout: 120000 });
+  } catch (e) {
+    await r.shot(page, 'set-up-debug');
+    throw e;
+  }
+  await sleep(2500);
+  // From the progress line down to just above the "try one in your browser"
+  // game, when the page shows one.
+  {
+    const box = await page.locator('.cf-fvj-body').boundingBox();
+    const line = await page.getByText(/^Updating your Fidget/).first().boundingBox();
+    const game = page.locator('.cf-fvj-try');
+    const tryBox = (await game.count()) ? await game.first().boundingBox() : null;
+    const top = line.y - 24;
+    await r.shot(page, 'set-up-updating', { x: box.x - 8, y: top, width: box.width + 16, height: (tryBox ? tryBox.y - 8 : line.y + 200) - top });
+  }
+  await page.evaluate(() => { window.__cfHoldFlash = false; });
+
+  // The name form alone (the step list above it carries the sign-in offer's
+  // credit line, which changes; the docs don't quote it).
+  await expectState(r, page, page.locator('form.cf-fvj-name'), 60000);
+  await sleep(1200);
+  await shotOf(r, page, 'set-up-name', page.locator('form.cf-fvj-name'));
+  await press(page.locator('form.cf-fvj-name button', { hasText: /^Save name$/i }));
+
+  // Firmware that asks it gets the usage-sharing question next.
+  const usage = page.locator('section.cf-fvj-usage');
+  await expectState(r, page, usage);
+  await page.setViewportSize({ width: VIEW.width, height: 1800 });
+  await sleep(1200);
+  // The page moves focus to the question for screen readers; its outline
+  // isn't part of what a sighted reader looks at.
+  await page.evaluate(() => document.activeElement?.blur());
+  await sleep(300);
+  // From its heading down (the step list above carries the credit line).
+  {
+    const head = await usage.locator('h3').first().boundingBox();
+    const all = await usage.boundingBox();
+    await r.shot(page, 'set-up-usage', { x: all.x - 16, y: head.y - 16, width: all.width + 32, height: all.y + all.height - head.y + 32 });
+  }
+  await page.setViewportSize({ width: VIEW.width, height: 1000 });
+  await press(usage.locator('button', { hasText: /^Skip for now$/i }));
+
+  const signIn = page.getByText(/Sign in to use it without the cable/i).first();
+  await expectState(r, page, signIn);
+  await sleep(800);
+  await shotOf(r, page, 'set-up-sign-in', signIn.locator('xpath=..'));
+  await page.__context.close();
+
+  // Signed in, already updated: WiFi over the cable, then the link code.
+  page = await setUpPage(r, { latestFw, startUpdated: true, signedIn: true });
+  await press(page.locator('.cf-fvj-body button.cf-fvj-connect'));
+  await expectState(r, page, page.locator('form.cf-fvj-name'));
+  await press(page.locator('form.cf-fvj-name button', { hasText: /^Save name$/i }));
+  const usage2 = page.locator('section.cf-fvj-usage');
+  await expectState(r, page, usage2);
+  await press(usage2.locator('button', { hasText: /^Skip for now$/i }));
+
+  const pick = page.getByText('Pick your WiFi').first();
+  await expectState(r, page, pick, 45000);
+  await sleep(1000);
+  await press(page.getByText('HomeNetwork', { exact: true }));
+  await page.getByLabel('WiFi password').fill('example-password');
+  await sleep(600);
+  const wifiForm = page.getByText(/^Which WiFi should .* use\?$/).first().locator('xpath=ancestor::*[.//button][1]');
+  await shotOf(r, page, 'set-up-wifi', wifiForm);
+
+  await press(page.locator('button', { hasText: /^Save to /i }));
+  // Over the cable the button is Next ("Done - next" is the guided route's).
+  const next = page.locator('button', { hasText: /^Next$/i });
+  await expectState(r, page, next.first(), 45000);
+  await sleep(800);
+  await shotOf(r, page, 'set-up-wifi-saved', next.first().locator('xpath=ancestor::*[.//button][2]'));
+
+  await press(next);
+  const linkHeading = page.getByText(/^Add .* to your account\?$/).first();
+  await expectState(r, page, linkHeading);
+  await sleep(1200);
+  await shotOf(r, page, 'set-up-link', linkHeading.locator('xpath=ancestor::*[.//button][1]'));
+  await page.__context.close();
+};
+
 // 17. Real code generator examples. THIS SCENE SPENDS GENERATIONS: it uses the
 // signed-out free allowance (three generations) on the site given by --base,
 // plus one explanation. Run it on purpose, not as part of `all` on a whim.
