@@ -221,7 +221,7 @@ a card to start keeping your recordings for real.
 
 For anything beyond record-and-replay, connect your phone to the device's WiFi, open the
 [Web Portal](web-portal.md) and tap **Notes** in the tab bar. Notes lists every recording on
-the card, newest first. Tap a note to open it:
+the card. Tap a note to open it:
 
 | Action | What it does |
 |--------|--------------|
@@ -229,7 +229,7 @@ the card, newest first. Tap a note to open it:
 | **Download** | Saves the original `.wav` file to your phone or computer |
 | **Rename** | Gives the note a name you'll recognize; its transcript is renamed with it |
 | **Transcribe** | Turns the note into text -- see [Turning notes into text](#turning-notes-into-text) |
-| **Delete** | Removes the note, its entry in the list, and its transcript |
+| **Delete** | Removes the note, its entry in the list, and its transcript from the card |
 
 Tick several notes to download them as one `.zip` file or delete them together. The audio
 travels straight from the card to your phone over the device's own network.
@@ -244,7 +244,9 @@ Your phone can turn a voice note into a written transcript. In **Notes**, tap
 1. Your browser reads the recording from the card.
 2. Your phone turns the speech into text itself. The recording isn't sent to a server.
 3. The text appears under the note's player and is saved to the card beside the note, as
-   a plain text file with the same number (`REC_0042.txt` next to `REC_0042.wav`).
+   a plain text file with the same name (`REC_0042.txt` next to `REC_0042.wav`).
+4. Your phone also keeps its own copy of the transcript, which **Daily note** uses to
+   gather a day's transcripts. Clearing this site's data in your browser removes it.
 
 Notes that have a transcript show a green **transcript** tag in the list; open the note to
 read it. **Transcribe again** redoes it, for example after you choose a more accurate
@@ -256,7 +258,8 @@ setting.
     - **Speech-recognition files on the memory card.** If Notes says *Transcription isn't
       set up on this memory card*, they're missing. Playing, downloading and deleting
       notes still work without them.
-    - **A one-time download to your phone** (about 40 MB). The first time you tap
+    - **A one-time download to your phone** (about 70 MB with the standard choices: the
+      saved-notes pack plus the live-captions pack). The first time you tap
       **Transcribe**, you're taken to **Settings > Transcription** to start it. The
       download needs an internet connection once; after that, transcribing works offline.
 
@@ -277,7 +280,8 @@ Your recordings belong to you, and the Cyber Fidget is built so they stay that w
 - **Turning speech into text happens right on your phone.** The
   [companion](companion.md)'s live captions and transcripts in **Notes** are
   produced by your phone itself (after a one-time download), and transcripts are
-  written back to the card next to each note -- your words stay in one place you own.
+  written back to the card next to each note. Your phone also keeps a copy for
+  daily notes, so your words stay on devices you own.
 - **Daily-note summaries use an account you provide** with a service you choose --
   and only after you say yes to that specific service, each time, with the exact
   text shown first. See the [Privacy policy](https://cyberfidget.com/privacy/) and

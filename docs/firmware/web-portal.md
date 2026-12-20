@@ -273,15 +273,15 @@ Playing any track auto-builds a queue from all loaded tracks, so next/prev cycle
 
 ### Notes
 
-The **Notes** tab opens the [companion](companion.md)'s Notes view, which lists every recording made by the [Voice Notes](voice-recorder.md) app, newest first, reading metadata from `/api/recordings` (built from `/recordings/index.csv`). Each note shows its date, length, and size, and opens to:
+The **Notes** tab opens the [companion](companion.md)'s Notes view, which lists every recording made by the [Voice Notes](voice-recorder.md) app, sorted by file name with the highest number first, reading metadata from `/api/recordings` (built from `/recordings/index.csv`). Each note shows its date, length, and size, and opens to:
 
 - **Play** - a native `<audio>` element streams the WAV straight from the SD card (`serveStatic("/recordings/", SD, "/recordings/")`), with scrubbing for free. WAV was chosen in part so every browser can play it with zero transcoding.
 - **Download** - saves the original `.wav` to your phone or computer.
 - **Transcribe** - turns the note into text in your browser and writes it back to the card as a sidecar `.txt` file beside the `.wav` (see [Turning notes into text](voice-recorder.md#turning-notes-into-text)).
-- **Rename** - renames the file and rewrites the matching `index.csv` row (and any transcript sidecar) in lockstep, so a note never loses its metadata. Reuses `/api/move`, constrained to flat `.wav` names within `/recordings/`.
-- **Delete** - removes the `.wav`, its `index.csv` row, and any transcript sidecar together. Reuses `/api/delete`.
+- **Rename** - renames the file, then updates the matching `index.csv` row and renames any transcript sidecar to match. Reuses `/api/move`, constrained to flat `.wav` names within `/recordings/`.
+- **Delete** - removes the `.wav`, its `index.csv` row, and any transcript sidecar on the card. A transcript copy the browser keeps for daily notes (IndexedDB) stays until the browser's site data is cleared. Reuses `/api/delete`.
 
-Ticking several notes downloads them as one `.zip` or deletes them together. Everything stays on the card and in your own browser - no recording audio, filename, or transcript touches a project server. The view shows "No memory card in the device." when no card is mounted and "No voice notes yet..." when the card has none.
+Ticking several notes downloads them as one `.zip` or deletes them together. Everything stays on the card and in your own browser - no recording audio, filename, or transcript touches a project server. The view shows "No memory card in the device." when no card is mounted and "No voice notes yet. Record one with the Voice Notes app on your Cyber Fidget." when the card has none.
 
 !!! note "Device clock and timestamps"
     The Cyber Fidget has no battery-backed real-time clock, so on a cold boot it doesn't know the date. When the portal page loads it POSTs the browser's wall-clock to `/api/time` (`settimeofday`), so any recording made afterwards lands a real timestamp in `index.csv`. The browser sends a timezone-adjusted epoch so the device - which keeps time as UTC - records your *local* wall-clock time. Recordings made before the first portal visit of a session stay stamped "No date". In "Deep Sleep" on mainboard v1.2, the clock may drift up to ~2 seconds per day / 1 minute per month (ESP32 internal real-time clock is rated +/- 20 parts per million drift at 32kHz).
