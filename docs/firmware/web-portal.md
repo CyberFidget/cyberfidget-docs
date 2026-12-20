@@ -271,34 +271,35 @@ The player bar shows:
 
 Playing any track auto-builds a queue from all loaded tracks, so next/prev cycles through your library.
 
-### Voice notes
+### Notes
 
-The **Voice notes** tab lists every recording made by the [Voice Notes](voice-recorder.md) app, newest first, reading metadata straight from `/recordings/index.csv`. Each note shows its date, length, and size, with:
+The **Notes** tab opens the [companion](companion.md)'s Notes view, which lists every recording made by the [Voice Notes](voice-recorder.md) app, newest first, reading metadata from `/api/recordings` (built from `/recordings/index.csv`). Each note shows its date, length, and size, and opens to:
 
 - **Play** - a native `<audio>` element streams the WAV straight from the SD card (`serveStatic("/recordings/", SD, "/recordings/")`), with scrubbing for free. WAV was chosen in part so every browser can play it with zero transcoding.
 - **Download** - saves the original `.wav` to your phone or computer.
+- **Transcribe** - turns the note into text in your browser and writes it back to the card as a sidecar `.txt` file beside the `.wav` (see [Turning notes into text](voice-recorder.md#turning-notes-into-text)).
 - **Rename** - renames the file and rewrites the matching `index.csv` row (and any transcript sidecar) in lockstep, so a note never loses its metadata. Reuses `/api/move`, constrained to flat `.wav` names within `/recordings/`.
 - **Delete** - removes the `.wav`, its `index.csv` row, and any transcript sidecar together. Reuses `/api/delete`.
 
-Everything stays on the card and in your own browser - no recording audio, filename, or transcript ever touches a project server. The tab shows "Insert a memory card..." when no card is mounted and "No voice notes yet..." when the card has none.
+Ticking several notes downloads them as one `.zip` or deletes them together. Everything stays on the card and in your own browser - no recording audio, filename, or transcript touches a project server. The view shows "No memory card in the device." when no card is mounted and "No voice notes yet..." when the card has none.
 
 !!! note "Device clock and timestamps"
     The Cyber Fidget has no battery-backed real-time clock, so on a cold boot it doesn't know the date. When the portal page loads it POSTs the browser's wall-clock to `/api/time` (`settimeofday`), so any recording made afterwards lands a real timestamp in `index.csv`. The browser sends a timezone-adjusted epoch so the device - which keeps time as UTC - records your *local* wall-clock time. Recordings made before the first portal visit of a session stay stamped "No date". In "Deep Sleep" on mainboard v1.2, the clock may drift up to ~2 seconds per day / 1 minute per month (ESP32 internal real-time clock is rated +/- 20 parts per million drift at 32kHz).
 
 ### Files
 
-The **Files** tab is a raw browser for the whole memory card -- the power-user view alongside the curated Media and Voice notes tabs. Where Media is shaped for music and Voice notes for recordings, Files shows **everything**: every file and folder of any type, the way Windows Explorer or macOS Finder does.
+The **Files** tab is a raw browser for the whole memory card -- the power-user view alongside the curated Media and Notes tabs. Where Media is shaped for music and Notes for recordings, Files shows **everything**: every file and folder of any type, the way Windows Explorer or macOS Finder does.
 
 - **Navigate** one folder at a time -- click a folder to go in, use the breadcrumb at the top to jump back out. You always see the direct contents of the current folder, not a flattened dump of the whole card, so it stays clear what lives inside what.
 - **See** each item's name, size, and modified date. (Dates only appear once the clock has been set this session -- see the note above; older files show "No date".)
-- **Download** any single file, or tick several and download them as one `.zip` bundle (the same one-at-a-time, keep-this-page-open transfer the Voice notes tab uses, so the device only ever serves one file at a time).
+- **Download** any single file, or tick several and download them as one `.zip` bundle (the same one-at-a-time, keep-this-page-open transfer the Notes tab uses, so the device only ever serves one file at a time).
 - **Upload** by dropping files onto the current folder (or tapping to choose them).
 - **New folder**, **Rename**, and **Delete** -- delete works on a single file, several selected items at once, or a whole folder (deleting a folder removes everything inside it).
 
 Everything stays on the card and in your own browser -- nothing is uploaded to a project server.
 
 !!! warning "The Files tab can delete anything on the card"
-    Unlike the Media and Voice notes tabs, the Files browser can rename and delete *any* file or folder, including ones other features rely on (the music index, a recording's `index.csv`, configuration files). Deleting a folder removes everything inside it, and there is no recycle bin -- removed files are gone. Use it the way you would use Explorer or Finder.
+    Unlike the Media and Notes tabs, the Files browser can rename and delete *any* file or folder, including ones other features rely on (the music index, a recording's `index.csv`, configuration files). Deleting a folder removes everything inside it, and there is no recycle bin -- removed files are gone. Use it the way you would use Explorer or Finder.
 
 ### Live listening
 

@@ -219,11 +219,50 @@ a card to start keeping your recordings for real.
 
 ## Managing notes from your phone
 
-For anything beyond record-and-replay -- renaming notes, downloading them, or clearing out
-several at once -- connect your phone to the device's WiFi and open the **Voice notes** tab
-in the [Web Portal](web-portal.md). It lists every recording on the card, plays them in the
-browser, and downloads them (one at a time, or several bundled into a single `.zip`). The
-audio streams straight from the card to your phone over the device's own network.
+For anything beyond record-and-replay, connect your phone to the device's WiFi, open the
+[Web Portal](web-portal.md) and tap **Notes** in the tab bar. Notes lists every recording on
+the card, newest first. Tap a note to open it:
+
+| Action | What it does |
+|--------|--------------|
+| **Play** | Plays the note in your browser |
+| **Download** | Saves the original `.wav` file to your phone or computer |
+| **Rename** | Gives the note a name you'll recognize; its transcript is renamed with it |
+| **Transcribe** | Turns the note into text -- see [Turning notes into text](#turning-notes-into-text) |
+| **Delete** | Removes the note, its entry in the list, and its transcript |
+
+Tick several notes to download them as one `.zip` file or delete them together. The audio
+travels straight from the card to your phone over the device's own network.
+
+---
+
+## Turning notes into text
+
+Your phone can turn a voice note into a written transcript. In **Notes**, tap
+**Transcribe** next to a note:
+
+1. Your browser reads the recording from the card.
+2. Your phone turns the speech into text itself. The recording isn't sent to a server.
+3. The text appears under the note's player and is saved to the card beside the note, as
+   a plain text file with the same number (`REC_0042.txt` next to `REC_0042.wav`).
+
+Notes that have a transcript show a green **transcript** tag in the list; open the note to
+read it. **Transcribe again** redoes it, for example after you choose a more accurate
+setting.
+
+!!! note "One-time setup"
+    Transcribing needs two things the first time:
+
+    - **Speech-recognition files on the memory card.** If Notes says *Transcription isn't
+      set up on this memory card*, they're missing. Playing, downloading and deleting
+      notes still work without them.
+    - **A one-time download to your phone** (about 40 MB). The first time you tap
+      **Transcribe**, you're taken to **Settings > Transcription** to start it. The
+      download needs an internet connection once; after that, transcribing works offline.
+
+    The [Companion](companion.md) page covers both steps, how to choose between faster
+    and more accurate transcription, live captions on the device's screen, and turning a
+    day's transcripts into a summary note.
 
 ---
 
