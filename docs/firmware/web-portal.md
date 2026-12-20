@@ -273,7 +273,7 @@ Playing any track auto-builds a queue from all loaded tracks, so next/prev cycle
 
 ### Notes
 
-The **Notes** tab opens the [companion](companion.md)'s Notes view, which lists every recording made by the [Voice Notes](voice-recorder.md) app, sorted by file name in reverse alphabetical order (newest first while notes keep their numbered names), reading metadata from `/api/recordings` (built from `/recordings/index.csv`). Each note shows its date, length, and size, and opens to:
+The **Notes** tab opens the [companion](companion.md)'s Notes view, which lists every recording made by the [Voice Notes](voice-recorder.md) app, sorted by file name in reverse alphabetical order, reading metadata from `/api/recordings` (built from `/recordings/index.csv`). Each note shows its date, length, and size, and opens to:
 
 - **Play** - a native `<audio>` element streams the WAV straight from the SD card (`serveStatic("/recordings/", SD, "/recordings/")`), with scrubbing for free. WAV was chosen in part so every browser can play it with zero transcoding.
 - **Download** - saves the original `.wav` to your phone or computer.
