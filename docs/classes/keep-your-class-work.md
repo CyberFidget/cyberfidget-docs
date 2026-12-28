@@ -65,7 +65,7 @@ The host has not published the game yet. The page explains that it shows up ther
 
 ### Install the game
 
-These steps are for a page that shows the install button. If yours does not, the host has installs off for the class: use **Play here**.
+These steps are for a page that shows the install button. If your page shows the game with **Play here** but no install button, the host has installs off for the class: use **Play here**.
 
 1. Plug your Cyber Fidget into the computer with its USB cable.
 2. Choose **Install edition N on my Fidget**. N is the number of the newest edition.
@@ -155,5 +155,5 @@ The project gets its own copy of the drawing. To show it in your app, see [Sprit
 | **Too many incorrect codes. Please wait a few minutes and try again.** | Wait a few minutes, then type the code again. |
 | **This card has already been used. Ask the class host for a new one.** | Another account copied the work with this code first, and the code stays with that account. Sign in with that account. If that is not possible, ask the class host. |
 | **This event has ended.** on the class page | The class is over. Use the [class game page](https://cyberfidget.com/class/game/) for the game and [Keep class work](https://cyberfidget.com/class/claim/) for the projects. |
-| **No class game right now** or **There is no class game right now.** | The class has no published game at the moment. Ask the class host. |
+| **No class game right now** or **There is no class game right now.** | The class game cannot be opened with this code at the moment. Ask the class host. |
 | **Your class is still on. Join it with your class key on the class page.** | Open [cyberfidget.com/class/](https://cyberfidget.com/class/) and join with the code. |
