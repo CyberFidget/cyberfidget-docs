@@ -1,7 +1,7 @@
 <!-- Cyber Fidget documentation - CC BY-SA 4.0 -->
 # Keep your class work
 
-After this page you can put the class game on your Cyber Fidget, copy your child's class work into a parent or guardian's own account, save their creature drawing to a file and use it in a project of your own.
+After this page you can play the class game, put it on your Cyber Fidget when the class host allows installs, copy your child's class work into a parent or guardian's own account, save their creature drawing to a file and use it in a project of your own.
 
 [Open the class page](https://cyberfidget.com/class/){ .md-button }
 [Open Keep class work](https://cyberfidget.com/class/claim/){ .md-button }
@@ -22,7 +22,7 @@ The card also says until when the class work is saved. Copy the work ([part 2](#
 
 The class game is the adventure built from everyone's creatures. Two things are up to the class host:
 
-- The game is on the class game page once the host has published it. Until then the page says **Not ready yet**.
+- The game is on the class game page while the host has a published edition out. Before the first one the page says **Not ready yet**.
 - The install button is there when the host has left installs on for the class. Without it, **Play here** still plays the game in the browser.
 
 Which page opens the game depends on the class:
@@ -44,6 +44,8 @@ Not sure? Start with the class page. If it answers **This event has ended.**, us
 
     ![The SAVE YOUR CLASS KEY box with a made-up code, COPY and I WROTE IT DOWN](../assets/media/class-keep-key-prompt.png){ width="300" }
 
+    The code in this picture is made up. Write down the code your own box shows.
+
 5. Choose **Class game** in the bar at the top.
 
     ![The top of the class space, with Class game in the bar](../assets/media/class-keep-class-bar.png){ width="620" }
@@ -62,6 +64,8 @@ The host has not published the game yet. The page explains that it shows up ther
 ![The class game page saying Not ready yet](../assets/media/class-keep-game-not-ready.png){ width="420" }
 
 ### Install the game
+
+These steps are for a page that shows the install button. If yours does not, the host has installs off for the class: use **Play here**.
 
 1. Plug your Cyber Fidget into the computer with its USB cable.
 2. Choose **Install edition N on my Fidget**. N is the number of the newest edition.
@@ -151,4 +155,5 @@ The project gets its own copy of the drawing. To show it in your app, see [Sprit
 | **Too many incorrect codes. Please wait a few minutes and try again.** | Wait a few minutes, then type the code again. |
 | **This card has already been used. Ask the class host for a new one.** | Another account copied the work with this code first, and the code stays with that account. Sign in with that account. If that is not possible, ask the class host. |
 | **This event has ended.** on the class page | The class is over. Use the [class game page](https://cyberfidget.com/class/game/) for the game and [Keep class work](https://cyberfidget.com/class/claim/) for the projects. |
+| **No class game right now** or **There is no class game right now.** | The class has no published game at the moment. Ask the class host. |
 | **Your class is still on. Join it with your class key on the class page.** | Open [cyberfidget.com/class/](https://cyberfidget.com/class/) and join with the code. |
