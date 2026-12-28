@@ -176,3 +176,4 @@
 *[shared screen]: The class view for a projector, showing join details, the current step or a chosen app
 *[show and tell]: The host view's list of submitted apps for review and sharing with the class
 *[Studio]: The browser tool for making Cyber Fidget apps
+*[take-home card]: A printed card from the class host with one student's name and class key

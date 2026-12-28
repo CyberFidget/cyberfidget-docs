@@ -97,3 +97,5 @@ In the host view's **Shared screen** section (the **Screen** tab on a narrow scr
 The host's **Editions, taking one down, and the backup game** section starts closed. Open it to see who downloaded each edition or take an edition down. Taking one down prevents further opens and installs from class pages; it does not remove copies already on Fidgets.
 
 Under **The backup game**, **Build the catching game instead** builds a net-catching game from the same approved creatures and puts it on the shared screen. This game does not use the creature personality choices. Students install the catching game themselves; games already installed stay as they are.
+
+For families after the class: [Keep your class work](keep-your-class-work.md) shows how to install the game at home and keep a student's projects and creature drawing.

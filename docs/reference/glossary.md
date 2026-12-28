@@ -229,6 +229,7 @@ Hover over terms in the docs to see short definitions. This page lists terms, ac
 | **Stat** | A number describing one of a game creature's abilities. The class creature game's stats are Might, Shell and Zip. |
 | **Studio** | The browser tool for making Cyber Fidget apps. |
 | **Sync session** | A run of USB serial commands from the website (or your own program) that copies apps and the menu to the Fidget. While one is active, the Fidget holds off its WiFi check-ins. See [Serial commands](serial-commands.md#sync-sessions-and-a-busy-fidget). |
+| **Take-home card** | A printed card from the class host with one student's name and class key. See [Keep your class work](../classes/keep-your-class-work.md). |
 | **Test version** | An early firmware build for trying features before general release (a release candidate). Chosen with **Settings > Updates > Versions: Test** or from the **Test versions** group on the website update page. |
 | **The Archives** | The shared collection of apps, screensavers, sprite packs and models at cyberfidget.com/explore. Makers submit their apps for review before they are listed. See [Get apps from The Archives](../software/sharing-apps.md). |
 | **Token (code generator)** | A small piece of text, often part of a word. Model providers count and charge by tokens, and **Max output tokens** limits the length of one reply. |
