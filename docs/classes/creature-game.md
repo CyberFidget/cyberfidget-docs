@@ -98,4 +98,4 @@ The host's **Editions, taking one down, and the backup game** section starts clo
 
 Under **The backup game**, **Build the catching game instead** builds a net-catching game from the same approved creatures and puts it on the shared screen. This game does not use the creature personality choices. Students install the catching game themselves; games already installed stay as they are.
 
-For families after the class: [Keep your class work](keep-your-class-work.md) shows how to install the game at home and keep a student's projects and creature drawing.
+After the class: [Keep your class work](keep-your-class-work.md) shows how to install the game and keep a student's projects and creature artwork.
