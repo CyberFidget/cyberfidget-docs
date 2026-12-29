@@ -116,7 +116,7 @@ Good to know:
 
 ## 3. Save the creature artwork to a file
 
-This part saves the artwork only: one drawing, as a file. It does not save the class game, and it does not save the project's code. The game is in [part 1](#1-put-the-class-game-on-your-fidget) and the projects are in [part 2](#2-copy-the-class-work-into-your-own-account).
+This part saves the artwork only: one sprite, with its frames, as a file. It does not save the class game, and it does not save the project's code. The game is in [part 1](#1-put-the-class-game-on-your-fidget) and the projects are in [part 2](#2-copy-the-class-work-into-your-own-account).
 
 1. Under **MY STUFF**, choose **OPEN** on **Catch your creature**. That is the creature step's project, unless it was renamed.
 2. Choose the **2D** tab on the left and pick the creature drawing. It is the sprite called `creature`, unless it was renamed.
@@ -124,7 +124,7 @@ This part saves the artwork only: one drawing, as a file. It does not save the c
 
 ![The 2D tab with the creature drawing and the Sprite file menu open, listing Save to file, Add from file and Load demo](../assets/media/class-keep-save-to-file.png){ width="620" }
 
-The browser saves a file named after the sprite: `creature.cfsprite.json` when the sprite is called `creature`. It holds the drawing and nothing else. The creature's name and personality are in the project's code, not in this file.
+The browser saves a file named after the sprite: `creature.cfsprite.json` when the sprite is called `creature`. It holds that sprite's artwork. The creature's name and personality are in the project's code, not in this file.
 
 On a phone, or to save a whole project as one file, see [Keeping and sharing your work](../software/import-export.md).
 

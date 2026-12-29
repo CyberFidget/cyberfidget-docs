@@ -1000,7 +1000,7 @@ function spriteBits(rows) {
   return Buffer.from(bytes).toString('base64');
 }
 
-// A family after a class: the take-home card, the class game page, the Keep class work page,
+// Keeping class work after a class: the take-home card, the class game page, the Keep class work page,
 // the copied projects in the studio, the creature saved to a file and added to another project.
 // WRITES: it creates a class, joins it as one made-up student, publishes one edition of the
 // class game, ends the class and copies the student's work into a made-up test account.
@@ -1067,73 +1067,73 @@ scenes['class-keep-work'] = async (r) => {
     await field.evaluate((input, value) => { input.value = value; }, real);
   };
 
-  // The parent's account is a numbered test account of the local server. The number is this
+  // The account is a numbered test account of the local server. The number is this
   // run's start time in milliseconds, so a later run never gets the same account and the
   // studio lists only this run's copies. The sign-in check is answered in this browser.
   const account = now;
-  const parent = await r.plainPage();
-  await tidy(parent);
+  const holder = await r.plainPage();
+  await tidy(holder);
   const kept = path.join(os.tmpdir(), `cf-capture-keep-${now}.cfsprite.json`);
   try {
-    await parent.goto(r.base + '/class/claim/');
-    await parent.getByRole('button', { name: 'Sign in', exact: true }).waitFor();
-    await shotOf(r, parent, 'class-keep-claim-sign-in', parent.locator('main.event-class'), 24);
-    await parent.context().route('https://api.github.com/user', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ id: account, login: 'example-parent' }) }));
-    await parent.goto(r.base + '/test-sign-in/');
-    await parent.evaluate((id) => window.cfAuth.setToken('test-mode-token-' + id), account);
-    await parent.goto(r.base + '/class/claim/');
-    const claimKey = parent.getByLabel("Your child's class key");
+    await holder.goto(r.base + '/class/claim/');
+    await holder.getByRole('button', { name: 'Sign in', exact: true }).waitFor();
+    await shotOf(r, holder, 'class-keep-claim-sign-in', holder.locator('main.event-class'), 24);
+    await holder.context().route('https://api.github.com/user', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ id: account, login: 'example-account' }) }));
+    await holder.goto(r.base + '/test-sign-in/');
+    await holder.evaluate((id) => window.cfAuth.setToken('test-mode-token-' + id), account);
+    await holder.goto(r.base + '/class/claim/');
+    const claimKey = holder.getByLabel("Your child's class key");
     await claimKey.fill(key);
-    await shotWithFakeKey(parent, claimKey, () => shotOf(r, parent, 'class-keep-claim-key', parent.locator('main.event-class'), 24));
-    await parent.getByRole('button', { name: 'Copy to My studio', exact: true }).click();
-    await parent.getByRole('link', { name: 'Open My studio', exact: true }).waitFor({ timeout: 60000 });
-    const said = await parent.locator('#claim-status').innerText();
+    await shotWithFakeKey(holder, claimKey, () => shotOf(r, holder, 'class-keep-claim-key', holder.locator('main.event-class'), 24));
+    await holder.getByRole('button', { name: 'Copy to My studio', exact: true }).click();
+    await holder.getByRole('link', { name: 'Open My studio', exact: true }).waitFor({ timeout: 60000 });
+    const said = await holder.locator('#claim-status').innerText();
     if (said !== '2 projects from Saturday workshop are in your studio. Robin reached step Catch your creature.') throw new Error('Unexpected result line: ' + said);
-    await shotWithFakeKey(parent, claimKey, () => shotOf(r, parent, 'class-keep-claim-done', parent.locator('main.event-class'), 24));
+    await shotWithFakeKey(holder, claimKey, () => shotOf(r, holder, 'class-keep-claim-done', holder.locator('main.event-class'), 24));
 
     // Open My studio opens the studio inside a project: the < Studio control at its top left.
-    await parent.getByRole('link', { name: 'Open My studio', exact: true }).click();
-    const back = parent.locator('#cf-studio-back');
+    await holder.getByRole('link', { name: 'Open My studio', exact: true }).click();
+    const back = holder.locator('#cf-studio-back');
     await back.waitFor({ timeout: 60000 });
     await sleep(1500);
     const backBox = await back.boundingBox();
-    await r.shot(parent, 'class-keep-studio-back', { x: 0, y: Math.max(0, Math.floor(backBox.y) - 28), width: 640, height: Math.ceil(backBox.height) + 56 });
+    await r.shot(holder, 'class-keep-studio-back', { x: 0, y: Math.max(0, Math.floor(backBox.y) - 28), width: 640, height: Math.ceil(backBox.height) + 56 });
 
     // < Studio shows the list: the MY STUFF heading with the copied projects under it.
     await back.click();
-    const list = parent.locator('#cf-create-project-list');
+    const list = holder.locator('#cf-create-project-list');
     const creatureCard = list.locator('[data-project-id]').filter({ hasText: creatureStep.title });
     await creatureCard.waitFor({ timeout: 60000 });
     await list.locator('[data-project-id]').filter({ hasText: steps[0].title }).waitFor();
     if (await list.locator('[data-project-id]').count() !== 2) throw new Error('The test account holds other projects; the studio list would not show only this run.');
-    const heading = parent.locator('.cf-create-section-head').filter({ has: parent.locator('#cf-create-projects-title') });
+    const heading = holder.locator('.cf-create-section-head').filter({ has: holder.locator('#cf-create-projects-title') });
     // A taller page for this one picture, so the heading and whole cards clear the footer bar.
-    await parent.setViewportSize({ width: VIEW.width, height: 1200 });
+    await holder.setViewportSize({ width: VIEW.width, height: 1200 });
     await heading.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await sleep(800);
     const top = await heading.boundingBox();
     const cards = await list.boundingBox();
-    await r.shot(parent, 'class-keep-studio-projects', { x: Math.max(0, top.x - 24), y: top.y - 16, width: top.width + 48, height: cards.y + cards.height - top.y + 32 });
-    await parent.setViewportSize(VIEW);
+    await r.shot(holder, 'class-keep-studio-projects', { x: Math.max(0, top.x - 24), y: top.y - 16, width: top.width + 48, height: cards.y + cards.height - top.y + 32 });
+    await holder.setViewportSize(VIEW);
 
     // An opened copy: REBUILD under the emulator builds it and runs it there.
     await creatureCard.getByRole('button', { name: 'OPEN', exact: true }).click();
     await back.waitFor({ timeout: 60000 });
     await sleep(1500);
-    await rebuildAndRun(parent);
+    await rebuildAndRun(holder);
     await sleep(1500);
-    await r.shot(parent, 'class-keep-rebuild', EMU_COLUMN);
+    await r.shot(holder, 'class-keep-rebuild', EMU_COLUMN);
 
     // The creature drawing: 2D tab, Sprite file > Save to file.
-    await openTab(parent, 'pixel', false);
-    await parent.locator('#art-sprite-file-button').waitFor();
+    await openTab(holder, 'pixel', false);
+    await holder.locator('#art-sprite-file-button').waitFor();
     await sleep(1500);
-    await parent.locator('#art-sprite-file-button').click();
-    await parent.locator('#btn-save-project').waitFor();
+    await holder.locator('#art-sprite-file-button').click();
+    await holder.locator('#btn-save-project').waitFor();
     await sleep(600);
-    await r.shot(parent, 'class-keep-save-to-file', STUDIO_PANEL);
-    const download = parent.waitForEvent('download');
-    await parent.locator('#btn-save-project').click();
+    await r.shot(holder, 'class-keep-save-to-file', STUDIO_PANEL);
+    const download = holder.waitForEvent('download');
+    await holder.locator('#btn-save-project').click();
     const file = await download;
     if (file.suggestedFilename() !== 'creature.cfsprite.json') throw new Error('Unexpected file name: ' + file.suggestedFilename());
     await file.saveAs(kept);
@@ -1141,23 +1141,23 @@ scenes['class-keep-work'] = async (r) => {
 
     // A project of their own: Create an app > Code from Blank Template, then Add art > Import from a file.
     await back.click();
-    await parent.getByText('Create an app').first().click();
-    await parent.getByRole('button', { name: /Code from Blank Template/ }).click();
-    await parent.locator('#builder-project-name').fill('Mossy Walk');
-    await parent.getByRole('button', { name: 'Create', exact: true }).click();
-    await parent.locator('.ace_editor:visible').first().waitFor();
+    await holder.getByText('Create an app').first().click();
+    await holder.getByRole('button', { name: /Code from Blank Template/ }).click();
+    await holder.locator('#builder-project-name').fill('Mossy Walk');
+    await holder.getByRole('button', { name: 'Create', exact: true }).click();
+    await holder.locator('.ace_editor:visible').first().waitFor();
     await sleep(1500);
-    await parent.getByRole('button', { name: 'Add art' }).click();
-    const chooser = parent.waitForEvent('filechooser');
-    await parent.getByRole('menuitem', { name: /Import from a file/ }).click();
+    await holder.getByRole('button', { name: 'Add art' }).click();
+    const chooser = holder.waitForEvent('filechooser');
+    await holder.getByRole('menuitem', { name: /Import from a file/ }).click();
     await (await chooser).setFiles(kept);
-    await parent.locator('.cf-file-toast').filter({ hasText: 'Added creature' }).waitFor();
-    await openTab(parent, 'pixel', false);
-    await parent.locator('#pixel-grid').waitFor();
+    await holder.locator('.cf-file-toast').filter({ hasText: 'Added creature' }).waitFor();
+    await openTab(holder, 'pixel', false);
+    await holder.locator('#pixel-grid').waitFor();
     await sleep(1500);
-    await r.shot(parent, 'class-keep-creature-added', STUDIO_PANEL);
+    await r.shot(holder, 'class-keep-creature-added', STUDIO_PANEL);
   } finally {
-    await parent.__context.close();
+    await holder.__context.close();
     fs.rmSync(kept, { force: true });
   }
 
