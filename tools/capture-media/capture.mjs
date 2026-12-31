@@ -1082,7 +1082,7 @@ scenes['class-keep-work'] = async (r) => {
     await holder.goto(r.base + '/test-sign-in/');
     await holder.evaluate((id) => window.cfAuth.setToken('test-mode-token-' + id), account);
     await holder.goto(r.base + '/class/claim/');
-    const claimKey = holder.getByLabel("Your child's class key");
+    const claimKey = holder.getByLabel('Class key', { exact: true });
     await claimKey.fill(key);
     await shotWithFakeKey(holder, claimKey, () => shotOf(r, holder, 'class-keep-claim-key', holder.locator('main.event-class'), 24));
     await holder.getByRole('button', { name: 'Copy to My studio', exact: true }).click();

@@ -88,9 +88,9 @@ It needs a Cyber Fidget account: the student's own, or the account of someone ke
 
     ![The Keep class work page signed out, with Sign in](../assets/media/class-keep-claim-sign-in.png){ width="520" }
 
-3. Type the code from the card in the class key box, then choose **Copy to My studio**.
+3. Type the code from the card in **Class key**, then choose **Copy to My studio**.
 
-    ![The Keep class work page signed in, with a made-up code typed in the class key box](../assets/media/class-keep-claim-key.png){ width="520" }
+    ![The Keep class work page signed in, with a made-up code typed in Class key](../assets/media/class-keep-claim-key.png){ width="520" }
 
 4. The page says how many projects it copied. Choose **Open My studio**.
 
