@@ -119,8 +119,9 @@ device's own WiFi with no internet in sight.
 The **Notes** destination lists every voice note on the card. Tap **Transcribe** and your
 browser reads the recording from the card, transcribes it locally, shows the text
 in a retro terminal view -- and writes it back to the card as a sidecar text file
-next to the note (`REC_0042.txt` beside `REC_0042.wav`). Your words stay
-consolidated in one user-owned place: the card.
+next to the note (`REC_0042.txt` beside `REC_0042.wav`). Your browser also keeps a
+copy, which **Daily note** (opened from **Notes**) gathers from; both stay on
+devices you own.
 
 ---
 
