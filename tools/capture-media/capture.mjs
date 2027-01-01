@@ -986,6 +986,279 @@ scenes['class-host-pages'] = async (r) => {
   } finally { await page.__context.close(); }
 };
 
+// A made-up creature for the keep-your-class-work pictures: 16 rows of 16 dots.
+const KEEP_CREATURE = [
+  '................', '....##....##....', '...#..#..#..#...', '...#..####..#...', '..############..', '.##############.', '.###..####..###.', '.###..####..###.',
+  '.##############.', '.######..######.', '.##############.', '..############..', '...##########...', '...##..##..##...', '..###..##..###..', '................'];
+
+// Packs rows of '#' and '.' into a sprite layer's bits (row by row, lowest bit first).
+function spriteBits(rows) {
+  const bytes = new Uint8Array(Math.ceil((rows.length * rows[0].length) / 8));
+  rows.forEach((row, y) => [...row].forEach((dot, x) => {
+    if (dot === '#') { const i = y * row.length + x; bytes[i >> 3] |= 1 << (i & 7); }
+  }));
+  return Buffer.from(bytes).toString('base64');
+}
+
+// Keeping class work after a class: the take-home card, the class game page, the Keep class work page,
+// the copied projects in the studio, the creature saved to a file and added to another project.
+// WRITES: it creates a class, joins it as one made-up student, publishes one edition of the
+// class game, ends the class and copies the student's work into a made-up test account.
+// requireLocalDemo() refuses anything but the local hosting demo, and `all` skips this scene.
+// Every name is invented. The class game is really built (in the capture browser, as a host's
+// browser does it), so the local server needs a connection for the app kit and the compiler.
+scenes['class-keep-work'] = async (r) => {
+  await requireLocalDemo(r.base);
+  const admin = { Authorization: 'Bearer class-demo', 'Content-Type': 'application/json' };
+  const call = async (where, { method = 'GET', headers = {}, body } = {}) => {
+    const response = await fetch(r.base + where, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    const reply = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(`${method} ${where}: ${response.status} ${reply.error || ''}`);
+    return reply;
+  };
+  // Local pages show a sign-in notice because they aren't cyberfidget.com; class pages also
+  // keep the site header in the page flow so element shots don't slide under it.
+  const tidy = async (page, { flowHeader = false } = {}) => {
+    await page.addInitScript((flow) => {
+      document.addEventListener('DOMContentLoaded', () => {
+        const style = document.createElement('style');
+        style.textContent = '#header-auth-notice{display:none!important}' + (flow ? '.site-header{position:absolute!important}' : '');
+        document.head.appendChild(style);
+      });
+    }, flowHeader);
+  };
+
+  // The class, one student and their two projects: the first lesson step and the creature step.
+  const now = Date.now();
+  const event = (await call('/api/admin-event-codes.php', { method: 'POST', headers: admin, body: { action: 'create', name: 'Saturday workshop', type: 'class',
+    audience: 'mixed', pack: 'first-light', starts_at: new Date(now - 60000).toISOString(), ends_at: new Date(now + 3 * 3600000).toISOString() } })).event;
+  const joined = await call('/api/event-code.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: { code: event.code, accept_disclaimer: true, disclaimer_version: event.disclaimer_version, name: 'Robin' } });
+  const key = joined.event.you.key;
+  const seat = { 'X-CF-Event-Seat': joined.seat, 'Content-Type': 'application/json' };
+  const steps = (await call('/assets/events/packs/first-light.json')).steps;
+  const creatureStep = steps.find((step) => step.app?.name === 'CreatureCatch');
+  const starter = creatureStep.app.assets[0];
+  const drawn = { ...starter.data.frames[0], layers: [{ ...starter.data.frames[0].layers[0], bits: spriteBits(KEEP_CREATURE) }] };
+  const projects = [
+    { projectId: 'p-keep-first', name: steps[0].title, kind: 'app', format: 'wasm', lesson: { packId: 'first-light', stepId: steps[0].id }, source: { files: steps[0].app.files }, assets: [], artifacts: {} },
+    { projectId: 'p-keep-creature', name: creatureStep.title, kind: 'app', format: 'wasm', lesson: { packId: 'first-light', stepId: creatureStep.id },
+      source: { files: creatureStep.app.files.map((file) => (!file.path.endsWith('.cpp') ? file : { ...file, content: file.content.replace(/creatureName = "[^"]*"/, 'creatureName = "Mossy"') })) },
+      assets: [{ ...starter, data: { ...starter.data, frames: [drawn] } }], artifacts: {} },
+  ];
+  const HOST = '/api/admin-event-host.php';
+  await call(HOST, { method: 'POST', headers: admin, body: { event: event.id, action: 'start' } });
+  await call(HOST, { method: 'POST', headers: admin, body: { event: event.id, action: 'unlock', step: steps.length } });
+  for (const project of projects) await call('/api/event-work.php', { method: 'PUT', headers: seat, body: { project } });
+  await call('/api/event-work.php', { method: 'POST', headers: seat, body: { action: 'heartbeat', step: creatureStep.id } });
+  await call('/api/event-work.php', { method: 'POST', headers: seat, body: { action: 'submit', project_id: 'p-keep-creature' } });
+  for (const row of (await call(`${HOST}?event=${event.id}&game=1`, { headers: admin })).rows) {
+    if (row.status === 'look') await call(HOST, { method: 'POST', headers: admin, body: { event: event.id, action: 'game_review', snapshot_id: row.snapshot, decision: 'approve' } });
+  }
+
+  // Pictures show this made-up code in place of the class's key. It holds the digit 0, which
+  // the website's keys never use, so it can't be anyone's key. The real key is typed back
+  // before anything is submitted.
+  const FAKE_KEY = '0000-0000';
+  const shotWithFakeKey = async (page, field, shoot) => {
+    const real = await field.inputValue();
+    await field.evaluate((input, fake) => { input.value = fake; }, FAKE_KEY);
+    await shoot();
+    await field.evaluate((input, value) => { input.value = value; }, real);
+  };
+
+  // The account is a numbered test account of the local server. The number is this
+  // run's start time in milliseconds, so a later run never gets the same account and the
+  // studio lists only this run's copies. The sign-in check is answered in this browser.
+  const account = now;
+  const holder = await r.plainPage();
+  await tidy(holder);
+  const kept = path.join(os.tmpdir(), `cf-capture-keep-${now}.cfsprite.json`);
+  try {
+    await holder.goto(r.base + '/class/claim/');
+    await holder.getByRole('button', { name: 'Sign in', exact: true }).waitFor();
+    await shotOf(r, holder, 'class-keep-claim-sign-in', holder.locator('main.event-class'), 24);
+    await holder.context().route('https://api.github.com/user', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ id: account, login: 'example-account' }) }));
+    await holder.goto(r.base + '/test-sign-in/');
+    await holder.evaluate((id) => window.cfAuth.setToken('test-mode-token-' + id), account);
+    await holder.goto(r.base + '/class/claim/');
+    const claimKey = holder.getByLabel('Class key', { exact: true });
+    await claimKey.fill(key);
+    await shotWithFakeKey(holder, claimKey, () => shotOf(r, holder, 'class-keep-claim-key', holder.locator('main.event-class'), 24));
+    await holder.getByRole('button', { name: 'Copy to My studio', exact: true }).click();
+    await holder.getByRole('link', { name: 'Open My studio', exact: true }).waitFor({ timeout: 60000 });
+    const said = await holder.locator('#claim-status').innerText();
+    if (said !== '2 projects from Saturday workshop are in your studio. Robin reached step Catch your creature.') throw new Error('Unexpected result line: ' + said);
+    await shotWithFakeKey(holder, claimKey, () => shotOf(r, holder, 'class-keep-claim-done', holder.locator('main.event-class'), 24));
+
+    // Open My studio opens the studio inside a project: the < Studio control at its top left.
+    await holder.getByRole('link', { name: 'Open My studio', exact: true }).click();
+    const back = holder.locator('#cf-studio-back');
+    await back.waitFor({ timeout: 60000 });
+    await sleep(1500);
+    const backBox = await back.boundingBox();
+    await r.shot(holder, 'class-keep-studio-back', { x: 0, y: Math.max(0, Math.floor(backBox.y) - 28), width: 640, height: Math.ceil(backBox.height) + 56 });
+
+    // < Studio shows the list: the MY STUFF heading with the copied projects under it.
+    await back.click();
+    const list = holder.locator('#cf-create-project-list');
+    const creatureCard = list.locator('[data-project-id]').filter({ hasText: creatureStep.title });
+    await creatureCard.waitFor({ timeout: 60000 });
+    await list.locator('[data-project-id]').filter({ hasText: steps[0].title }).waitFor();
+    if (await list.locator('[data-project-id]').count() !== 2) throw new Error('The test account holds other projects; the studio list would not show only this run.');
+    const heading = holder.locator('.cf-create-section-head').filter({ has: holder.locator('#cf-create-projects-title') });
+    // A taller page for this one picture, so the heading and whole cards clear the footer bar.
+    await holder.setViewportSize({ width: VIEW.width, height: 1200 });
+    await heading.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await sleep(800);
+    const top = await heading.boundingBox();
+    const cards = await list.boundingBox();
+    await r.shot(holder, 'class-keep-studio-projects', { x: Math.max(0, top.x - 24), y: top.y - 16, width: top.width + 48, height: cards.y + cards.height - top.y + 32 });
+    await holder.setViewportSize(VIEW);
+
+    // An opened copy: REBUILD under the emulator builds it and runs it there.
+    await creatureCard.getByRole('button', { name: 'OPEN', exact: true }).click();
+    await back.waitFor({ timeout: 60000 });
+    await sleep(1500);
+    await rebuildAndRun(holder);
+    await sleep(1500);
+    await r.shot(holder, 'class-keep-rebuild', EMU_COLUMN);
+
+    // The creature drawing: 2D tab, Sprite file > Save to file.
+    await openTab(holder, 'pixel', false);
+    await holder.locator('#art-sprite-file-button').waitFor();
+    await sleep(1500);
+    await holder.locator('#art-sprite-file-button').click();
+    await holder.locator('#btn-save-project').waitFor();
+    await sleep(600);
+    await r.shot(holder, 'class-keep-save-to-file', STUDIO_PANEL);
+    const download = holder.waitForEvent('download');
+    await holder.locator('#btn-save-project').click();
+    const file = await download;
+    if (file.suggestedFilename() !== 'creature.cfsprite.json') throw new Error('Unexpected file name: ' + file.suggestedFilename());
+    await file.saveAs(kept);
+    console.log('  Save to file downloaded ' + file.suggestedFilename());
+
+    // A project of their own: Create an app > Code from Blank Template, then Add art > Import from a file.
+    await back.click();
+    await holder.getByText('Create an app').first().click();
+    await holder.getByRole('button', { name: /Code from Blank Template/ }).click();
+    await holder.locator('#builder-project-name').fill('Mossy Walk');
+    await holder.getByRole('button', { name: 'Create', exact: true }).click();
+    await holder.locator('.ace_editor:visible').first().waitFor();
+    await sleep(1500);
+    await holder.getByRole('button', { name: 'Add art' }).click();
+    const chooser = holder.waitForEvent('filechooser');
+    await holder.getByRole('menuitem', { name: /Import from a file/ }).click();
+    await (await chooser).setFiles(kept);
+    await holder.locator('.cf-file-toast').filter({ hasText: 'Added creature' }).waitFor();
+    await openTab(holder, 'pixel', false);
+    await holder.locator('#pixel-grid').waitFor();
+    await sleep(1500);
+    await r.shot(holder, 'class-keep-creature-added', STUDIO_PANEL);
+  } finally {
+    await holder.__context.close();
+    fs.rmSync(kept, { force: true });
+  }
+
+  // The student while the class is on, before the host has published the game: back in with
+  // the class key, the prompt to write the key down, then Class game.
+  const student = await r.plainPage();
+  await tidy(student);
+  try {
+    await student.goto(r.base + '/class/');
+    const joinKey = student.getByLabel('Event code or your class key');
+    await joinKey.fill(key);
+    await student.getByLabel(/Your name/).fill('Robin');
+    await student.getByLabel('I accept the sharing notice.').check();
+    await shotWithFakeKey(student, joinKey, () => classShot(r, student.locator('#event-join'), 'class-keep-join'));
+    await student.getByRole('button', { name: 'Join', exact: true }).click();
+    const prompt = student.locator('#cf-class-key-panel');
+    await prompt.waitFor({ timeout: 60000 });
+    await student.locator('#cf-class-key').filter({ hasText: key }).waitFor();
+    // The class bar writes the key again whenever it hears from the class, so the made-up
+    // code is put back each time until the picture is taken.
+    await student.locator('#cf-class-key').evaluate((el, fake) => {
+      const put = () => { if (el.textContent !== fake) el.textContent = fake; };
+      new MutationObserver(put).observe(el, { childList: true, characterData: true, subtree: true });
+      put();
+    }, FAKE_KEY);
+    await sleep(300);
+    await classShot(r, prompt, 'class-keep-key-prompt');
+    await student.getByRole('button', { name: 'I WROTE IT DOWN', exact: true }).click();
+    const places = student.locator('#cf-class-places');
+    await places.getByText('Class game', { exact: true }).waitFor();
+    await sleep(1000);
+    // The site header and the class bar under it, across the top of the class space.
+    const bar = await student.locator('#cf-class-bar').boundingBox();
+    await r.shot(student, 'class-keep-class-bar', { x: 0, y: 0, width: VIEW.width, height: Math.ceil(bar.y + bar.height) + 8 });
+    await places.getByText('Class game', { exact: true }).click();
+    await student.getByRole('heading', { name: 'Not ready yet', exact: true }).waitFor({ timeout: 60000 });
+    await sleep(1000);
+    // The top of the card: its label, the heading and the explanation.
+    const waiting = await student.locator('#cgm-card').boundingBox();
+    await r.shot(student, 'class-keep-game-not-ready', { x: waiting.x - 12, y: waiting.y - 12, width: waiting.width + 24, height: Math.min(waiting.height, 190) + 12 });
+
+    // The host: publish edition 1 from the real host view, then the take-home card.
+    const host = await r.plainPage();
+    await tidy(host, { flowHeader: true });
+    try {
+      await host.goto(r.base + '/class/host/');
+      await host.evaluate(() => sessionStorage.setItem('cf_host_key', 'class-demo'));
+      await host.goto(`${r.base}/class/host/?event=${event.id}`);
+      await host.getByRole('button', { name: 'Build and publish edition 1', exact: true }).click();
+      for (let tries = 0; ; tries++) {
+        if ((await call(`${HOST}?event=${event.id}&game=1`, { headers: admin })).editions.length) break;
+        if (tries > 90) throw new Error('Edition 1 was not published. The build needs a connection (app kit and compiler).');
+        await sleep(2000);
+      }
+      await host.goto(`${r.base}/class/host/cards/?event=${event.id}`);
+      const card = host.locator('.class-takehome-card').first();
+      await card.getByText(key).waitFor();
+      // The picture is marked as an example: the made-up code in place of the key, the square
+      // code replaced by a box, the saved-until date covered.
+      await card.evaluate((el, fake) => {
+        el.querySelector('.class-card-key').textContent = fake;
+        const box = document.createElement('div');
+        box.textContent = 'EXAMPLE';
+        box.style.cssText = 'width:132px;height:132px;display:flex;align-items:center;justify-content:center;border:2px dashed #151523;font:bold 15px sans-serif;letter-spacing:.12em';
+        el.querySelector('.class-card-qr').replaceWith(box);
+        const line = el.querySelector('.class-card-parent');
+        const parts = /^(.* saved until )(.+?)(\. To keep it, .*)$/.exec(line.textContent);
+        if (!parts) throw new Error('The card line changed: ' + line.textContent);
+        const cover = document.createElement('span');
+        cover.style.cssText = 'display:inline-block;width:7em;height:.95em;background:#151523;vertical-align:-.12em';
+        line.replaceChildren(parts[1], cover, parts[3]);
+        const mark = document.createElement('p');
+        mark.textContent = 'EXAMPLE CARD';
+        mark.style.cssText = 'float:right;margin:0;padding:3px 8px;border:2px solid #151523;font:bold 12px sans-serif;letter-spacing:.12em';
+        el.prepend(mark);
+      }, FAKE_KEY);
+      await classShot(r, card, 'class-keep-card');
+    } finally { await host.__context.close(); }
+
+    // The class game page again, with edition 1 published.
+    await student.reload();
+    await student.getByRole('button', { name: 'Install edition 1 on my Fidget', exact: true }).waitFor({ timeout: 60000 });
+    await sleep(1000);
+    await shotOf(r, student, 'class-keep-game', student.locator('#cgm-root'), 0);
+  } finally { await student.__context.close(); }
+
+  // After the class's end time: the class key opens the game page (the join page refuses it).
+  await call('/api/admin-event-codes.php', { method: 'POST', headers: admin, body: { action: 'edit', id: event.id,
+    starts_at: new Date(now - 3 * 86400000).toISOString(), ends_at: new Date(now - 86400000).toISOString() } });
+  const later = await r.plainPage();
+  await tidy(later, { flowHeader: true });
+  try {
+    await later.goto(r.base + '/class/game/');
+    const gameKey = later.getByLabel('Your class key');
+    await gameKey.fill(key);
+    await shotWithFakeKey(later, gameKey, () => classShot(r, later.locator('#cgm-message'), 'class-keep-game-key'));
+    await later.getByRole('button', { name: 'Open the game', exact: true }).click();
+    await later.getByRole('button', { name: 'Install edition 1 on my Fidget', exact: true }).waitFor({ timeout: 60000 });
+  } finally { await later.__context.close(); }
+};
+
 // 1. Make a new sprite: Add art > Draw a new sprite > name it > draw > code.
 scenes['new-sprite'] = async (r) => {
   const rec = r.recorder('new-sprite');
@@ -2439,7 +2712,7 @@ async function main() {
     return;
   }
   // Scenes that spend generations or write data only run when named.
-  const costly = new Set(['generate-examples', 'class-host-pages', 'class-space']);
+  const costly = new Set(['generate-examples', 'class-host-pages', 'class-space', 'class-keep-work']);
   const names = opts.scenes.includes('all') ? Object.keys(scenes).filter((n) => !costly.has(n)) : opts.scenes;
   for (const n of names) if (!scenes[n]) throw new Error('Unknown scene ' + n + '. Scenes: ' + Object.keys(scenes).join(', '));
   fs.mkdirSync(opts.out, { recursive: true });
